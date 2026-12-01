@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Ableton MajorVersion="5" MinorVersion="12.0_12402" SchemaChangeCount="5" Creator="Ableton Live 12.4.16" Revision="e33287a1c79501580a1e0f9f907e320757d3be44">
 	<LiveSet>
-		<NextPointeeId Value="29523" />
+		<NextPointeeId Value="30122" />
 		<OverwriteProtectionNumber Value="3077" />
 		<LomId Value="0" />
 		<LomIdView Value="2" />
@@ -9,7 +9,7 @@
 			<GroupTrack Id="31" SelectedToolPanel="7" SelectedTransformationName="" SelectedGeneratorName="">
 				<LomId Value="0" />
 				<LomIdView Value="0" />
-				<IsContentSelectedInDocument Value="true" />
+				<IsContentSelectedInDocument Value="false" />
 				<PreferredContentViewMode Value="0" />
 				<TrackDelay>
 					<Value Value="0" />
@@ -5108,6 +5108,686 @@
 					</FreezeSequencer>
 				</DeviceChain>
 			</GroupTrack>
+			<AudioTrack Id="34" SelectedToolPanel="3" SelectedTransformationName="" SelectedGeneratorName="">
+				<LomId Value="0" />
+				<LomIdView Value="0" />
+				<IsContentSelectedInDocument Value="false" />
+				<PreferredContentViewMode Value="0" />
+				<TrackDelay>
+					<Value Value="0" />
+					<IsValueSampleBased Value="false" />
+				</TrackDelay>
+				<Name>
+					<EffectiveName Value="beep" />
+					<UserName Value="beep" />
+					<Annotation Value="" />
+					<MemorizedFirstClipName Value="(Bounce)" />
+				</Name>
+				<Color Value="21" />
+				<AutomationEnvelopes>
+					<Envelopes />
+				</AutomationEnvelopes>
+				<TrackGroupId Value="26" />
+				<TrackUnfolded Value="true" />
+				<DevicesListWrapper LomId="0" />
+				<ClipSlotsListWrapper LomId="0" />
+				<ArrangementClipsListWrapper LomId="0" />
+				<TakeLanesListWrapper LomId="0" />
+				<ViewData Value="{}" />
+				<TakeLanes>
+					<TakeLanes />
+					<AreTakeLanesFolded Value="true" />
+				</TakeLanes>
+				<LinkedTrackGroupId Value="-1" />
+				<SavedPlayingSlot Value="-1" />
+				<SavedPlayingOffset Value="0" />
+				<Freeze Value="false" />
+				<PostProcessFreezeClips Value="0" />
+				<DeviceChain>
+					<AutomationLanes>
+						<AutomationLanes>
+							<AutomationLane Id="0">
+								<SelectedDevice Value="0" />
+								<SelectedEnvelope Value="0" />
+								<IsContentSelectedInDocument Value="false" />
+								<LaneHeight Value="68" />
+							</AutomationLane>
+						</AutomationLanes>
+						<AreAdditionalAutomationLanesFolded Value="false" />
+					</AutomationLanes>
+					<ClipEnvelopeChooserViewState>
+						<SelectedDevice Value="0" />
+						<SelectedEnvelope Value="0" />
+						<PreferModulationVisible Value="false" />
+					</ClipEnvelopeChooserViewState>
+					<AudioInputRouting>
+						<Target Value="AudioIn/External/M0" />
+						<UpperDisplayString Value="Ext. In" />
+						<LowerDisplayString Value="1" />
+						<MpeSettings>
+							<ZoneType Value="0" />
+							<FirstNoteChannel Value="1" />
+							<LastNoteChannel Value="15" />
+						</MpeSettings>
+						<MpePitchBendUsesTuning Value="true" />
+					</AudioInputRouting>
+					<MidiInputRouting>
+						<Target Value="MidiIn/External.All/-1" />
+						<UpperDisplayString Value="Ext: All Ins" />
+						<LowerDisplayString Value="" />
+						<MpeSettings>
+							<ZoneType Value="0" />
+							<FirstNoteChannel Value="1" />
+							<LastNoteChannel Value="15" />
+						</MpeSettings>
+						<MpePitchBendUsesTuning Value="true" />
+					</MidiInputRouting>
+					<AudioOutputRouting>
+						<Target Value="AudioOut/GroupTrack" />
+						<UpperDisplayString Value="Group" />
+						<LowerDisplayString Value="" />
+						<MpeSettings>
+							<ZoneType Value="0" />
+							<FirstNoteChannel Value="1" />
+							<LastNoteChannel Value="15" />
+						</MpeSettings>
+						<MpePitchBendUsesTuning Value="true" />
+					</AudioOutputRouting>
+					<MidiOutputRouting>
+						<Target Value="MidiOut/None" />
+						<UpperDisplayString Value="None" />
+						<LowerDisplayString Value="" />
+						<MpeSettings>
+							<ZoneType Value="0" />
+							<FirstNoteChannel Value="1" />
+							<LastNoteChannel Value="15" />
+						</MpeSettings>
+						<MpePitchBendUsesTuning Value="true" />
+					</MidiOutputRouting>
+					<Mixer>
+						<LomId Value="0" />
+						<LomIdView Value="0" />
+						<IsExpanded Value="true" />
+						<BreakoutIsExpanded Value="false" />
+						<On>
+							<LomId Value="0" />
+							<Manual Value="true" />
+							<AutomationTarget Id="30090">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<MidiCCOnOffThresholds>
+								<Min Value="64" />
+								<Max Value="127" />
+							</MidiCCOnOffThresholds>
+						</On>
+						<ModulationSourceCount Value="0" />
+						<ParametersListWrapper LomId="0" />
+						<Pointee Id="30091" />
+						<LastSelectedTimeableIndex Value="0" />
+						<LastSelectedClipEnvelopeIndex Value="0" />
+						<LastPresetRef>
+							<Value />
+						</LastPresetRef>
+						<LockedScripts />
+						<IsFolded Value="false" />
+						<ShouldShowPresetName Value="false" />
+						<UserName Value="" />
+						<Annotation Value="" />
+						<SourceContext>
+							<Value />
+						</SourceContext>
+						<MpePitchBendUsesTuning Value="true" />
+						<ViewData Value="{}" />
+						<Sends />
+						<Speaker>
+							<LomId Value="0" />
+							<Manual Value="true" />
+							<AutomationTarget Id="30092">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<MidiCCOnOffThresholds>
+								<Min Value="64" />
+								<Max Value="127" />
+							</MidiCCOnOffThresholds>
+						</Speaker>
+						<SoloSink Value="false" />
+						<PanMode Value="0" />
+						<Pan>
+							<LomId Value="0" />
+							<Manual Value="0" />
+							<MidiControllerRange>
+								<Min Value="-1" />
+								<Max Value="1" />
+							</MidiControllerRange>
+							<AutomationTarget Id="30093">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<ModulationTarget Id="30094">
+								<LockEnvelope Value="0" />
+							</ModulationTarget>
+						</Pan>
+						<SplitStereoPanL>
+							<LomId Value="0" />
+							<Manual Value="-1" />
+							<MidiControllerRange>
+								<Min Value="-1" />
+								<Max Value="1" />
+							</MidiControllerRange>
+							<AutomationTarget Id="30095">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<ModulationTarget Id="30096">
+								<LockEnvelope Value="0" />
+							</ModulationTarget>
+						</SplitStereoPanL>
+						<SplitStereoPanR>
+							<LomId Value="0" />
+							<Manual Value="1" />
+							<MidiControllerRange>
+								<Min Value="-1" />
+								<Max Value="1" />
+							</MidiControllerRange>
+							<AutomationTarget Id="30097">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<ModulationTarget Id="30098">
+								<LockEnvelope Value="0" />
+							</ModulationTarget>
+						</SplitStereoPanR>
+						<Volume>
+							<LomId Value="0" />
+							<Manual Value="1" />
+							<MidiControllerRange>
+								<Min Value="0.0003162277571" />
+								<Max Value="1.99526238" />
+							</MidiControllerRange>
+							<AutomationTarget Id="30099">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<ModulationTarget Id="30100">
+								<LockEnvelope Value="0" />
+							</ModulationTarget>
+						</Volume>
+						<ViewStateSessionTrackWidth Value="93" />
+						<CrossFadeState>
+							<LomId Value="0" />
+							<Manual Value="1" />
+							<AutomationTarget Id="30101">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<MidiControllerRange>
+								<Min Value="0" />
+								<Max Value="2" />
+							</MidiControllerRange>
+						</CrossFadeState>
+						<SendsListWrapper LomId="0" />
+					</Mixer>
+					<MainSequencer>
+						<LomId Value="0" />
+						<LomIdView Value="0" />
+						<IsExpanded Value="true" />
+						<BreakoutIsExpanded Value="false" />
+						<On>
+							<LomId Value="0" />
+							<Manual Value="true" />
+							<AutomationTarget Id="30102">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<MidiCCOnOffThresholds>
+								<Min Value="64" />
+								<Max Value="127" />
+							</MidiCCOnOffThresholds>
+						</On>
+						<ModulationSourceCount Value="0" />
+						<ParametersListWrapper LomId="0" />
+						<Pointee Id="30103" />
+						<LastSelectedTimeableIndex Value="0" />
+						<LastSelectedClipEnvelopeIndex Value="0" />
+						<LastPresetRef>
+							<Value />
+						</LastPresetRef>
+						<LockedScripts />
+						<IsFolded Value="false" />
+						<ShouldShowPresetName Value="true" />
+						<UserName Value="" />
+						<Annotation Value="" />
+						<SourceContext>
+							<Value />
+						</SourceContext>
+						<MpePitchBendUsesTuning Value="true" />
+						<ViewData Value="{}" />
+						<ClipSlotList>
+							<ClipSlot Id="0">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="1">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="2">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="3">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="4">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="5">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="6">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="7">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="8">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="9">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="10">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="11">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+						</ClipSlotList>
+						<MonitoringEnum Value="2" />
+						<KeepRecordMonitoringLatency Value="true" />
+						<Sample>
+							<ArrangerAutomation>
+								<Events>
+									<AudioClip Id="0" Time="0">
+										<LomId Value="0" />
+										<LomIdView Value="0" />
+										<CurrentStart Value="0" />
+										<CurrentEnd Value="1" />
+										<Loop>
+											<LoopStart Value="0" />
+											<LoopEnd Value="1" />
+											<StartRelative Value="0" />
+											<LoopOn Value="false" />
+											<OutMarker Value="7.666666666666667" />
+											<HiddenLoopStart Value="0" />
+											<HiddenLoopEnd Value="1" />
+										</Loop>
+										<Name Value="(Bounce)" />
+										<Annotation Value="" />
+										<Color Value="3" />
+										<LaunchMode Value="0" />
+										<LaunchQuantisation Value="0" />
+										<TimeSignature>
+											<TimeSignatures>
+												<RemoteableTimeSignature Id="0">
+													<Numerator Value="4" />
+													<Denominator Value="4" />
+													<Time Value="0" />
+												</RemoteableTimeSignature>
+											</TimeSignatures>
+										</TimeSignature>
+										<Envelopes>
+											<Envelopes />
+										</Envelopes>
+										<ScrollerTimePreserver>
+											<LeftTime Value="0" />
+											<RightTime Value="1" />
+										</ScrollerTimePreserver>
+										<TimeSelection>
+											<AnchorTime Value="0" />
+											<OtherTime Value="0" />
+										</TimeSelection>
+										<Legato Value="false" />
+										<Ram Value="false" />
+										<GrooveSettings>
+											<GrooveId Value="-1" />
+										</GrooveSettings>
+										<Disabled Value="false" />
+										<VelocityAmount Value="0" />
+										<FollowAction>
+											<FollowTime Value="4" />
+											<IsLinked Value="true" />
+											<LoopIterations Value="1" />
+											<FollowActionA Value="4" />
+											<FollowActionB Value="0" />
+											<FollowChanceA Value="100" />
+											<FollowChanceB Value="0" />
+											<JumpIndexA Value="1" />
+											<JumpIndexB Value="1" />
+											<FollowActionEnabled Value="false" />
+										</FollowAction>
+										<Grid>
+											<FixedNumerator Value="1" />
+											<FixedDenominator Value="16" />
+											<GridIntervalPixel Value="20" />
+											<Ntoles Value="2" />
+											<SnapToGrid Value="true" />
+											<Fixed Value="false" />
+										</Grid>
+										<FreezeStart Value="0" />
+										<FreezeEnd Value="1" />
+										<IsWarped Value="true" />
+										<TakeId Value="4" />
+										<IsInKey Value="true" />
+										<ScaleInformation>
+											<Root Value="0" />
+											<Name Value="0" />
+										</ScaleInformation>
+										<AutomationEnvelopesListWrapper LomId="0" />
+										<SampleRef>
+											<FileRef>
+												<RelativePathType Value="3" />
+												<RelativePath Value="Samples/Processed/Bounce/Bounce 15-Operator [2026-11-30 122841]-1.wav" />
+												<Path Value="//wsl.localhost/Debian/home/kristian/meta-repo/repos/game-engine/ableton/voices/Samples/Processed/Bounce/Bounce 15-Operator [2026-11-30 122841]-1.wav" />
+												<Type Value="1" />
+												<LivePackName Value="" />
+												<LivePackId Value="" />
+												<OriginalFileSize Value="211760" />
+												<OriginalCrc Value="41933" />
+												<SourceHint Value="" />
+											</FileRef>
+											<LastModDate Value="1796038121" />
+											<SourceContext />
+											<SampleUsageHint Value="0" />
+											<DefaultDuration Value="26460" />
+											<DefaultSampleRate Value="44100" />
+											<SamplesToAutoWarp Value="0" />
+										</SampleRef>
+										<Onsets>
+											<UserOnsets />
+											<HasUserOnsets Value="false" />
+										</Onsets>
+										<WarpMode Value="0" />
+										<GranularityTones Value="30" />
+										<GranularityTexture Value="65" />
+										<FluctuationTexture Value="25" />
+										<TransientResolution Value="6" />
+										<TransientLoopMode Value="2" />
+										<TransientEnvelope Value="100" />
+										<ComplexProFormants Value="100" />
+										<ComplexProEnvelope Value="128" />
+										<Sync Value="true" />
+										<HiQ Value="true" />
+										<Fade Value="false" />
+										<Fades>
+											<FadeInLength Value="0" />
+											<FadeOutLength Value="0" />
+											<ClipFadesAreInitialized Value="true" />
+											<CrossfadeInState Value="0" />
+											<FadeInCurveSkew Value="0" />
+											<FadeInCurveSlope Value="0" />
+											<FadeOutCurveSkew Value="0" />
+											<FadeOutCurveSlope Value="0" />
+											<IsDefaultFadeIn Value="false" />
+											<IsDefaultFadeOut Value="false" />
+										</Fades>
+										<PitchCoarse Value="0" />
+										<PitchFine Value="0" />
+										<SampleVolume Value="1" />
+										<WarpMarkers>
+											<WarpMarker Id="0" SecTime="0" BeatTime="0" />
+											<WarpMarker Id="1" SecTime="0.0187499999999999993" BeatTime="0.03125" />
+										</WarpMarkers>
+										<SavedWarpMarkersForStretched />
+										<MarkersGenerated Value="false" />
+										<IsSongTempoLeader Value="false" />
+									</AudioClip>
+								</Events>
+								<AutomationTransformViewState>
+									<IsTransformPending Value="false" />
+									<TimeAndValueTransforms />
+								</AutomationTransformViewState>
+							</ArrangerAutomation>
+						</Sample>
+						<VolumeModulationTarget Id="30104">
+							<LockEnvelope Value="0" />
+						</VolumeModulationTarget>
+						<TranspositionModulationTarget Id="30105">
+							<LockEnvelope Value="0" />
+						</TranspositionModulationTarget>
+						<TransientEnvelopeModulationTarget Id="30106">
+							<LockEnvelope Value="0" />
+						</TransientEnvelopeModulationTarget>
+						<GrainSizeModulationTarget Id="30107">
+							<LockEnvelope Value="0" />
+						</GrainSizeModulationTarget>
+						<FluxModulationTarget Id="30108">
+							<LockEnvelope Value="0" />
+						</FluxModulationTarget>
+						<SampleOffsetModulationTarget Id="30109">
+							<LockEnvelope Value="0" />
+						</SampleOffsetModulationTarget>
+						<ComplexProFormantsModulationTarget Id="30110">
+							<LockEnvelope Value="0" />
+						</ComplexProFormantsModulationTarget>
+						<ComplexProEnvelopeModulationTarget Id="30111">
+							<LockEnvelope Value="0" />
+						</ComplexProEnvelopeModulationTarget>
+						<PitchViewScrollPosition Value="-1073741824" />
+						<SampleOffsetModulationScrollPosition Value="-1073741824" />
+						<Recorder>
+							<IsArmed Value="false" />
+							<TakeCounter Value="1" />
+						</Recorder>
+					</MainSequencer>
+					<FreezeSequencer>
+						<LomId Value="0" />
+						<LomIdView Value="0" />
+						<IsExpanded Value="true" />
+						<BreakoutIsExpanded Value="false" />
+						<On>
+							<LomId Value="0" />
+							<Manual Value="true" />
+							<AutomationTarget Id="30112">
+								<LockEnvelope Value="0" />
+							</AutomationTarget>
+							<MidiCCOnOffThresholds>
+								<Min Value="64" />
+								<Max Value="127" />
+							</MidiCCOnOffThresholds>
+						</On>
+						<ModulationSourceCount Value="0" />
+						<ParametersListWrapper LomId="0" />
+						<Pointee Id="30113" />
+						<LastSelectedTimeableIndex Value="0" />
+						<LastSelectedClipEnvelopeIndex Value="0" />
+						<LastPresetRef>
+							<Value />
+						</LastPresetRef>
+						<LockedScripts />
+						<IsFolded Value="false" />
+						<ShouldShowPresetName Value="true" />
+						<UserName Value="" />
+						<Annotation Value="" />
+						<SourceContext>
+							<Value />
+						</SourceContext>
+						<MpePitchBendUsesTuning Value="true" />
+						<ViewData Value="{}" />
+						<ClipSlotList>
+							<ClipSlot Id="0">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="1">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="2">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="3">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="4">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="5">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="6">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="7">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="8">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="9">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="10">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+							<ClipSlot Id="11">
+								<LomId Value="0" />
+								<ClipSlot>
+									<Value />
+								</ClipSlot>
+								<HasStop Value="true" />
+							</ClipSlot>
+						</ClipSlotList>
+						<MonitoringEnum Value="1" />
+						<KeepRecordMonitoringLatency Value="true" />
+						<Sample>
+							<ArrangerAutomation>
+								<Events />
+								<AutomationTransformViewState>
+									<IsTransformPending Value="false" />
+									<TimeAndValueTransforms />
+								</AutomationTransformViewState>
+							</ArrangerAutomation>
+						</Sample>
+						<VolumeModulationTarget Id="30114">
+							<LockEnvelope Value="0" />
+						</VolumeModulationTarget>
+						<TranspositionModulationTarget Id="30115">
+							<LockEnvelope Value="0" />
+						</TranspositionModulationTarget>
+						<TransientEnvelopeModulationTarget Id="30116">
+							<LockEnvelope Value="0" />
+						</TransientEnvelopeModulationTarget>
+						<GrainSizeModulationTarget Id="30117">
+							<LockEnvelope Value="0" />
+						</GrainSizeModulationTarget>
+						<FluxModulationTarget Id="30118">
+							<LockEnvelope Value="0" />
+						</FluxModulationTarget>
+						<SampleOffsetModulationTarget Id="30119">
+							<LockEnvelope Value="0" />
+						</SampleOffsetModulationTarget>
+						<ComplexProFormantsModulationTarget Id="30120">
+							<LockEnvelope Value="0" />
+						</ComplexProFormantsModulationTarget>
+						<ComplexProEnvelopeModulationTarget Id="30121">
+							<LockEnvelope Value="0" />
+						</ComplexProEnvelopeModulationTarget>
+						<PitchViewScrollPosition Value="-1073741824" />
+						<SampleOffsetModulationScrollPosition Value="-1073741824" />
+						<Recorder>
+							<IsArmed Value="false" />
+							<TakeCounter Value="1" />
+						</Recorder>
+					</FreezeSequencer>
+					<DeviceChain>
+						<Devices />
+						<SignalModulations />
+					</DeviceChain>
+				</DeviceChain>
+				<IsTuned Value="true" />
+			</AudioTrack>
 			<AudioTrack Id="18" SelectedToolPanel="3" SelectedTransformationName="" SelectedGeneratorName="">
 				<LomId Value="0" />
 				<LomIdView Value="0" />
@@ -5717,11 +6397,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="197" Time="0">
+									<AudioClip Id="197" Time="2">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="0" />
-										<CurrentEnd Value="3" />
+										<CurrentStart Value="2" />
+										<CurrentEnd Value="5" />
 										<Loop>
 											<LoopStart Value="0" />
 											<LoopEnd Value="1.7999999999999998" />
@@ -5844,8 +6524,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="248" SecTime="0" BeatTime="0" />
-											<WarpMarker Id="249" SecTime="0.0187499999999999993" BeatTime="0.03125" />
+											<WarpMarker Id="256" SecTime="0" BeatTime="0" />
+											<WarpMarker Id="257" SecTime="0.0187499999999999993" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="164" SecTime="0" BeatTime="0" />
@@ -5854,11 +6534,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="198" Time="3">
+									<AudioClip Id="198" Time="5">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="3" />
-										<CurrentEnd Value="6" />
+										<CurrentStart Value="5" />
+										<CurrentEnd Value="8" />
 										<Loop>
 											<LoopStart Value="2.3999999999999999" />
 											<LoopEnd Value="4.1999999999999744" />
@@ -5981,8 +6661,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="308" SecTime="2.3999999999999999" BeatTime="0" />
-											<WarpMarker Id="309" SecTime="2.4187499999999997" BeatTime="0.03125" />
+											<WarpMarker Id="310" SecTime="2.3999999999999999" BeatTime="0" />
+											<WarpMarker Id="311" SecTime="2.4187499999999997" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="224" SecTime="2.3999999999999999" BeatTime="0" />
@@ -6537,11 +7217,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="3" Time="6">
+									<AudioClip Id="3" Time="8">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="6" />
-										<CurrentEnd Value="8.5" />
+										<CurrentStart Value="8" />
+										<CurrentEnd Value="10.5" />
 										<Loop>
 											<LoopStart Value="7.1999999999999993" />
 											<LoopEnd Value="8.6999999999999744" />
@@ -6664,8 +7344,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="694" SecTime="7.1999999999999993" BeatTime="0" />
-											<WarpMarker Id="695" SecTime="7.2187499999999991" BeatTime="0.03125" />
+											<WarpMarker Id="696" SecTime="7.1999999999999993" BeatTime="0" />
+											<WarpMarker Id="697" SecTime="7.2187499999999991" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="610" SecTime="7.1999999999999993" BeatTime="0" />
@@ -6891,7 +7571,7 @@
 					<IsValueSampleBased Value="false" />
 				</TrackDelay>
 				<Name>
-					<EffectiveName Value="5-1a1ee60a818e72fdb71 (Bounce)" />
+					<EffectiveName Value="6-1a1ee60a818e72fdb71 (Bounce)" />
 					<UserName Value="" />
 					<Annotation Value="" />
 					<MemorizedFirstClipName Value="1a1ee60a818e72fdb71 (Bounce)" />
@@ -7220,11 +7900,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="3" Time="8.5">
+									<AudioClip Id="3" Time="10.5">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="8.5" />
-										<CurrentEnd Value="9.625" />
+										<CurrentStart Value="10.5" />
+										<CurrentEnd Value="11.625" />
 										<Loop>
 											<LoopStart Value="10.824300572948852" />
 											<LoopEnd Value="11.499300572948862" />
@@ -7347,8 +8027,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="326" SecTime="10.824300572948852" BeatTime="0" />
-											<WarpMarker Id="327" SecTime="10.843050572948853" BeatTime="0.03125" />
+											<WarpMarker Id="334" SecTime="10.824300572948852" BeatTime="0" />
+											<WarpMarker Id="335" SecTime="10.843050572948853" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="242" SecTime="10.824300572948852" BeatTime="0" />
@@ -7357,11 +8037,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="1" Time="9.625">
+									<AudioClip Id="1" Time="11.625">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="9.625" />
-										<CurrentEnd Value="10.75" />
+										<CurrentStart Value="11.625" />
+										<CurrentEnd Value="12.75" />
 										<Loop>
 											<LoopStart Value="12.045625329924546" />
 											<LoopEnd Value="12.720625329924594" />
@@ -7484,8 +8164,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="350" SecTime="12.045625329924546" BeatTime="0" />
-											<WarpMarker Id="351" SecTime="12.064375329924546" BeatTime="0.03125" />
+											<WarpMarker Id="358" SecTime="12.045625329924546" BeatTime="0" />
+											<WarpMarker Id="359" SecTime="12.064375329924546" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="266" SecTime="12.045625329924546" BeatTime="0" />
@@ -7494,11 +8174,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="0" Time="10.75">
+									<AudioClip Id="0" Time="12.75">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="10.75" />
-										<CurrentEnd Value="12" />
+										<CurrentStart Value="12.75" />
+										<CurrentEnd Value="14" />
 										<Loop>
 											<LoopStart Value="13.296053326156935" />
 											<LoopEnd Value="14.046053326156951" />
@@ -7621,8 +8301,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="366" SecTime="13.296053326156935" BeatTime="0" />
-											<WarpMarker Id="367" SecTime="13.314803326156936" BeatTime="0.03125" />
+											<WarpMarker Id="368" SecTime="13.296053326156935" BeatTime="0" />
+											<WarpMarker Id="369" SecTime="13.314803326156936" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="282" SecTime="13.296053326156935" BeatTime="0" />
@@ -8177,11 +8857,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="5" Time="12">
+									<AudioClip Id="5" Time="14">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="12" />
-										<CurrentEnd Value="13.874371722027972" />
+										<CurrentStart Value="14" />
+										<CurrentEnd Value="15.874371722027972" />
 										<Loop>
 											<LoopStart Value="79.999804258241753" />
 											<LoopEnd Value="81.124427291458147" />
@@ -8304,8 +8984,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="324" SecTime="79.999804258241753" BeatTime="0" />
-											<WarpMarker Id="325" SecTime="80.01855425824175" BeatTime="0.03125" />
+											<WarpMarker Id="332" SecTime="79.999804258241753" BeatTime="0" />
+											<WarpMarker Id="333" SecTime="80.01855425824175" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="240" SecTime="79.999804258241753" BeatTime="0" />
@@ -8314,11 +8994,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="2" Time="13.875">
+									<AudioClip Id="2" Time="15.875">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="13.875" />
-										<CurrentEnd Value="15.493692505411255" />
+										<CurrentStart Value="15.875" />
+										<CurrentEnd Value="17.493692505411257" />
 										<Loop>
 											<LoopStart Value="85.550181225024957" />
 											<LoopEnd Value="86.521396728271526" />
@@ -8441,8 +9121,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="304" SecTime="85.550181225024957" BeatTime="0" />
-											<WarpMarker Id="305" SecTime="85.568931225024954" BeatTime="0.03125" />
+											<WarpMarker Id="312" SecTime="85.550181225024957" BeatTime="0" />
+											<WarpMarker Id="313" SecTime="85.568931225024954" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="220" SecTime="85.550181225024957" BeatTime="0" />
@@ -8451,11 +9131,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="7" Time="15.493692505411255">
+									<AudioClip Id="7" Time="17.493692505411257">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="15.493692505411255" />
-										<CurrentEnd Value="19.243692505411257" />
+										<CurrentStart Value="17.493692505411257" />
+										<CurrentEnd Value="21.243692505411257" />
 										<Loop>
 											<LoopStart Value="0" />
 											<LoopEnd Value="2.25" />
@@ -8578,8 +9258,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="0.9473562241" />
 										<WarpMarkers>
-											<WarpMarker Id="84" SecTime="0" BeatTime="0" />
-											<WarpMarker Id="85" SecTime="0.0187499999999999993" BeatTime="0.03125" />
+											<WarpMarker Id="86" SecTime="0" BeatTime="0" />
+											<WarpMarker Id="87" SecTime="0.0187499999999999993" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="0" SecTime="0" BeatTime="3.0276338245088246" />
@@ -9134,11 +9814,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="2" Time="19.243692505411257">
+									<AudioClip Id="2" Time="21.243692505411257">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="19.243692505411257" />
-										<CurrentEnd Value="20.876231060606059" />
+										<CurrentStart Value="21.243692505411257" />
+										<CurrentEnd Value="22.876231060606059" />
 										<Loop>
 											<LoopStart Value="99.447845435814102" />
 											<LoopEnd Value="100.42736856893065" />
@@ -9261,8 +9941,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="672" SecTime="99.447845435814102" BeatTime="0" />
-											<WarpMarker Id="673" SecTime="99.466595435814099" BeatTime="0.03125" />
+											<WarpMarker Id="680" SecTime="99.447845435814102" BeatTime="0" />
+											<WarpMarker Id="681" SecTime="99.466595435814099" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="588" SecTime="99.447845435814102" BeatTime="0" />
@@ -9271,11 +9951,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="1" Time="20.876231060606059">
+									<AudioClip Id="1" Time="22.876231060606059">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="20.876231060606059" />
-										<CurrentEnd Value="22.448526473526474" />
+										<CurrentStart Value="22.876231060606059" />
+										<CurrentEnd Value="24.448526473526474" />
 										<Loop>
 											<LoopStart Value="103.55788726898102" />
 											<LoopEnd Value="104.50126451673277" />
@@ -9398,8 +10078,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="412" SecTime="103.55788726898102" BeatTime="0" />
-											<WarpMarker Id="413" SecTime="103.57663726898102" BeatTime="0.03125" />
+											<WarpMarker Id="414" SecTime="103.55788726898102" BeatTime="0" />
+											<WarpMarker Id="415" SecTime="103.57663726898102" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="328" SecTime="103.55788726898102" BeatTime="0" />
@@ -9954,11 +10634,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="10" Time="22.448526473526474">
+									<AudioClip Id="10" Time="24.448526473526474">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="22.448526473526474" />
-										<CurrentEnd Value="23.125" />
+										<CurrentStart Value="24.448526473526474" />
+										<CurrentEnd Value="25.125" />
 										<Loop>
 											<LoopStart Value="129.81564914405561" />
 											<LoopEnd Value="130.22153325994006" />
@@ -10081,8 +10761,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="466" SecTime="129.81564914405561" BeatTime="0" />
-											<WarpMarker Id="467" SecTime="129.83439914405562" BeatTime="0.03125" />
+											<WarpMarker Id="474" SecTime="129.81564914405561" BeatTime="0" />
+											<WarpMarker Id="475" SecTime="129.83439914405562" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="382" SecTime="129.81564914405561" BeatTime="0" />
@@ -10091,11 +10771,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="9" Time="23.125">
+									<AudioClip Id="9" Time="25.125">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="23.125" />
-										<CurrentEnd Value="23.821745962370962" />
+										<CurrentStart Value="25.125" />
+										<CurrentEnd Value="25.821745962370962" />
 										<Loop>
 											<LoopStart Value="143.27965673495385" />
 											<LoopEnd Value="143.69770431237669" />
@@ -10218,8 +10898,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1284" SecTime="143.27965673495385" BeatTime="0" />
-											<WarpMarker Id="1285" SecTime="143.29840673495386" BeatTime="0.03125" />
+											<WarpMarker Id="1292" SecTime="143.27965673495385" BeatTime="0" />
+											<WarpMarker Id="1293" SecTime="143.29840673495386" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="542" SecTime="143.27965673495385" BeatTime="0" />
@@ -10228,11 +10908,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="7" Time="23.821745962370962">
+									<AudioClip Id="7" Time="25.821745962370962">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="23.821745962370962" />
-										<CurrentEnd Value="25.036794195387944" />
+										<CurrentStart Value="25.821745962370962" />
+										<CurrentEnd Value="27.036794195387944" />
 										<Loop>
 											<LoopStart Value="166.18423263364622" />
 											<LoopEnd Value="166.91326157345699" />
@@ -10355,8 +11035,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="980" SecTime="166.18423263364622" BeatTime="0" />
-											<WarpMarker Id="981" SecTime="166.20298263364623" BeatTime="0.03125" />
+											<WarpMarker Id="988" SecTime="166.18423263364622" BeatTime="0" />
+											<WarpMarker Id="989" SecTime="166.20298263364623" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="702" SecTime="166.18423263364622" BeatTime="0" />
@@ -10365,11 +11045,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="6" Time="25.036794195387944">
+									<AudioClip Id="6" Time="27.036794195387944">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="25.036794195387944" />
-										<CurrentEnd Value="26" />
+										<CurrentStart Value="27.036794195387944" />
+										<CurrentEnd Value="28" />
 										<Loop>
 											<LoopStart Value="171.77526384311292" />
 											<LoopEnd Value="172.35318732588075" />
@@ -10492,8 +11172,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="380" SecTime="171.77526384311292" BeatTime="0" />
-											<WarpMarker Id="381" SecTime="171.79401384311294" BeatTime="0.03125" />
+											<WarpMarker Id="388" SecTime="171.77526384311292" BeatTime="0" />
+											<WarpMarker Id="389" SecTime="171.79401384311294" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="294" SecTime="171.77526384311292" BeatTime="0" />
@@ -10502,11 +11182,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="5" Time="26">
+									<AudioClip Id="5" Time="28">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="26" />
-										<CurrentEnd Value="26.923597236097237" />
+										<CurrentStart Value="28" />
+										<CurrentEnd Value="28.923597236097237" />
 										<Loop>
 											<LoopStart Value="176.46182122045411" />
 											<LoopEnd Value="177.01597956211313" />
@@ -10629,8 +11309,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="478" SecTime="176.46182122045411" BeatTime="0" />
-											<WarpMarker Id="479" SecTime="176.48057122045412" BeatTime="0.03125" />
+											<WarpMarker Id="486" SecTime="176.46182122045411" BeatTime="0" />
+											<WarpMarker Id="487" SecTime="176.48057122045412" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="386" SecTime="176.46182122045411" BeatTime="0" />
@@ -10639,11 +11319,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="4" Time="26.924573863636365">
+									<AudioClip Id="4" Time="28.924573863636365">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="26.924573863636365" />
-										<CurrentEnd Value="28" />
+										<CurrentStart Value="28.924573863636365" />
+										<CurrentEnd Value="30" />
 										<Loop>
 											<LoopStart Value="190.40687326736631" />
 											<LoopEnd Value="191.05212894918492" />
@@ -10766,8 +11446,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="605" SecTime="190.40687326736631" BeatTime="0" />
-											<WarpMarker Id="606" SecTime="190.42562326736632" BeatTime="0.03125" />
+											<WarpMarker Id="613" SecTime="190.40687326736631" BeatTime="0" />
+											<WarpMarker Id="614" SecTime="190.42562326736632" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="511" SecTime="190.40687326736631" BeatTime="0" />
@@ -10776,11 +11456,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="3" Time="28">
+									<AudioClip Id="3" Time="30">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="28" />
-										<CurrentEnd Value="29.125" />
+										<CurrentStart Value="30" />
+										<CurrentEnd Value="31.125" />
 										<Loop>
 											<LoopStart Value="206.02092284238859" />
 											<LoopEnd Value="206.69592284238911" />
@@ -10903,8 +11583,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="554" SecTime="206.02092284238859" BeatTime="0" />
-											<WarpMarker Id="555" SecTime="206.0396728423886" BeatTime="0.03125" />
+											<WarpMarker Id="562" SecTime="206.02092284238859" BeatTime="0" />
+											<WarpMarker Id="563" SecTime="206.0396728423886" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="246" SecTime="205.91593640734263" BeatTime="0" />
@@ -10913,11 +11593,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="12" Time="29.125">
+									<AudioClip Id="12" Time="31.125">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="29.125" />
-										<CurrentEnd Value="30" />
+										<CurrentStart Value="31.125" />
+										<CurrentEnd Value="32" />
 										<Loop>
 											<LoopStart Value="215.68448484763042" />
 											<LoopEnd Value="216.20948484763107" />
@@ -11040,8 +11720,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="430" SecTime="215.68448484763042" BeatTime="0" />
-											<WarpMarker Id="431" SecTime="215.70323484763043" BeatTime="0.03125" />
+											<WarpMarker Id="438" SecTime="215.68448484763042" BeatTime="0" />
+											<WarpMarker Id="439" SecTime="215.70323484763043" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="246" SecTime="215.56334665334663" BeatTime="0" />
@@ -11050,11 +11730,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="1" Time="30">
+									<AudioClip Id="1" Time="32">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="30" />
-										<CurrentEnd Value="31.063841366966368" />
+										<CurrentStart Value="32" />
+										<CurrentEnd Value="33.063841366966365" />
 										<Loop>
 											<LoopStart Value="221.82211512445886" />
 											<LoopEnd Value="222.46041994463928" />
@@ -11177,8 +11857,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="2458" SecTime="221.82211512445886" BeatTime="0" />
-											<WarpMarker Id="2459" SecTime="221.84086512445887" BeatTime="0.03125" />
+											<WarpMarker Id="2466" SecTime="221.82211512445886" BeatTime="0" />
+											<WarpMarker Id="2467" SecTime="221.84086512445887" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="2362" SecTime="221.82211512445886" BeatTime="0" />
@@ -11187,11 +11867,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="0" Time="31.063841366966368">
+									<AudioClip Id="0" Time="33.063841366966365">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="31.063841366966368" />
-										<CurrentEnd Value="31.890244130869132" />
+										<CurrentStart Value="33.063841366966365" />
+										<CurrentEnd Value="33.890244130869128" />
 										<Loop>
 											<LoopStart Value="229.15514317801274" />
 											<LoopEnd Value="229.65098483635489" />
@@ -11314,8 +11994,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="626" SecTime="229.15514317801274" BeatTime="0" />
-											<WarpMarker Id="627" SecTime="229.17389317801275" BeatTime="0.03125" />
+											<WarpMarker Id="628" SecTime="229.15514317801274" BeatTime="0" />
+											<WarpMarker Id="629" SecTime="229.17389317801275" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="514" SecTime="229.15514317801274" BeatTime="0" />
@@ -12146,11 +12826,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="79" Time="31.890244130869132">
+									<AudioClip Id="79" Time="33.890244130869128">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="31.890244130869132" />
-										<CurrentEnd Value="33" />
+										<CurrentStart Value="33.890244130869128" />
+										<CurrentEnd Value="35" />
 										<Loop>
 											<LoopStart Value="288.47342786645299" />
 											<LoopEnd Value="289.13928138793227" />
@@ -12273,8 +12953,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="716" SecTime="288.47342786645299" BeatTime="0" />
-											<WarpMarker Id="717" SecTime="288.49217786645301" BeatTime="0.03125" />
+											<WarpMarker Id="724" SecTime="288.47342786645299" BeatTime="0" />
+											<WarpMarker Id="725" SecTime="288.49217786645301" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="266" SecTime="288.24212787212787" BeatTime="0" />
@@ -12283,11 +12963,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="52" Time="33">
+									<AudioClip Id="52" Time="35">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="33" />
-										<CurrentEnd Value="34.284929913836166" />
+										<CurrentStart Value="35" />
+										<CurrentEnd Value="36.284929913836166" />
 										<Loop>
 											<LoopStart Value="311.44779490251136" />
 											<LoopEnd Value="312.21875285081308" />
@@ -12410,8 +13090,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="442" SecTime="311.44779490251136" BeatTime="0" />
-											<WarpMarker Id="443" SecTime="311.46654490251137" BeatTime="0.03125" />
+											<WarpMarker Id="450" SecTime="311.44779490251136" BeatTime="0" />
+											<WarpMarker Id="451" SecTime="311.46654490251137" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="338" SecTime="311.44779490251136" BeatTime="0" />
@@ -12420,11 +13100,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="50" Time="34.284929913836166">
+									<AudioClip Id="50" Time="36.284929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="34.284929913836166" />
-										<CurrentEnd Value="35.534929913836166" />
+										<CurrentStart Value="36.284929913836166" />
+										<CurrentEnd Value="37.534929913836166" />
 										<Loop>
 											<LoopStart Value="360.2477752943721" />
 											<LoopEnd Value="360.99777529437279" />
@@ -12547,8 +13227,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1272" SecTime="360.2477752943721" BeatTime="0" />
-											<WarpMarker Id="1273" SecTime="360.26652529437212" BeatTime="0.03125" />
+											<WarpMarker Id="1280" SecTime="360.2477752943721" BeatTime="0" />
+											<WarpMarker Id="1281" SecTime="360.26652529437212" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1168" SecTime="360.2477752943721" BeatTime="0" />
@@ -12557,11 +13237,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="49" Time="35.534929913836166">
+									<AudioClip Id="49" Time="37.534929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="35.534929913836166" />
-										<CurrentEnd Value="37.159929913836166" />
+										<CurrentStart Value="37.534929913836166" />
+										<CurrentEnd Value="39.159929913836166" />
 										<Loop>
 											<LoopStart Value="419.74846653346651" />
 											<LoopEnd Value="420.7234665334679" />
@@ -12684,8 +13364,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="820" SecTime="419.74846653346651" BeatTime="0" />
-											<WarpMarker Id="821" SecTime="419.76721653346652" BeatTime="0.03125" />
+											<WarpMarker Id="828" SecTime="419.74846653346651" BeatTime="0" />
+											<WarpMarker Id="829" SecTime="419.76721653346652" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="716" SecTime="419.74846653346651" BeatTime="0" />
@@ -12694,11 +13374,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="48" Time="37.159929913836166">
+									<AudioClip Id="48" Time="39.159929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="37.159929913836166" />
-										<CurrentEnd Value="38.284929913836166" />
+										<CurrentStart Value="39.159929913836166" />
+										<CurrentEnd Value="40.284929913836166" />
 										<Loop>
 											<LoopStart Value="452.40475964659248" />
 											<LoopEnd Value="453.07975964659363" />
@@ -12821,8 +13501,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="618" SecTime="452.40475964659248" BeatTime="0" />
-											<WarpMarker Id="619" SecTime="452.42350964659249" BeatTime="0.03125" />
+											<WarpMarker Id="626" SecTime="452.40475964659248" BeatTime="0" />
+											<WarpMarker Id="627" SecTime="452.42350964659249" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="506" SecTime="452.40475964659248" BeatTime="0" />
@@ -12831,11 +13511,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="47" Time="38.284929913836166">
+									<AudioClip Id="47" Time="40.284929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="38.284929913836166" />
-										<CurrentEnd Value="39.534929913836166" />
+										<CurrentStart Value="40.284929913836166" />
+										<CurrentEnd Value="41.534929913836166" />
 										<Loop>
 											<LoopStart Value="486.80398367571013" />
 											<LoopEnd Value="487.55398367571206" />
@@ -12958,8 +13638,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1894" SecTime="486.80398367571013" BeatTime="0" />
-											<WarpMarker Id="1895" SecTime="486.82273367571014" BeatTime="0.03125" />
+											<WarpMarker Id="1902" SecTime="486.80398367571013" BeatTime="0" />
+											<WarpMarker Id="1903" SecTime="486.82273367571014" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1774" SecTime="486.80398367571013" BeatTime="0" />
@@ -12968,11 +13648,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="46" Time="39.534929913836166">
+									<AudioClip Id="46" Time="41.534929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="39.534929913836166" />
-										<CurrentEnd Value="41.03806636072261" />
+										<CurrentStart Value="41.534929913836166" />
+										<CurrentEnd Value="43.03806636072261" />
 										<Loop>
 											<LoopStart Value="495.63462553071929" />
 											<LoopEnd Value="496.53650739885194" />
@@ -13095,8 +13775,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1496" SecTime="495.63462553071929" BeatTime="0" />
-											<WarpMarker Id="1497" SecTime="495.6533755307193" BeatTime="0.03125" />
+											<WarpMarker Id="1504" SecTime="495.63462553071929" BeatTime="0" />
+											<WarpMarker Id="1505" SecTime="495.6533755307193" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1392" SecTime="495.63462553071929" BeatTime="0" />
@@ -13105,11 +13785,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="45" Time="41.03806636072261">
+									<AudioClip Id="45" Time="43.03806636072261">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="41.03806636072261" />
-										<CurrentEnd Value="42.284929913836166" />
+										<CurrentStart Value="43.03806636072261" />
+										<CurrentEnd Value="44.284929913836166" />
 										<Loop>
 											<LoopStart Value="501.61610039037703" />
 											<LoopEnd Value="502.36421852224413" />
@@ -13232,8 +13912,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1428" SecTime="501.61610039037703" BeatTime="0" />
-											<WarpMarker Id="1429" SecTime="501.63485039037704" BeatTime="0.03125" />
+											<WarpMarker Id="1436" SecTime="501.61610039037703" BeatTime="0" />
+											<WarpMarker Id="1437" SecTime="501.63485039037704" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1324" SecTime="501.61610039037703" BeatTime="0" />
@@ -13242,11 +13922,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="44" Time="42.284929913836166">
+									<AudioClip Id="44" Time="44.284929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="42.284929913836166" />
-										<CurrentEnd Value="43.284929913836166" />
+										<CurrentStart Value="44.284929913836166" />
+										<CurrentEnd Value="45.284929913836166" />
 										<Loop>
 											<LoopStart Value="513.68575352597361" />
 											<LoopEnd Value="514.28575352597181" />
@@ -13369,8 +14049,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="528" SecTime="513.68575352597361" BeatTime="0" />
-											<WarpMarker Id="529" SecTime="513.70450352597356" BeatTime="0.03125" />
+											<WarpMarker Id="536" SecTime="513.68575352597361" BeatTime="0" />
+											<WarpMarker Id="537" SecTime="513.70450352597356" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="424" SecTime="513.68575352597361" BeatTime="0" />
@@ -13379,11 +14059,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="43" Time="43.284929913836166">
+									<AudioClip Id="43" Time="45.284929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="43.284929913836166" />
-										<CurrentEnd Value="44.722429913836166" />
+										<CurrentStart Value="45.284929913836166" />
+										<CurrentEnd Value="46.722429913836166" />
 										<Loop>
 											<LoopStart Value="518.50796344280718" />
 											<LoopEnd Value="519.37046344280429" />
@@ -13506,8 +14186,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="752" SecTime="518.50796344280718" BeatTime="0" />
-											<WarpMarker Id="753" SecTime="518.52671344280714" BeatTime="0.03125" />
+											<WarpMarker Id="760" SecTime="518.50796344280718" BeatTime="0" />
+											<WarpMarker Id="761" SecTime="518.52671344280714" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="648" SecTime="518.50796344280718" BeatTime="0" />
@@ -13516,11 +14196,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="42" Time="44.722429913836166">
+									<AudioClip Id="42" Time="46.722429913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="44.722429913836166" />
-										<CurrentEnd Value="45.722429913836166" />
+										<CurrentStart Value="46.722429913836166" />
+										<CurrentEnd Value="47.722429913836166" />
 										<Loop>
 											<LoopStart Value="527.1023857768281" />
 											<LoopEnd Value="527.70238577682721" />
@@ -13643,8 +14323,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="571" SecTime="527.1023857768281" BeatTime="0" />
-											<WarpMarker Id="572" SecTime="527.12113577682805" BeatTime="0.03125" />
+											<WarpMarker Id="579" SecTime="527.1023857768281" BeatTime="0" />
+											<WarpMarker Id="580" SecTime="527.12113577682805" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="467" SecTime="527.1023857768281" BeatTime="0" />
@@ -13653,11 +14333,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="41" Time="45.726611929736933">
+									<AudioClip Id="41" Time="47.726611929736933">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="45.726611929736933" />
-										<CurrentEnd Value="46.847429913836166" />
+										<CurrentStart Value="47.726611929736933" />
+										<CurrentEnd Value="48.847429913836166" />
 										<Loop>
 											<LoopStart Value="532.29547714471869" />
 											<LoopEnd Value="532.96796793517592" />
@@ -13780,8 +14460,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="612" SecTime="532.29547714471869" BeatTime="0" />
-											<WarpMarker Id="613" SecTime="532.31422714471864" BeatTime="0.03125" />
+											<WarpMarker Id="620" SecTime="532.29547714471869" BeatTime="0" />
+											<WarpMarker Id="621" SecTime="532.31422714471864" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="504" SecTime="532.29547714471869" BeatTime="0" />
@@ -13790,11 +14470,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="56" Time="46.847429913836166">
+									<AudioClip Id="56" Time="48.847429913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="46.847429913836166" />
-										<CurrentEnd Value="47.534929913836166" />
+										<CurrentStart Value="48.847429913836166" />
+										<CurrentEnd Value="49.534929913836166" />
 										<Loop>
 											<LoopStart Value="0" />
 											<LoopEnd Value="0.412499999999999978" />
@@ -13917,8 +14597,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="0.9443926215" />
 										<WarpMarkers>
-											<WarpMarker Id="310" SecTime="0" BeatTime="0" />
-											<WarpMarker Id="311" SecTime="0.0187499999999999993" BeatTime="0.03125" />
+											<WarpMarker Id="318" SecTime="0" BeatTime="0" />
+											<WarpMarker Id="319" SecTime="0.0187499999999999993" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="204" SecTime="0" BeatTime="0" />
@@ -13927,11 +14607,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="38" Time="47.534929913836166">
+									<AudioClip Id="38" Time="49.534929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="47.534929913836166" />
-										<CurrentEnd Value="48.784929913836166" />
+										<CurrentStart Value="49.534929913836166" />
+										<CurrentEnd Value="50.784929913836166" />
 										<Loop>
 											<LoopStart Value="552.29620259224396" />
 											<LoopEnd Value="553.04620259224112" />
@@ -14054,8 +14734,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="482" SecTime="552.29620259224396" BeatTime="0" />
-											<WarpMarker Id="483" SecTime="552.31495259224391" BeatTime="0.03125" />
+											<WarpMarker Id="490" SecTime="552.29620259224396" BeatTime="0" />
+											<WarpMarker Id="491" SecTime="552.31495259224391" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="350" SecTime="552.22489775849147" BeatTime="0" />
@@ -14064,11 +14744,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="57" Time="48.784929913836166">
+									<AudioClip Id="57" Time="50.784929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="48.784929913836166" />
-										<CurrentEnd Value="49.972429913836166" />
+										<CurrentStart Value="50.784929913836166" />
+										<CurrentEnd Value="51.972429913836166" />
 										<Loop>
 											<LoopStart Value="0" />
 											<LoopEnd Value="0.712500000000000022" />
@@ -14191,8 +14871,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="0.9397351742" />
 										<WarpMarkers>
-											<WarpMarker Id="224" SecTime="0" BeatTime="0" />
-											<WarpMarker Id="225" SecTime="0.0187499999999999993" BeatTime="0.03125" />
+											<WarpMarker Id="232" SecTime="0" BeatTime="0" />
+											<WarpMarker Id="233" SecTime="0.0187499999999999993" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="118" SecTime="0" BeatTime="0" />
@@ -14201,11 +14881,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="35" Time="49.972429913836166">
+									<AudioClip Id="35" Time="51.972429913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="49.972429913836166" />
-										<CurrentEnd Value="51.034929913836166" />
+										<CurrentStart Value="51.972429913836166" />
+										<CurrentEnd Value="53.034929913836166" />
 										<Loop>
 											<LoopStart Value="572.70340409590381" />
 											<LoopEnd Value="573.34090409590181" />
@@ -14328,8 +15008,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="456" SecTime="572.70340409590381" BeatTime="0" />
-											<WarpMarker Id="457" SecTime="572.72215409590376" BeatTime="0.03125" />
+											<WarpMarker Id="464" SecTime="572.70340409590381" BeatTime="0" />
+											<WarpMarker Id="465" SecTime="572.72215409590376" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="350" SecTime="572.70340409590381" BeatTime="0" />
@@ -14338,11 +15018,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="34" Time="51.034929913836166">
+									<AudioClip Id="34" Time="53.034929913836166">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="51.034929913836166" />
-										<CurrentEnd Value="52.31436011904762" />
+										<CurrentStart Value="53.034929913836166" />
+										<CurrentEnd Value="54.31436011904762" />
 										<Loop>
 											<LoopStart Value="580.86605243714621" />
 											<LoopEnd Value="581.63371056027142" />
@@ -14465,8 +15145,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1246" SecTime="580.86605243714621" BeatTime="0" />
-											<WarpMarker Id="1247" SecTime="580.88480243714616" BeatTime="0.03125" />
+											<WarpMarker Id="1254" SecTime="580.86605243714621" BeatTime="0" />
+											<WarpMarker Id="1255" SecTime="580.88480243714616" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1140" SecTime="580.86605243714621" BeatTime="0" />
@@ -14475,11 +15155,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="33" Time="52.31436011904762">
+									<AudioClip Id="33" Time="54.31436011904762">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="52.31436011904762" />
-										<CurrentEnd Value="53.68936011904762" />
+										<CurrentStart Value="54.31436011904762" />
+										<CurrentEnd Value="55.68936011904762" />
 										<Loop>
 											<LoopStart Value="585.49367166519471" />
 											<LoopEnd Value="586.31867166519305" />
@@ -14602,8 +15282,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="572" SecTime="585.49367166519471" BeatTime="0" />
-											<WarpMarker Id="573" SecTime="585.51242166519467" BeatTime="0.03125" />
+											<WarpMarker Id="580" SecTime="585.49367166519471" BeatTime="0" />
+											<WarpMarker Id="581" SecTime="585.51242166519467" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="466" SecTime="585.49367166519471" BeatTime="0" />
@@ -14612,11 +15292,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="32" Time="53.68936011904762">
+									<AudioClip Id="32" Time="55.68936011904762">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="53.68936011904762" />
-										<CurrentEnd Value="54.68936011904762" />
+										<CurrentStart Value="55.68936011904762" />
+										<CurrentEnd Value="56.68936011904762" />
 										<Loop>
 											<LoopStart Value="604.94214142875762" />
 											<LoopEnd Value="605.54214142875571" />
@@ -14739,8 +15419,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="548" SecTime="604.94214142875762" BeatTime="0" />
-											<WarpMarker Id="549" SecTime="604.96089142875758" BeatTime="0.03125" />
+											<WarpMarker Id="556" SecTime="604.94214142875762" BeatTime="0" />
+											<WarpMarker Id="557" SecTime="604.96089142875758" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="442" SecTime="604.94214142875762" BeatTime="0" />
@@ -14749,11 +15429,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="31" Time="54.68936011904762">
+									<AudioClip Id="31" Time="56.68936011904762">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="54.68936011904762" />
-										<CurrentEnd Value="55.56436011904762" />
+										<CurrentStart Value="56.68936011904762" />
+										<CurrentEnd Value="57.56436011904762" />
 										<Loop>
 											<LoopStart Value="609.09349853932281" />
 											<LoopEnd Value="609.61849853932199" />
@@ -14876,8 +15556,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="610" SecTime="609.09349853932281" BeatTime="0" />
-											<WarpMarker Id="611" SecTime="609.11224853932276" BeatTime="0.03125" />
+											<WarpMarker Id="618" SecTime="609.09349853932281" BeatTime="0" />
+											<WarpMarker Id="619" SecTime="609.11224853932276" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="504" SecTime="609.09349853932281" BeatTime="0" />
@@ -14886,11 +15566,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="30" Time="55.56436011904762">
+									<AudioClip Id="30" Time="57.56436011904762">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="55.56436011904762" />
-										<CurrentEnd Value="56.81436011904762" />
+										<CurrentStart Value="57.56436011904762" />
+										<CurrentEnd Value="58.81436011904762" />
 										<Loop>
 											<LoopStart Value="620.03517919699743" />
 											<LoopEnd Value="620.78517919699698" />
@@ -15013,8 +15693,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="0.8815297484" />
 										<WarpMarkers>
-											<WarpMarker Id="824" SecTime="620.03517919699743" BeatTime="0" />
-											<WarpMarker Id="825" SecTime="620.05392919699739" BeatTime="0.03125" />
+											<WarpMarker Id="832" SecTime="620.03517919699743" BeatTime="0" />
+											<WarpMarker Id="833" SecTime="620.05392919699739" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="718" SecTime="620.03517919699743" BeatTime="0" />
@@ -15023,11 +15703,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="28" Time="56.81436011904762">
+									<AudioClip Id="28" Time="58.81436011904762">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="56.81436011904762" />
-										<CurrentEnd Value="57.25186011904762" />
+										<CurrentStart Value="58.81436011904762" />
+										<CurrentEnd Value="59.25186011904762" />
 										<Loop>
 											<LoopStart Value="661.85737614711115" />
 											<LoopEnd Value="662.11987614711097" />
@@ -15150,8 +15830,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="674" SecTime="661.85737614711115" BeatTime="0" />
-											<WarpMarker Id="675" SecTime="661.87612614711111" BeatTime="0.03125" />
+											<WarpMarker Id="682" SecTime="661.85737614711115" BeatTime="0" />
+											<WarpMarker Id="683" SecTime="661.87612614711111" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="568" SecTime="661.85737614711115" BeatTime="0" />
@@ -15160,11 +15840,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="27" Time="57.25186011904762">
+									<AudioClip Id="27" Time="59.25186011904762">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="57.25186011904762" />
-										<CurrentEnd Value="58.501347090409588" />
+										<CurrentStart Value="59.25186011904762" />
+										<CurrentEnd Value="60.501347090409588" />
 										<Loop>
 											<LoopStart Value="683.93003280637868" />
 											<LoopEnd Value="684.67972498919585" />
@@ -15287,8 +15967,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="730" SecTime="683.93003280637868" BeatTime="0" />
-											<WarpMarker Id="731" SecTime="683.94878280637863" BeatTime="0.03125" />
+											<WarpMarker Id="738" SecTime="683.93003280637868" BeatTime="0" />
+											<WarpMarker Id="739" SecTime="683.94878280637863" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="624" SecTime="683.93003280637868" BeatTime="0" />
@@ -15297,11 +15977,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="26" Time="58.501347090409588">
+									<AudioClip Id="26" Time="60.501347090409588">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="58.501347090409588" />
-										<CurrentEnd Value="59.751347090409588" />
+										<CurrentStart Value="60.501347090409588" />
+										<CurrentEnd Value="61.751347090409588" />
 										<Loop>
 											<LoopStart Value="691.8174136499174" />
 											<LoopEnd Value="692.56741364991649" />
@@ -15424,8 +16104,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="598" SecTime="691.8174136499174" BeatTime="0" />
-											<WarpMarker Id="599" SecTime="691.83616364991735" BeatTime="0.03125" />
+											<WarpMarker Id="606" SecTime="691.8174136499174" BeatTime="0" />
+											<WarpMarker Id="607" SecTime="691.83616364991735" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="492" SecTime="691.8174136499174" BeatTime="0" />
@@ -15434,11 +16114,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="25" Time="59.751347090409588">
+									<AudioClip Id="25" Time="61.751347090409588">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="59.751347090409588" />
-										<CurrentEnd Value="60.751347090409588" />
+										<CurrentStart Value="61.751347090409588" />
+										<CurrentEnd Value="62.751347090409588" />
 										<Loop>
 											<LoopStart Value="696.2072706731484" />
 											<LoopEnd Value="696.80727067314729" />
@@ -15561,8 +16241,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="871" SecTime="696.2072706731484" BeatTime="0" />
-											<WarpMarker Id="872" SecTime="696.22602067314835" BeatTime="0.03125" />
+											<WarpMarker Id="879" SecTime="696.2072706731484" BeatTime="0" />
+											<WarpMarker Id="880" SecTime="696.22602067314835" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="765" SecTime="696.2072706731484" BeatTime="0" />
@@ -15571,11 +16251,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="24" Time="60.751347090409588">
+									<AudioClip Id="24" Time="62.751347090409588">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="60.751347090409588" />
-										<CurrentEnd Value="62.251347090409588" />
+										<CurrentStart Value="62.751347090409588" />
+										<CurrentEnd Value="64.251347090409595" />
 										<Loop>
 											<LoopStart Value="699.74086250845608" />
 											<LoopEnd Value="700.64086250845139" />
@@ -15698,8 +16378,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="666" SecTime="699.74086250845608" BeatTime="0" />
-											<WarpMarker Id="667" SecTime="699.75961250845603" BeatTime="0.03125" />
+											<WarpMarker Id="674" SecTime="699.74086250845608" BeatTime="0" />
+											<WarpMarker Id="675" SecTime="699.75961250845603" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="560" SecTime="699.74086250845608" BeatTime="0" />
@@ -15708,11 +16388,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="23" Time="62.251347090409588">
+									<AudioClip Id="23" Time="64.251347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="62.251347090409588" />
-										<CurrentEnd Value="63.251347090409588" />
+										<CurrentStart Value="64.251347090409595" />
+										<CurrentEnd Value="65.251347090409595" />
 										<Loop>
 											<LoopStart Value="703.59769059656594" />
 											<LoopEnd Value="704.19769059656392" />
@@ -15835,8 +16515,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1275" SecTime="703.59769059656594" BeatTime="0" />
-											<WarpMarker Id="1276" SecTime="703.61644059656589" BeatTime="0.03125" />
+											<WarpMarker Id="1283" SecTime="703.59769059656594" BeatTime="0" />
+											<WarpMarker Id="1284" SecTime="703.61644059656589" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1169" SecTime="703.59769059656594" BeatTime="0" />
@@ -15845,11 +16525,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="22" Time="63.251347090409588">
+									<AudioClip Id="22" Time="65.251347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="63.251347090409588" />
-										<CurrentEnd Value="63.808520906177158" />
+										<CurrentStart Value="65.251347090409595" />
+										<CurrentEnd Value="65.808520906177151" />
 										<Loop>
 											<LoopStart Value="709.28452960643244" />
 											<LoopEnd Value="709.61883389589252" />
@@ -15972,8 +16652,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="770" SecTime="709.28452960643244" BeatTime="0" />
-											<WarpMarker Id="771" SecTime="709.3032796064324" BeatTime="0.03125" />
+											<WarpMarker Id="778" SecTime="709.28452960643244" BeatTime="0" />
+											<WarpMarker Id="779" SecTime="709.3032796064324" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="664" SecTime="709.28452960643244" BeatTime="0" />
@@ -15982,11 +16662,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="75" Time="63.808520906177158">
+									<AudioClip Id="75" Time="65.808520906177151">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="63.808520906177158" />
-										<CurrentEnd Value="64.126347090409595" />
+										<CurrentStart Value="65.808520906177151" />
+										<CurrentEnd Value="66.126347090409595" />
 										<Loop>
 											<LoopStart Value="709.63695249604223" />
 											<LoopEnd Value="709.82764820658099" />
@@ -16109,9 +16789,9 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1584" SecTime="671.35183995233592" BeatTime="-63.808520906177158" />
-											<WarpMarker Id="1582" SecTime="709.63695249604223" BeatTime="0" />
-											<WarpMarker Id="1583" SecTime="709.65570249604218" BeatTime="0.03125" />
+											<WarpMarker Id="1596" SecTime="670.15183995233599" BeatTime="-65.808520906177151" />
+											<WarpMarker Id="1594" SecTime="709.63695249604223" BeatTime="0" />
+											<WarpMarker Id="1595" SecTime="709.65570249604218" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1455" SecTime="670.15264820658172" BeatTime="-65.80717381576757" />
@@ -16121,11 +16801,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="21" Time="64.126347090409595">
+									<AudioClip Id="21" Time="66.126347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="64.126347090409595" />
-										<CurrentEnd Value="65.126347090409595" />
+										<CurrentStart Value="66.126347090409595" />
+										<CurrentEnd Value="67.126347090409595" />
 										<Loop>
 											<LoopStart Value="716.74516565892804" />
 											<LoopEnd Value="717.34516565892773" />
@@ -16248,8 +16928,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="830" SecTime="716.74516565892804" BeatTime="0" />
-											<WarpMarker Id="831" SecTime="716.763915658928" BeatTime="0.03125" />
+											<WarpMarker Id="838" SecTime="716.74516565892804" BeatTime="0" />
+											<WarpMarker Id="839" SecTime="716.763915658928" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="724" SecTime="716.74516565892804" BeatTime="0" />
@@ -16258,11 +16938,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="20" Time="65.126347090409595">
+									<AudioClip Id="20" Time="67.126347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="65.126347090409595" />
-										<CurrentEnd Value="66.376347090409595" />
+										<CurrentStart Value="67.126347090409595" />
+										<CurrentEnd Value="68.376347090409595" />
 										<Loop>
 											<LoopStart Value="721.94651294243363" />
 											<LoopEnd Value="722.69651294243158" />
@@ -16385,8 +17065,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="828" SecTime="721.94651294243363" BeatTime="0" />
-											<WarpMarker Id="829" SecTime="721.96526294243358" BeatTime="0.03125" />
+											<WarpMarker Id="836" SecTime="721.94651294243363" BeatTime="0" />
+											<WarpMarker Id="837" SecTime="721.96526294243358" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="722" SecTime="721.94651294243363" BeatTime="0" />
@@ -16395,11 +17075,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="19" Time="66.376347090409595">
+									<AudioClip Id="19" Time="68.376347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="66.376347090409595" />
-										<CurrentEnd Value="67.501347090409595" />
+										<CurrentStart Value="68.376347090409595" />
+										<CurrentEnd Value="69.501347090409595" />
 										<Loop>
 											<LoopStart Value="725.68115894939331" />
 											<LoopEnd Value="726.35615894939247" />
@@ -16522,8 +17202,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="670" SecTime="725.68115894939331" BeatTime="0" />
-											<WarpMarker Id="671" SecTime="725.69990894939326" BeatTime="0.03125" />
+											<WarpMarker Id="678" SecTime="725.68115894939331" BeatTime="0" />
+											<WarpMarker Id="679" SecTime="725.69990894939326" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="564" SecTime="725.68115894939331" BeatTime="0" />
@@ -16532,11 +17212,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="18" Time="67.501347090409595">
+									<AudioClip Id="18" Time="69.501347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="67.501347090409595" />
-										<CurrentEnd Value="68.751347090409595" />
+										<CurrentStart Value="69.501347090409595" />
+										<CurrentEnd Value="70.751347090409595" />
 										<Loop>
 											<LoopStart Value="729.2428769959721" />
 											<LoopEnd Value="729.9928769959688" />
@@ -16659,8 +17339,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1302" SecTime="729.2428769959721" BeatTime="0" />
-											<WarpMarker Id="1303" SecTime="729.26162699597205" BeatTime="0.03125" />
+											<WarpMarker Id="1310" SecTime="729.2428769959721" BeatTime="0" />
+											<WarpMarker Id="1311" SecTime="729.26162699597205" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1196" SecTime="729.2428769959721" BeatTime="0" />
@@ -16669,11 +17349,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="17" Time="68.751347090409595">
+									<AudioClip Id="17" Time="70.751347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="68.751347090409595" />
-										<CurrentEnd Value="70.251347090409595" />
+										<CurrentStart Value="70.751347090409595" />
+										<CurrentEnd Value="72.251347090409595" />
 										<Loop>
 											<LoopStart Value="758.14946974507393" />
 											<LoopEnd Value="759.04946974507402" />
@@ -16796,8 +17476,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="676" SecTime="758.14946974507393" BeatTime="0" />
-											<WarpMarker Id="677" SecTime="758.16821974507388" BeatTime="0.03125" />
+											<WarpMarker Id="684" SecTime="758.14946974507393" BeatTime="0" />
+											<WarpMarker Id="685" SecTime="758.16821974507388" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="570" SecTime="758.14946974507393" BeatTime="0" />
@@ -16806,11 +17486,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="16" Time="70.251347090409595">
+									<AudioClip Id="16" Time="72.251347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="70.251347090409595" />
-										<CurrentEnd Value="71.501347090409595" />
+										<CurrentStart Value="72.251347090409595" />
+										<CurrentEnd Value="73.501347090409595" />
 										<Loop>
 											<LoopStart Value="761.92022742882125" />
 											<LoopEnd Value="762.67022742881909" />
@@ -16933,8 +17613,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1524" SecTime="761.92022742882125" BeatTime="0" />
-											<WarpMarker Id="1525" SecTime="761.9389774288212" BeatTime="0.03125" />
+											<WarpMarker Id="1532" SecTime="761.92022742882125" BeatTime="0" />
+											<WarpMarker Id="1533" SecTime="761.9389774288212" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1418" SecTime="761.92022742882125" BeatTime="0" />
@@ -16943,11 +17623,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="15" Time="71.501347090409595">
+									<AudioClip Id="15" Time="73.501347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="71.501347090409595" />
-										<CurrentEnd Value="72.751347090409595" />
+										<CurrentStart Value="73.501347090409595" />
+										<CurrentEnd Value="74.751347090409595" />
 										<Loop>
 											<LoopStart Value="765.73347368957832" />
 											<LoopEnd Value="766.4834736895782" />
@@ -17070,8 +17750,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="827" SecTime="765.73347368957832" BeatTime="0" />
-											<WarpMarker Id="828" SecTime="765.75222368957827" BeatTime="0.03125" />
+											<WarpMarker Id="835" SecTime="765.73347368957832" BeatTime="0" />
+											<WarpMarker Id="836" SecTime="765.75222368957827" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="721" SecTime="765.73347368957832" BeatTime="0" />
@@ -17080,11 +17760,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="14" Time="72.751347090409595">
+									<AudioClip Id="14" Time="74.751347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="72.751347090409595" />
-										<CurrentEnd Value="74.396333354145852" />
+										<CurrentStart Value="74.751347090409595" />
+										<CurrentEnd Value="76.396333354145852" />
 										<Loop>
 											<LoopStart Value="769.11573957292705" />
 											<LoopEnd Value="770.10273133116402" />
@@ -17207,8 +17887,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="554" SecTime="769.11573957292705" BeatTime="0" />
-											<WarpMarker Id="555" SecTime="769.13448957292701" BeatTime="0.03125" />
+											<WarpMarker Id="562" SecTime="769.11573957292705" BeatTime="0" />
+											<WarpMarker Id="563" SecTime="769.13448957292701" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="448" SecTime="769.11573957292705" BeatTime="0" />
@@ -17217,11 +17897,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="13" Time="74.396333354145852">
+									<AudioClip Id="13" Time="76.396333354145852">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="74.396333354145852" />
-										<CurrentEnd Value="75.501347090409595" />
+										<CurrentStart Value="76.396333354145852" />
+										<CurrentEnd Value="77.501347090409595" />
 										<Loop>
 											<LoopStart Value="776.24588895312422" />
 											<LoopEnd Value="776.9088971948803" />
@@ -17344,8 +18024,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="960" SecTime="776.24588895312422" BeatTime="0" />
-											<WarpMarker Id="961" SecTime="776.26463895312418" BeatTime="0.03125" />
+											<WarpMarker Id="968" SecTime="776.24588895312422" BeatTime="0" />
+											<WarpMarker Id="969" SecTime="776.26463895312418" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="854" SecTime="776.24588895312422" BeatTime="0" />
@@ -17354,11 +18034,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="12" Time="75.501347090409595">
+									<AudioClip Id="12" Time="77.501347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="75.501347090409595" />
-										<CurrentEnd Value="76.751347090409595" />
+										<CurrentStart Value="77.501347090409595" />
+										<CurrentEnd Value="78.751347090409595" />
 										<Loop>
 											<LoopStart Value="779.57115427958433" />
 											<LoopEnd Value="780.32115427958161" />
@@ -17481,8 +18161,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1096" SecTime="779.57115427958433" BeatTime="0" />
-											<WarpMarker Id="1097" SecTime="779.58990427958429" BeatTime="0.03125" />
+											<WarpMarker Id="1104" SecTime="779.57115427958433" BeatTime="0" />
+											<WarpMarker Id="1105" SecTime="779.58990427958429" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="990" SecTime="779.57115427958433" BeatTime="0" />
@@ -17491,11 +18171,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="11" Time="76.751347090409595">
+									<AudioClip Id="11" Time="78.751347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="76.751347090409595" />
-										<CurrentEnd Value="78.251347090409595" />
+										<CurrentStart Value="78.751347090409595" />
+										<CurrentEnd Value="80.251347090409595" />
 										<Loop>
 											<LoopStart Value="783.87971763431324" />
 											<LoopEnd Value="784.77971763431196" />
@@ -17618,8 +18298,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="614" SecTime="783.87971763431324" BeatTime="0" />
-											<WarpMarker Id="615" SecTime="783.89846763431319" BeatTime="0.03125" />
+											<WarpMarker Id="622" SecTime="783.87971763431324" BeatTime="0" />
+											<WarpMarker Id="623" SecTime="783.89846763431319" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="508" SecTime="783.87971763431324" BeatTime="0" />
@@ -17628,11 +18308,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="10" Time="78.251347090409595">
+									<AudioClip Id="10" Time="80.251347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="78.251347090409595" />
-										<CurrentEnd Value="79.751347090409595" />
+										<CurrentStart Value="80.251347090409595" />
+										<CurrentEnd Value="81.751347090409595" />
 										<Loop>
 											<LoopStart Value="791.18564560439563" />
 											<LoopEnd Value="792.08564560439481" />
@@ -17755,8 +18435,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="566" SecTime="791.18564560439563" BeatTime="0" />
-											<WarpMarker Id="567" SecTime="791.20439560439559" BeatTime="0.03125" />
+											<WarpMarker Id="574" SecTime="791.18564560439563" BeatTime="0" />
+											<WarpMarker Id="575" SecTime="791.20439560439559" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="460" SecTime="791.18564560439563" BeatTime="0" />
@@ -17765,11 +18445,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="9" Time="79.751347090409595">
+									<AudioClip Id="9" Time="81.751347090409595">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="79.751347090409595" />
-										<CurrentEnd Value="81.070440497002991" />
+										<CurrentStart Value="81.751347090409595" />
+										<CurrentEnd Value="83.070440497002991" />
 										<Loop>
 											<LoopStart Value="800.42143216158831" />
 											<LoopEnd Value="801.21288820554219" />
@@ -17892,8 +18572,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="570" SecTime="800.42143216158831" BeatTime="0" />
-											<WarpMarker Id="571" SecTime="800.44018216158827" BeatTime="0.03125" />
+											<WarpMarker Id="578" SecTime="800.42143216158831" BeatTime="0" />
+											<WarpMarker Id="579" SecTime="800.44018216158827" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="464" SecTime="800.42143216158831" BeatTime="0" />
@@ -17902,11 +18582,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="8" Time="81.070440497002991">
+									<AudioClip Id="8" Time="83.070440497002991">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="81.070440497002991" />
-										<CurrentEnd Value="82.570440497002991" />
+										<CurrentStart Value="83.070440497002991" />
+										<CurrentEnd Value="84.570440497002991" />
 										<Loop>
 											<LoopStart Value="804.0087601461039" />
 											<LoopEnd Value="804.90876014609967" />
@@ -18029,8 +18709,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="570" SecTime="804.0087601461039" BeatTime="0" />
-											<WarpMarker Id="571" SecTime="804.02751014610385" BeatTime="0.03125" />
+											<WarpMarker Id="578" SecTime="804.0087601461039" BeatTime="0" />
+											<WarpMarker Id="579" SecTime="804.02751014610385" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="464" SecTime="804.0087601461039" BeatTime="0" />
@@ -18039,11 +18719,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="7" Time="82.570440497002991">
+									<AudioClip Id="7" Time="84.570440497002991">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="82.570440497002991" />
-										<CurrentEnd Value="84.070440497002991" />
+										<CurrentStart Value="84.570440497002991" />
+										<CurrentEnd Value="86.070440497002991" />
 										<Loop>
 											<LoopStart Value="807.46052026098891" />
 											<LoopEnd Value="808.36052026098332" />
@@ -18166,8 +18846,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="572" SecTime="807.46052026098891" BeatTime="0" />
-											<WarpMarker Id="573" SecTime="807.47927026098887" BeatTime="0.03125" />
+											<WarpMarker Id="580" SecTime="807.46052026098891" BeatTime="0" />
+											<WarpMarker Id="581" SecTime="807.47927026098887" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="466" SecTime="807.46052026098891" BeatTime="0" />
@@ -18176,11 +18856,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="6" Time="84.070440497002991">
+									<AudioClip Id="6" Time="86.070440497002991">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="84.070440497002991" />
-										<CurrentEnd Value="85.320440497002991" />
+										<CurrentStart Value="86.070440497002991" />
+										<CurrentEnd Value="87.320440497002991" />
 										<Loop>
 											<LoopStart Value="831.95511093292816" />
 											<LoopEnd Value="832.70511093292771" />
@@ -18303,8 +18983,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="824" SecTime="831.95511093292816" BeatTime="0" />
-											<WarpMarker Id="825" SecTime="831.97386093292812" BeatTime="0.03125" />
+											<WarpMarker Id="832" SecTime="831.95511093292816" BeatTime="0" />
+											<WarpMarker Id="833" SecTime="831.97386093292812" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="718" SecTime="831.95511093292816" BeatTime="0" />
@@ -18313,11 +18993,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="5" Time="85.320440497002991">
+									<AudioClip Id="5" Time="87.320440497002991">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="85.320440497002991" />
-										<CurrentEnd Value="86.46641717657343" />
+										<CurrentStart Value="87.320440497002991" />
+										<CurrentEnd Value="88.46641717657343" />
 										<Loop>
 											<LoopStart Value="842.15473356469442" />
 											<LoopEnd Value="842.84231957243674" />
@@ -18440,8 +19120,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="612" SecTime="842.15473356469442" BeatTime="0" />
-											<WarpMarker Id="613" SecTime="842.17348356469438" BeatTime="0.03125" />
+											<WarpMarker Id="620" SecTime="842.15473356469442" BeatTime="0" />
+											<WarpMarker Id="621" SecTime="842.17348356469438" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="498" SecTime="842.15473356469442" BeatTime="0" />
@@ -18450,11 +19130,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="3" Time="86.46641717657343">
+									<AudioClip Id="3" Time="88.46641717657343">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="86.46641717657343" />
-										<CurrentEnd Value="88.006886602980359" />
+										<CurrentStart Value="88.46641717657343" />
+										<CurrentEnd Value="90.006886602980359" />
 										<Loop>
 											<LoopStart Value="867.01346315270905" />
 											<LoopEnd Value="867.93774480854745" />
@@ -18577,8 +19257,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="626" SecTime="867.01346315270905" BeatTime="0" />
-											<WarpMarker Id="627" SecTime="867.03221315270901" BeatTime="0.03125" />
+											<WarpMarker Id="634" SecTime="867.01346315270905" BeatTime="0" />
+											<WarpMarker Id="635" SecTime="867.03221315270901" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="516" SecTime="867.01346315270905" BeatTime="0" />
@@ -18587,11 +19267,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="2" Time="88.006886602980359">
+									<AudioClip Id="2" Time="90.006886602980359">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="88.006886602980359" />
-										<CurrentEnd Value="89.334823769980019" />
+										<CurrentStart Value="90.006886602980359" />
+										<CurrentEnd Value="91.334823769980019" />
 										<Loop>
 											<LoopStart Value="875.13370228007716" />
 											<LoopEnd Value="875.93046458027857" />
@@ -18714,8 +19394,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="702" SecTime="875.13370228007716" BeatTime="0" />
-											<WarpMarker Id="703" SecTime="875.15245228007711" BeatTime="0.03125" />
+											<WarpMarker Id="710" SecTime="875.13370228007716" BeatTime="0" />
+											<WarpMarker Id="711" SecTime="875.15245228007711" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="552" SecTime="875.13370228007716" BeatTime="0" />
@@ -18724,11 +19404,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="1" Time="89.334823769980019">
+									<AudioClip Id="1" Time="91.334823769980019">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="89.334823769980019" />
-										<CurrentEnd Value="90.569386602980359" />
+										<CurrentStart Value="91.334823769980019" />
+										<CurrentEnd Value="92.569386602980359" />
 										<Loop>
 											<LoopStart Value="884.30223963536469" />
 											<LoopEnd Value="885.04297733516182" />
@@ -18851,8 +19531,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="691" SecTime="884.30223963536469" BeatTime="0" />
-											<WarpMarker Id="692" SecTime="884.32098963536464" BeatTime="0.03125" />
+											<WarpMarker Id="699" SecTime="884.30223963536469" BeatTime="0" />
+											<WarpMarker Id="700" SecTime="884.32098963536464" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="524" SecTime="884.29980425824181" BeatTime="0" />
@@ -18861,11 +19541,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="0" Time="90.569386602980359">
+									<AudioClip Id="0" Time="92.569386602980359">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="90.569386602980359" />
-										<CurrentEnd Value="91.647323769980019" />
+										<CurrentStart Value="92.569386602980359" />
+										<CurrentEnd Value="93.647323769980019" />
 										<Loop>
 											<LoopStart Value="887.94556281926589" />
 											<LoopEnd Value="888.59232511946288" />
@@ -18988,9 +19668,9 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="825" SecTime="833.60393085747762" BeatTime="-90.569386602980359" />
-											<WarpMarker Id="823" SecTime="887.94556281926589" BeatTime="0" />
-											<WarpMarker Id="824" SecTime="887.96431281926584" BeatTime="0.03125" />
+											<WarpMarker Id="831" SecTime="832.40393085747769" BeatTime="-92.569386602980359" />
+											<WarpMarker Id="826" SecTime="887.94556281926589" BeatTime="0" />
+											<WarpMarker Id="827" SecTime="887.96431281926584" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="640" SecTime="831.09556281926587" BeatTime="-94.75" />
@@ -19546,11 +20226,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="19" Time="91.647323769980019">
+									<AudioClip Id="19" Time="93.647323769980019">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="91.647323769980019" />
-										<CurrentEnd Value="93.127163461538458" />
+										<CurrentStart Value="93.647323769980019" />
+										<CurrentEnd Value="95.127163461538458" />
 										<Loop>
 											<LoopStart Value="21.211086633377423" />
 											<LoopEnd Value="22.098990448312577" />
@@ -19673,8 +20353,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1037" SecTime="21.211086633377423" BeatTime="0" />
-											<WarpMarker Id="1038" SecTime="21.229836633377424" BeatTime="0.03125" />
+											<WarpMarker Id="1045" SecTime="21.211086633377423" BeatTime="0" />
+											<WarpMarker Id="1046" SecTime="21.229836633377424" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="766" SecTime="21.198990448312486" BeatTime="0" />
@@ -19683,11 +20363,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="18" Time="93.127163461538458">
+									<AudioClip Id="18" Time="95.127163461538458">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="93.127163461538458" />
-										<CurrentEnd Value="96.647323769980019" />
+										<CurrentStart Value="95.127163461538458" />
+										<CurrentEnd Value="98.647323769980019" />
 										<Loop>
 											<LoopStart Value="22.199999999999999" />
 											<LoopEnd Value="24.312096185064846" />
@@ -19810,8 +20490,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="486" SecTime="22.199999999999999" BeatTime="0" />
-											<WarpMarker Id="487" SecTime="22.21875" BeatTime="0.03125" />
+											<WarpMarker Id="494" SecTime="22.199999999999999" BeatTime="0" />
+											<WarpMarker Id="495" SecTime="22.21875" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="316" SecTime="22.199999999999999" BeatTime="0" />
@@ -19820,11 +20500,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="17" Time="96.647323769980019">
+									<AudioClip Id="17" Time="98.647323769980019">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="96.647323769980019" />
-										<CurrentEnd Value="98.647323769980019" />
+										<CurrentStart Value="98.647323769980019" />
+										<CurrentEnd Value="100.64732376998002" />
 										<Loop>
 											<LoopStart Value="24.683826676672499" />
 											<LoopEnd Value="25.88382667667247" />
@@ -19947,8 +20627,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="476" SecTime="24.683826676672499" BeatTime="0" />
-											<WarpMarker Id="477" SecTime="24.7025766766725" BeatTime="0.03125" />
+											<WarpMarker Id="484" SecTime="24.683826676672499" BeatTime="0" />
+											<WarpMarker Id="485" SecTime="24.7025766766725" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="316" SecTime="24.599999999999998" BeatTime="0" />
@@ -19957,11 +20637,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="24" Time="98.647323769980019">
+									<AudioClip Id="24" Time="100.64732376998002">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="98.647323769980019" />
-										<CurrentEnd Value="100.89732376998002" />
+										<CurrentStart Value="100.64732376998002" />
+										<CurrentEnd Value="102.89732376998002" />
 										<Loop>
 											<LoopStart Value="2" />
 											<LoopEnd Value="4.25" />
@@ -20637,11 +21317,11 @@
 						<Sample>
 							<ArrangerAutomation>
 								<Events>
-									<AudioClip Id="20" Time="101.15363126456876">
+									<AudioClip Id="20" Time="103.15363126456876">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="101.15363126456876" />
-										<CurrentEnd Value="102.64732376998002" />
+										<CurrentStart Value="103.15363126456876" />
+										<CurrentEnd Value="104.64732376998002" />
 										<Loop>
 											<LoopStart Value="58.199999999999996" />
 											<LoopEnd Value="59.096215503246597" />
@@ -20764,8 +21444,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="628" SecTime="58.199999999999996" BeatTime="0" />
-											<WarpMarker Id="629" SecTime="58.218749999999993" BeatTime="0.03125" />
+											<WarpMarker Id="636" SecTime="58.199999999999996" BeatTime="0" />
+											<WarpMarker Id="637" SecTime="58.218749999999993" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="440" SecTime="58.199999999999996" BeatTime="0" />
@@ -20774,11 +21454,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="19" Time="102.64732376998002">
+									<AudioClip Id="19" Time="104.64732376998002">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="102.64732376998002" />
-										<CurrentEnd Value="103.64732376998002" />
+										<CurrentStart Value="104.64732376998002" />
+										<CurrentEnd Value="105.64732376998002" />
 										<Loop>
 											<LoopStart Value="82.212304258241744" />
 											<LoopEnd Value="82.812304258241511" />
@@ -20901,8 +21581,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="488" SecTime="82.212304258241744" BeatTime="0" />
-											<WarpMarker Id="489" SecTime="82.231054258241741" BeatTime="0.03125" />
+											<WarpMarker Id="496" SecTime="82.212304258241744" BeatTime="0" />
+											<WarpMarker Id="497" SecTime="82.231054258241741" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="348" SecTime="82.212304258241744" BeatTime="0" />
@@ -20911,11 +21591,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="18" Time="103.64732376998002">
+									<AudioClip Id="18" Time="105.64732376998002">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="103.64732376998002" />
-										<CurrentEnd Value="105.14732376998002" />
+										<CurrentStart Value="105.64732376998002" />
+										<CurrentEnd Value="107.14732376998002" />
 										<Loop>
 											<LoopStart Value="276.86955400119274" />
 											<LoopEnd Value="277.76955400119368" />
@@ -21038,8 +21718,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1413" SecTime="276.86955400119274" BeatTime="0" />
-											<WarpMarker Id="1414" SecTime="276.88830400119275" BeatTime="0.03125" />
+											<WarpMarker Id="1421" SecTime="276.86955400119274" BeatTime="0" />
+											<WarpMarker Id="1422" SecTime="276.88830400119275" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1217" SecTime="276.86955400119274" BeatTime="0" />
@@ -21048,11 +21728,11 @@
 										<MarkersGenerated Value="false" />
 										<IsSongTempoLeader Value="false" />
 									</AudioClip>
-									<AudioClip Id="17" Time="105.14732376998002">
+									<AudioClip Id="17" Time="107.14732376998002">
 										<LomId Value="0" />
 										<LomIdView Value="0" />
-										<CurrentStart Value="105.14732376998002" />
-										<CurrentEnd Value="106.71641717657343" />
+										<CurrentStart Value="107.14732376998002" />
+										<CurrentEnd Value="108.71641717657343" />
 										<Loop>
 											<LoopStart Value="324.81365738271279" />
 											<LoopEnd Value="325.75511342666994" />
@@ -21175,8 +21855,8 @@
 										<PitchFine Value="0" />
 										<SampleVolume Value="1" />
 										<WarpMarkers>
-											<WarpMarker Id="1468" SecTime="324.81365738271279" BeatTime="0" />
-											<WarpMarker Id="1469" SecTime="324.8324073827128" BeatTime="0.03125" />
+											<WarpMarker Id="1470" SecTime="324.81365738271279" BeatTime="0" />
+											<WarpMarker Id="1471" SecTime="324.8324073827128" BeatTime="0.03125" />
 										</WarpMarkers>
 										<SavedWarpMarkersForStretched>
 											<WarpMarker Id="1304" SecTime="324.81365738271279" BeatTime="0" />
@@ -21392,7 +22072,7 @@
 				</DeviceChain>
 				<IsTuned Value="true" />
 			</AudioTrack>
-			<AudioTrack Id="28" SelectedToolPanel="7" SelectedTransformationName="" SelectedGeneratorName="">
+			<AudioTrack Id="28" SelectedToolPanel="3" SelectedTransformationName="" SelectedGeneratorName="">
 				<LomId Value="0" />
 				<LomIdView Value="0" />
 				<IsContentSelectedInDocument Value="true" />
@@ -21441,8 +22121,8 @@
 					</AutomationLanes>
 					<ClipEnvelopeChooserViewState>
 						<SelectedDevice Value="4" />
-						<SelectedEnvelope Value="6" />
-						<PreferModulationVisible Value="false" />
+						<SelectedEnvelope Value="13" />
+						<PreferModulationVisible Value="true" />
 					</ClipEnvelopeChooserViewState>
 					<AudioInputRouting>
 						<Target Value="AudioIn/Track.26/TrackOut" />
@@ -25100,10 +25780,10 @@
 				</DeviceChain>
 				<IsTuned Value="true" />
 			</AudioTrack>
-			<AudioTrack Id="29" SelectedToolPanel="7" SelectedTransformationName="" SelectedGeneratorName="">
+			<AudioTrack Id="29" SelectedToolPanel="3" SelectedTransformationName="" SelectedGeneratorName="">
 				<LomId Value="0" />
 				<LomIdView Value="0" />
-				<IsContentSelectedInDocument Value="true" />
+				<IsContentSelectedInDocument Value="false" />
 				<PreferredContentViewMode Value="0" />
 				<TrackDelay>
 					<Value Value="0" />
@@ -25149,8 +25829,8 @@
 					</AutomationLanes>
 					<ClipEnvelopeChooserViewState>
 						<SelectedDevice Value="5" />
-						<SelectedEnvelope Value="2" />
-						<PreferModulationVisible Value="false" />
+						<SelectedEnvelope Value="7" />
+						<PreferModulationVisible Value="true" />
 					</ClipEnvelopeChooserViewState>
 					<AudioInputRouting>
 						<Target Value="AudioIn/Track.26/TrackOut" />
@@ -29793,10 +30473,10 @@
 				</DeviceChain>
 				<IsTuned Value="true" />
 			</AudioTrack>
-			<AudioTrack Id="30" SelectedToolPanel="7" SelectedTransformationName="" SelectedGeneratorName="">
+			<AudioTrack Id="30" SelectedToolPanel="3" SelectedTransformationName="" SelectedGeneratorName="">
 				<LomId Value="0" />
 				<LomIdView Value="0" />
-				<IsContentSelectedInDocument Value="true" />
+				<IsContentSelectedInDocument Value="false" />
 				<PreferredContentViewMode Value="0" />
 				<TrackDelay>
 					<Value Value="0" />
@@ -29842,8 +30522,8 @@
 					</AutomationLanes>
 					<ClipEnvelopeChooserViewState>
 						<SelectedDevice Value="3" />
-						<SelectedEnvelope Value="5" />
-						<PreferModulationVisible Value="false" />
+						<SelectedEnvelope Value="3" />
+						<PreferModulationVisible Value="true" />
 					</ClipEnvelopeChooserViewState>
 					<AudioInputRouting>
 						<Target Value="AudioIn/Track.26/TrackOut" />
@@ -33802,10 +34482,10 @@
 		<Transport>
 			<PhaseNudgeTempo Value="10" />
 			<LoopOn Value="false" />
-			<LoopStart Value="12" />
+			<LoopStart Value="14" />
 			<LoopLength Value="1" />
 			<LoopIsSongStart Value="false" />
-			<CurrentTime Value="60" />
+			<CurrentTime Value="5.4854119425547996" />
 			<PunchIn Value="false" />
 			<PunchOut Value="false" />
 			<MetronomeTickDuration Value="0" />
@@ -33831,14 +34511,14 @@
 		<InKey Value="true" />
 		<SmpteFormat Value="0" />
 		<TimeSelection>
-			<AnchorTime Value="60" />
-			<OtherTime Value="60" />
+			<AnchorTime Value="0" />
+			<OtherTime Value="0" />
 		</TimeSelection>
 		<SequencerNavigator>
 			<BeatTimeHelper>
-				<CurrentZoom Value="0.0120902600448173428" />
+				<CurrentZoom Value="0.0419075144508670519" />
 			</BeatTimeHelper>
-			<ScrollerPos X="-4428" Y="0" />
+			<ScrollerPos X="0" Y="0" />
 			<ClientSize X="1400" Y="759" />
 		</SequencerNavigator>
 		<IsContentSplitterOpen Value="true" />
@@ -33897,554 +34577,561 @@
 			<Locators>
 				<Locator Id="23780">
 					<LomId Value="0" />
-					<Time Value="0" />
+					<Time Value="2" />
 					<Name Value="welcome" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23781">
 					<LomId Value="0" />
-					<Time Value="3" />
+					<Time Value="5" />
 					<Name Value="areYouReady" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23782">
 					<LomId Value="0" />
-					<Time Value="6" />
+					<Time Value="8" />
 					<Name Value="veryGood" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23784">
 					<LomId Value="0" />
-					<Time Value="8.5" />
+					<Time Value="10.5" />
 					<Name Value="wow_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23785">
 					<LomId Value="0" />
-					<Time Value="9.625" />
+					<Time Value="11.625" />
 					<Name Value="wow_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23786">
 					<LomId Value="0" />
-					<Time Value="10.75" />
+					<Time Value="12.75" />
 					<Name Value="wow_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23795">
 					<LomId Value="0" />
-					<Time Value="12" />
+					<Time Value="14" />
 					<Name Value="happySun_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23797">
 					<LomId Value="0" />
-					<Time Value="13.874371722027972" />
+					<Time Value="15.874371722027972" />
 					<Name Value="happySun_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23799">
 					<LomId Value="0" />
-					<Time Value="15.493692505411255" />
+					<Time Value="17.493692505411257" />
 					<Name Value="happySun_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23801">
 					<LomId Value="0" />
-					<Time Value="19.243692505411257" />
+					<Time Value="21.243692505411257" />
 					<Name Value="hello_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23802">
 					<LomId Value="0" />
-					<Time Value="20.876231060606059" />
+					<Time Value="22.876231060606059" />
 					<Name Value="hello_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23804">
 					<LomId Value="0" />
-					<Time Value="22.448526473526474" />
+					<Time Value="24.448526473526474" />
 					<Name Value="one" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23805">
 					<LomId Value="0" />
-					<Time Value="23.125" />
+					<Time Value="25.125" />
 					<Name Value="two" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23807">
 					<LomId Value="0" />
-					<Time Value="25.036794195387944" />
+					<Time Value="27.036794195387944" />
 					<Name Value="four" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23808">
 					<LomId Value="0" />
-					<Time Value="26" />
+					<Time Value="28" />
 					<Name Value="five" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23809">
 					<LomId Value="0" />
-					<Time Value="26.924573863636365" />
+					<Time Value="28.924573863636365" />
 					<Name Value="six" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23810">
 					<LomId Value="0" />
-					<Time Value="28" />
+					<Time Value="30" />
 					<Name Value="seven" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23811">
 					<LomId Value="0" />
-					<Time Value="29.125" />
+					<Time Value="31.125" />
 					<Name Value="eight" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23812">
 					<LomId Value="0" />
-					<Time Value="30" />
+					<Time Value="32" />
 					<Name Value="nine" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23813">
 					<LomId Value="0" />
-					<Time Value="31.063841366966368" />
+					<Time Value="33.063841366966365" />
 					<Name Value="ten" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23816">
 					<LomId Value="0" />
-					<Time Value="33" />
+					<Time Value="35" />
 					<Name Value="grass" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23818">
 					<LomId Value="0" />
-					<Time Value="34.284929913836166" />
+					<Time Value="36.284929913836166" />
 					<Name Value="bird" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23819">
 					<LomId Value="0" />
-					<Time Value="35.534929913836166" />
+					<Time Value="37.534929913836166" />
 					<Name Value="butterfly" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23820">
 					<LomId Value="0" />
-					<Time Value="37.159929913836166" />
+					<Time Value="39.159929913836166" />
 					<Name Value="rain_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23825">
 					<LomId Value="0" />
-					<Time Value="38.284929913836166" />
+					<Time Value="40.284929913836166" />
 					<Name Value="winter" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23826">
 					<LomId Value="0" />
-					<Time Value="39.534929913836166" />
+					<Time Value="41.534929913836166" />
 					<Name Value="kitchen" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23827">
 					<LomId Value="0" />
-					<Time Value="41.03806636072261" />
+					<Time Value="43.03806636072261" />
 					<Name Value="toilet" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23828">
 					<LomId Value="0" />
-					<Time Value="42.284929913836166" />
+					<Time Value="44.284929913836166" />
 					<Name Value="pillow" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23829">
 					<LomId Value="0" />
-					<Time Value="43.284929913836166" />
+					<Time Value="45.284929913836166" />
 					<Name Value="toothbrush" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23830">
 					<LomId Value="0" />
-					<Time Value="44.722429913836166" />
+					<Time Value="46.722429913836166" />
 					<Name Value="soap" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23831">
 					<LomId Value="0" />
-					<Time Value="45.726611929736933" />
+					<Time Value="47.726611929736933" />
 					<Name Value="paper" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23834">
 					<LomId Value="0" />
-					<Time Value="47.534929913836166" />
+					<Time Value="49.534929913836166" />
 					<Name Value="down" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23835">
 					<LomId Value="0" />
-					<Time Value="48.784929913836166" />
+					<Time Value="50.784929913836166" />
 					<Name Value="left" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23838">
 					<LomId Value="0" />
-					<Time Value="49.972429913836166" />
+					<Time Value="51.972429913836166" />
 					<Name Value="right" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23839">
 					<LomId Value="0" />
-					<Time Value="51.034929913836166" />
+					<Time Value="53.034929913836166" />
 					<Name Value="blueberry" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23840">
 					<LomId Value="0" />
-					<Time Value="52.31436011904762" />
+					<Time Value="54.31436011904762" />
 					<Name Value="strawberry" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23841">
 					<LomId Value="0" />
-					<Time Value="53.68936011904762" />
+					<Time Value="55.68936011904762" />
 					<Name Value="dog" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23843">
 					<LomId Value="0" />
-					<Time Value="54.68936011904762" />
+					<Time Value="56.68936011904762" />
 					<Name Value="cat" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23844">
 					<LomId Value="0" />
-					<Time Value="55.56436011904762" />
+					<Time Value="57.56436011904762" />
 					<Name Value="reindeer" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23847">
 					<LomId Value="0" />
-					<Time Value="56.81436011904762" />
+					<Time Value="58.81436011904762" />
 					<Name Value="cow" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23848">
 					<LomId Value="0" />
-					<Time Value="57.25186011904762" />
+					<Time Value="59.25186011904762" />
 					<Name Value="sheep" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23849">
 					<LomId Value="0" />
-					<Time Value="58.501347090409588" />
+					<Time Value="60.501347090409588" />
 					<Name Value="goat" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23850">
 					<LomId Value="0" />
-					<Time Value="59.751347090409588" />
+					<Time Value="61.751347090409588" />
 					<Name Value="fish" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23851">
 					<LomId Value="0" />
-					<Time Value="60.751347090409588" />
+					<Time Value="62.751347090409588" />
 					<Name Value="mouse" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23852">
 					<LomId Value="0" />
-					<Time Value="62.251347090409588" />
+					<Time Value="64.251347090409595" />
 					<Name Value="rabbit" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23853">
 					<LomId Value="0" />
-					<Time Value="63.251347090409588" />
+					<Time Value="65.251347090409595" />
 					<Name Value="jump" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23854">
 					<LomId Value="0" />
-					<Time Value="64.126347090409595" />
+					<Time Value="66.126347090409595" />
 					<Name Value="swim" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23855">
 					<LomId Value="0" />
-					<Time Value="65.126347090409595" />
+					<Time Value="67.126347090409595" />
 					<Name Value="snow" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23856">
 					<LomId Value="0" />
-					<Time Value="66.376347090409595" />
+					<Time Value="68.376347090409595" />
 					<Name Value="rain_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23857">
 					<LomId Value="0" />
-					<Time Value="67.501347090409595" />
+					<Time Value="69.501347090409595" />
 					<Name Value="wind" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23858">
 					<LomId Value="0" />
-					<Time Value="68.751347090409595" />
+					<Time Value="70.751347090409595" />
 					<Name Value="sun" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23859">
 					<LomId Value="0" />
-					<Time Value="70.251347090409595" />
+					<Time Value="72.251347090409595" />
 					<Name Value="cloud" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23860">
 					<LomId Value="0" />
-					<Time Value="71.501347090409595" />
+					<Time Value="73.501347090409595" />
 					<Name Value="cold" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23861">
 					<LomId Value="0" />
-					<Time Value="72.751347090409595" />
+					<Time Value="74.751347090409595" />
 					<Name Value="hot" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23862">
 					<LomId Value="0" />
-					<Time Value="74.396333354145852" />
+					<Time Value="76.396333354145852" />
 					<Name Value="water" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23866">
 					<LomId Value="0" />
-					<Time Value="79.751347090409595" />
+					<Time Value="81.751347090409595" />
 					<Name Value="red" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23867">
 					<LomId Value="0" />
-					<Time Value="81.070440497002991" />
+					<Time Value="83.070440497002991" />
 					<Name Value="blue" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23868">
 					<LomId Value="0" />
-					<Time Value="82.570440497002991" />
+					<Time Value="84.570440497002991" />
 					<Name Value="green" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23869">
 					<LomId Value="0" />
-					<Time Value="84.070440497002991" />
+					<Time Value="86.070440497002991" />
 					<Name Value="yellow" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23870">
 					<LomId Value="0" />
-					<Time Value="85.320440497002991" />
+					<Time Value="87.320440497002991" />
 					<Name Value="black" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23872">
 					<LomId Value="0" />
-					<Time Value="86.46641717657343" />
+					<Time Value="88.46641717657343" />
 					<Name Value="circle" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23874">
 					<LomId Value="0" />
-					<Time Value="88.006886602980359" />
+					<Time Value="90.006886602980359" />
 					<Name Value="square" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23875">
 					<LomId Value="0" />
-					<Time Value="89.334823769980019" />
+					<Time Value="91.334823769980019" />
 					<Name Value="big" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23877">
 					<LomId Value="0" />
-					<Time Value="23.821745962370962" />
+					<Time Value="25.821745962370962" />
 					<Name Value="three" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23878">
 					<LomId Value="0" />
-					<Time Value="46.847429913836166" />
+					<Time Value="48.847429913836166" />
 					<Name Value="up" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23880">
 					<LomId Value="0" />
-					<Time Value="75.501347090409595" />
+					<Time Value="77.501347090409595" />
 					<Name Value="mountain" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23881">
 					<LomId Value="0" />
-					<Time Value="76.751347090409595" />
+					<Time Value="78.751347090409595" />
 					<Name Value="light" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23882">
 					<LomId Value="0" />
-					<Time Value="90.569386602980359" />
+					<Time Value="92.569386602980359" />
 					<Name Value="small" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23883">
 					<LomId Value="0" />
-					<Time Value="78.251347090409595" />
+					<Time Value="80.251347090409595" />
 					<Name Value="dark" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23884">
 					<LomId Value="0" />
-					<Time Value="31.890244130869132" />
+					<Time Value="33.890244130869128" />
 					<Name Value="flowers" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23889">
 					<LomId Value="0" />
-					<Time Value="91.647323769980019" />
+					<Time Value="93.647323769980019" />
 					<Name Value="UhOh_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23890">
 					<LomId Value="0" />
-					<Time Value="96.647323769980019" />
+					<Time Value="98.647323769980019" />
 					<Name Value="UhOh_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23891">
 					<LomId Value="0" />
-					<Time Value="98.647323769980019" />
+					<Time Value="100.64732376998002" />
 					<Name Value="UhOh_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23892">
 					<LomId Value="0" />
-					<Time Value="93.127163461538458" />
+					<Time Value="95.127163461538458" />
 					<Name Value="UhOh_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23894">
 					<LomId Value="0" />
-					<Time Value="101.14732376998002" />
+					<Time Value="103.14732376998002" />
 					<Name Value="laugh_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23895">
 					<LomId Value="0" />
-					<Time Value="102.64732376998002" />
+					<Time Value="104.64732376998002" />
 					<Name Value="laugh_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23896">
 					<LomId Value="0" />
-					<Time Value="103.64732376998002" />
+					<Time Value="105.64732376998002" />
 					<Name Value="laugh_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23897">
 					<LomId Value="0" />
-					<Time Value="105.14732376998002" />
+					<Time Value="107.14732376998002" />
 					<Name Value="laugh_array" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
 				<Locator Id="23898">
 					<LomId Value="0" />
-					<Time Value="106.71641717657343" />
+					<Time Value="117" />
 					<Name Value="end" />
+					<Annotation Value="" />
+					<IsSongStart Value="false" />
+				</Locator>
+				<Locator Id="23899">
+					<LomId Value="0" />
+					<Time Value="0" />
+					<Name Value="initialBeep" />
 					<Annotation Value="" />
 					<IsSongStart Value="false" />
 				</Locator>
@@ -34462,7 +35149,7 @@
 		<SoloInPlace Value="true" />
 		<CrossfadeCurve Value="2" />
 		<LatencyCompensation Value="2" />
-		<HighlightedTrackIndex Value="11" />
+		<HighlightedTrackIndex Value="12" />
 		<GroovePool>
 			<LomId Value="0" />
 			<Grooves>
@@ -34623,7 +35310,7 @@
 		<ArrangementOverdub Value="false" />
 		<ColorSequenceIndex Value="1851217940" />
 		<AutoColorPickerForPlayerAndGroupTracks>
-			<NextColorIndex Value="16" />
+			<NextColorIndex Value="0" />
 		</AutoColorPickerForPlayerAndGroupTracks>
 		<AutoColorPickerForReturnAndMainTracks>
 			<NextColorIndex Value="11" />
@@ -34677,11 +35364,11 @@
 		<NoteAlgorithms>
 			<ArpeggiateAlgorithm Id="0">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="110" Name="Rate" />
-					<NamedRemoteableKeyMidi Id="111" Name="Steps" />
-					<NamedRemoteableKeyMidi Id="112" Name="Distance" />
-					<NamedRemoteableKeyMidi Id="113" Name="Gate" />
-					<NamedRemoteableKeyMidi Id="114" Name="Style" />
+					<NamedRemoteableKeyMidi Id="115" Name="Rate" />
+					<NamedRemoteableKeyMidi Id="116" Name="Steps" />
+					<NamedRemoteableKeyMidi Id="117" Name="Distance" />
+					<NamedRemoteableKeyMidi Id="118" Name="Gate" />
+					<NamedRemoteableKeyMidi Id="119" Name="Style" />
 				</NamedKeyMidiRemoteables>
 				<Rate Value="10" />
 				<Steps Value="2" />
@@ -34691,9 +35378,9 @@
 			</ArpeggiateAlgorithm>
 			<SpanAlgorithm Id="1">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="66" Name="Mode" />
-					<NamedRemoteableKeyMidi Id="67" Name="LengthVariation" />
-					<NamedRemoteableKeyMidi Id="68" Name="LengthOffset" />
+					<NamedRemoteableKeyMidi Id="69" Name="Mode" />
+					<NamedRemoteableKeyMidi Id="70" Name="LengthVariation" />
+					<NamedRemoteableKeyMidi Id="71" Name="LengthOffset" />
 				</NamedKeyMidiRemoteables>
 				<Mode Value="1" />
 				<ChordThreshold Value="10" />
@@ -34702,10 +35389,10 @@
 			</SpanAlgorithm>
 			<ConnectAlgorithm Id="2">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="88" Name="Tie" />
-					<NamedRemoteableKeyMidi Id="89" Name="Density" />
-					<NamedRemoteableKeyMidi Id="90" Name="Spread" />
-					<NamedRemoteableKeyMidi Id="91" Name="Rate" />
+					<NamedRemoteableKeyMidi Id="92" Name="Tie" />
+					<NamedRemoteableKeyMidi Id="93" Name="Density" />
+					<NamedRemoteableKeyMidi Id="94" Name="Spread" />
+					<NamedRemoteableKeyMidi Id="95" Name="Rate" />
 				</NamedKeyMidiRemoteables>
 				<Tie Value="0" />
 				<Density Value="1" />
@@ -34714,15 +35401,15 @@
 			</ConnectAlgorithm>
 			<OrnamentAlgorithm Id="3">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="198" Name="FlamEnabled" />
-					<NamedRemoteableKeyMidi Id="199" Name="FlamPosition" />
-					<NamedRemoteableKeyMidi Id="200" Name="FlamVelocity" />
-					<NamedRemoteableKeyMidi Id="201" Name="GraceNotesEnabled" />
-					<NamedRemoteableKeyMidi Id="202" Name="GraceNotesChance" />
-					<NamedRemoteableKeyMidi Id="203" Name="GraceNotesVelocity" />
-					<NamedRemoteableKeyMidi Id="204" Name="GraceNotesPosition" />
-					<NamedRemoteableKeyMidi Id="205" Name="GraceNotesAmount" />
-					<NamedRemoteableKeyMidi Id="206" Name="GraceNotesPitch" />
+					<NamedRemoteableKeyMidi Id="207" Name="FlamEnabled" />
+					<NamedRemoteableKeyMidi Id="208" Name="FlamPosition" />
+					<NamedRemoteableKeyMidi Id="209" Name="FlamVelocity" />
+					<NamedRemoteableKeyMidi Id="210" Name="GraceNotesEnabled" />
+					<NamedRemoteableKeyMidi Id="211" Name="GraceNotesChance" />
+					<NamedRemoteableKeyMidi Id="212" Name="GraceNotesVelocity" />
+					<NamedRemoteableKeyMidi Id="213" Name="GraceNotesPosition" />
+					<NamedRemoteableKeyMidi Id="214" Name="GraceNotesAmount" />
+					<NamedRemoteableKeyMidi Id="215" Name="GraceNotesPitch" />
 				</NamedKeyMidiRemoteables>
 				<FlamEnabled Value="true" />
 				<FlamPosition Value="-0.200000003" />
@@ -34736,11 +35423,11 @@
 			</OrnamentAlgorithm>
 			<RecombineAlgorithm Id="4">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="110" Name="Dimension" />
-					<NamedRemoteableKeyMidi Id="111" Name="Shuffle" />
-					<NamedRemoteableKeyMidi Id="112" Name="Mirror" />
-					<NamedRemoteableKeyMidi Id="113" Name="RotateAmount" />
-					<NamedRemoteableKeyMidi Id="114" Name="RotateOnGrid" />
+					<NamedRemoteableKeyMidi Id="115" Name="Dimension" />
+					<NamedRemoteableKeyMidi Id="116" Name="Shuffle" />
+					<NamedRemoteableKeyMidi Id="117" Name="Mirror" />
+					<NamedRemoteableKeyMidi Id="118" Name="RotateAmount" />
+					<NamedRemoteableKeyMidi Id="119" Name="RotateOnGrid" />
 				</NamedKeyMidiRemoteables>
 				<PermutedDimension Value="0" />
 				<Shuffle Value="false" />
@@ -34750,11 +35437,11 @@
 			</RecombineAlgorithm>
 			<QuantizeAlgorithm Id="5">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="110" Name="TripletReference" />
-					<NamedRemoteableKeyMidi Id="111" Name="QuantizeReference" />
-					<NamedRemoteableKeyMidi Id="112" Name="Amount" />
-					<NamedRemoteableKeyMidi Id="113" Name="QuantizeNoteStarts" />
-					<NamedRemoteableKeyMidi Id="114" Name="QuantizeNoteEnds" />
+					<NamedRemoteableKeyMidi Id="115" Name="TripletReference" />
+					<NamedRemoteableKeyMidi Id="116" Name="QuantizeReference" />
+					<NamedRemoteableKeyMidi Id="117" Name="Amount" />
+					<NamedRemoteableKeyMidi Id="118" Name="QuantizeNoteStarts" />
+					<NamedRemoteableKeyMidi Id="119" Name="QuantizeNoteEnds" />
 				</NamedKeyMidiRemoteables>
 				<Reference Value="0" />
 				<TripletReference Value="false" />
@@ -34764,10 +35451,10 @@
 			</QuantizeAlgorithm>
 			<StrumAlgorithm Id="6">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="88" Name="Threshold" />
-					<NamedRemoteableKeyMidi Id="89" Name="Low" />
-					<NamedRemoteableKeyMidi Id="90" Name="High" />
-					<NamedRemoteableKeyMidi Id="91" Name="Tension" />
+					<NamedRemoteableKeyMidi Id="92" Name="Threshold" />
+					<NamedRemoteableKeyMidi Id="93" Name="Low" />
+					<NamedRemoteableKeyMidi Id="94" Name="High" />
+					<NamedRemoteableKeyMidi Id="95" Name="Tension" />
 				</NamedKeyMidiRemoteables>
 				<ChordThreshold Value="0" />
 				<StrumLow Value="0" />
@@ -34776,18 +35463,18 @@
 			</StrumAlgorithm>
 			<TimeWarpAlgorithm Id="7">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="462" Name="StretchNoteEnd" />
-					<NamedRemoteableKeyMidi Id="463" Name="PreserveTimeRange" />
-					<NamedRemoteableKeyMidi Id="464" Name="Quantize" />
-					<NamedRemoteableKeyMidi Id="465" Name="Value1" />
-					<NamedRemoteableKeyMidi Id="466" Name="Time1" />
-					<NamedRemoteableKeyMidi Id="467" Name="IsActive1" />
-					<NamedRemoteableKeyMidi Id="468" Name="Value2" />
-					<NamedRemoteableKeyMidi Id="469" Name="Time2" />
-					<NamedRemoteableKeyMidi Id="470" Name="IsActive2" />
-					<NamedRemoteableKeyMidi Id="471" Name="Value3" />
-					<NamedRemoteableKeyMidi Id="472" Name="Time3" />
-					<NamedRemoteableKeyMidi Id="473" Name="IsActive3" />
+					<NamedRemoteableKeyMidi Id="483" Name="StretchNoteEnd" />
+					<NamedRemoteableKeyMidi Id="484" Name="PreserveTimeRange" />
+					<NamedRemoteableKeyMidi Id="485" Name="Quantize" />
+					<NamedRemoteableKeyMidi Id="486" Name="Value1" />
+					<NamedRemoteableKeyMidi Id="487" Name="Time1" />
+					<NamedRemoteableKeyMidi Id="488" Name="IsActive1" />
+					<NamedRemoteableKeyMidi Id="489" Name="Value2" />
+					<NamedRemoteableKeyMidi Id="490" Name="Time2" />
+					<NamedRemoteableKeyMidi Id="491" Name="IsActive2" />
+					<NamedRemoteableKeyMidi Id="492" Name="Value3" />
+					<NamedRemoteableKeyMidi Id="493" Name="Time3" />
+					<NamedRemoteableKeyMidi Id="494" Name="IsActive3" />
 				</NamedKeyMidiRemoteables>
 				<Breakpoints>
 					<Breakpoint Id="0">
@@ -34824,29 +35511,29 @@
 			</TimeWarpAlgorithm>
 			<RhythmAlgorithm Id="8">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="308" Name="Density" />
-					<NamedRemoteableKeyMidi Id="309" Name="Repetitions" />
-					<NamedRemoteableKeyMidi Id="310" Name="Pattern" />
-					<NamedRemoteableKeyMidi Id="311" Name="Steps" />
-					<NamedRemoteableKeyMidi Id="312" Name="Pitch" />
-					<NamedRemoteableKeyMidi Id="313" Name="Velocity" />
-					<NamedRemoteableKeyMidi Id="314" Name="Accent" />
-					<NamedRemoteableKeyMidi Id="315" Name="Period" />
-					<NamedRemoteableKeyMidi Id="316" Name="Offset" />
-					<NamedRemoteableKeyMidi Id="317" Name="Shift" />
-					<NamedRemoteableKeyMidi Id="318" Name="StepDuration" />
-					<NamedRemoteableKeyMidi Id="319" Name="Split" />
-					<NamedRemoteableKeyMidi Id="320" Name="VelocityOffsetIncrement" />
-					<NamedRemoteableKeyMidi Id="321" Name="VelocityOffsetDecrement" />
+					<NamedRemoteableKeyMidi Id="322" Name="Density" />
+					<NamedRemoteableKeyMidi Id="323" Name="Repetitions" />
+					<NamedRemoteableKeyMidi Id="324" Name="Pattern" />
+					<NamedRemoteableKeyMidi Id="325" Name="Steps" />
+					<NamedRemoteableKeyMidi Id="326" Name="Pitch" />
+					<NamedRemoteableKeyMidi Id="327" Name="Velocity" />
+					<NamedRemoteableKeyMidi Id="328" Name="Accent" />
+					<NamedRemoteableKeyMidi Id="329" Name="Period" />
+					<NamedRemoteableKeyMidi Id="330" Name="Offset" />
+					<NamedRemoteableKeyMidi Id="331" Name="Shift" />
+					<NamedRemoteableKeyMidi Id="332" Name="StepDuration" />
+					<NamedRemoteableKeyMidi Id="333" Name="Split" />
+					<NamedRemoteableKeyMidi Id="334" Name="VelocityOffsetIncrement" />
+					<NamedRemoteableKeyMidi Id="335" Name="VelocityOffsetDecrement" />
 				</NamedKeyMidiRemoteables>
-				<Density Value="4" />
+				<Density Value="1" />
 				<Repetitions Value="1" />
-				<Pattern Value="14" />
-				<PatternLength Value="8" />
+				<Pattern Value="0" />
+				<PatternLength Value="1" />
 				<Pitch Value="36" />
 				<Velocity Value="100" />
 				<Accent Value="127" />
-				<Period Value="4" />
+				<Period Value="1" />
 				<Offset Value="0" />
 				<Shift Value="0" />
 				<StepDuration Value="7" />
@@ -34854,13 +35541,13 @@
 			</RhythmAlgorithm>
 			<StacksAlgorithm Id="9">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="264" Name="AppendChord" />
-					<NamedRemoteableKeyMidi Id="265" Name="DeleteSelectedChord" />
-					<NamedRemoteableKeyMidi Id="266" Name="RootPitch1" />
-					<NamedRemoteableKeyMidi Id="267" Name="Inversion1" />
-					<NamedRemoteableKeyMidi Id="268" Name="Rule1" />
-					<NamedRemoteableKeyMidi Id="269" Name="Duration1" />
-					<NamedRemoteableKeyMidi Id="270" Name="Offset1" />
+					<NamedRemoteableKeyMidi Id="276" Name="AppendChord" />
+					<NamedRemoteableKeyMidi Id="277" Name="DeleteSelectedChord" />
+					<NamedRemoteableKeyMidi Id="278" Name="RootPitch1" />
+					<NamedRemoteableKeyMidi Id="279" Name="Inversion1" />
+					<NamedRemoteableKeyMidi Id="280" Name="Rule1" />
+					<NamedRemoteableKeyMidi Id="281" Name="Duration1" />
+					<NamedRemoteableKeyMidi Id="282" Name="Offset1" />
 				</NamedKeyMidiRemoteables>
 				<Sequence>
 					<Chord Id="8">
@@ -34876,13 +35563,13 @@
 			</StacksAlgorithm>
 			<ShapeAlgorithm Id="10">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="154" Name="ShapePresets" />
-					<NamedRemoteableKeyMidi Id="155" Name="Rate" />
-					<NamedRemoteableKeyMidi Id="156" Name="Tie" />
-					<NamedRemoteableKeyMidi Id="157" Name="Density" />
-					<NamedRemoteableKeyMidi Id="158" Name="MinPitch" />
-					<NamedRemoteableKeyMidi Id="159" Name="MaxPitch" />
-					<NamedRemoteableKeyMidi Id="160" Name="PitchVariation" />
+					<NamedRemoteableKeyMidi Id="161" Name="ShapePresets" />
+					<NamedRemoteableKeyMidi Id="162" Name="Rate" />
+					<NamedRemoteableKeyMidi Id="163" Name="Tie" />
+					<NamedRemoteableKeyMidi Id="164" Name="Density" />
+					<NamedRemoteableKeyMidi Id="165" Name="MinPitch" />
+					<NamedRemoteableKeyMidi Id="166" Name="MaxPitch" />
+					<NamedRemoteableKeyMidi Id="167" Name="PitchVariation" />
 				</NamedKeyMidiRemoteables>
 				<ShapeLevels>
 					<RemoteableFloat Id="0" Value="0" />
@@ -34917,14 +35604,14 @@
 			</ShapeAlgorithm>
 			<SeedAlgorithm Id="11">
 				<NamedKeyMidiRemoteables>
-					<NamedRemoteableKeyMidi Id="176" Name="Density" />
-					<NamedRemoteableKeyMidi Id="177" Name="MinPitch" />
-					<NamedRemoteableKeyMidi Id="178" Name="MaxPitch" />
-					<NamedRemoteableKeyMidi Id="179" Name="MinDuration" />
-					<NamedRemoteableKeyMidi Id="180" Name="MaxDuration" />
-					<NamedRemoteableKeyMidi Id="181" Name="MinVelocity" />
-					<NamedRemoteableKeyMidi Id="182" Name="MaxVelocity" />
-					<NamedRemoteableKeyMidi Id="183" Name="VerticalLimit" />
+					<NamedRemoteableKeyMidi Id="184" Name="Density" />
+					<NamedRemoteableKeyMidi Id="185" Name="MinPitch" />
+					<NamedRemoteableKeyMidi Id="186" Name="MaxPitch" />
+					<NamedRemoteableKeyMidi Id="187" Name="MinDuration" />
+					<NamedRemoteableKeyMidi Id="188" Name="MaxDuration" />
+					<NamedRemoteableKeyMidi Id="189" Name="MinVelocity" />
+					<NamedRemoteableKeyMidi Id="190" Name="MaxVelocity" />
+					<NamedRemoteableKeyMidi Id="191" Name="VerticalLimit" />
 				</NamedKeyMidiRemoteables>
 				<NotesDensity Value="0.5" />
 				<MinPitch Value="60" />
@@ -34938,18 +35625,18 @@
 			<PitchFilterAlgorithm Id="12">
 				<NamedKeyMidiRemoteables />
 				<PitchClasses>
-					<RemoteableBool Id="288" Value="false" />
-					<RemoteableBool Id="289" Value="false" />
-					<RemoteableBool Id="290" Value="false" />
-					<RemoteableBool Id="291" Value="false" />
-					<RemoteableBool Id="292" Value="false" />
-					<RemoteableBool Id="293" Value="false" />
-					<RemoteableBool Id="294" Value="false" />
-					<RemoteableBool Id="295" Value="false" />
-					<RemoteableBool Id="296" Value="false" />
-					<RemoteableBool Id="297" Value="false" />
-					<RemoteableBool Id="298" Value="false" />
-					<RemoteableBool Id="299" Value="false" />
+					<RemoteableBool Id="384" Value="false" />
+					<RemoteableBool Id="385" Value="false" />
+					<RemoteableBool Id="386" Value="false" />
+					<RemoteableBool Id="387" Value="false" />
+					<RemoteableBool Id="388" Value="false" />
+					<RemoteableBool Id="389" Value="false" />
+					<RemoteableBool Id="390" Value="false" />
+					<RemoteableBool Id="391" Value="false" />
+					<RemoteableBool Id="392" Value="false" />
+					<RemoteableBool Id="393" Value="false" />
+					<RemoteableBool Id="394" Value="false" />
+					<RemoteableBool Id="395" Value="false" />
 				</PitchClasses>
 				<DrumPad Value="128" />
 				<Invert Value="false" />

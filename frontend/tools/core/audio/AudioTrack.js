@@ -29,7 +29,7 @@ export class AudioTrack {
 	}
 
 	routeTo(target) {
-		this.output.connect(target.input ?? target)
+		this.output.connect(target.input ?? target.inputGain ?? target)
 		return target
 	}
 
