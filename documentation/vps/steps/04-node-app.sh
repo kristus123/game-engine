@@ -3,11 +3,6 @@
 # Stage 4: install Node.js and project dependencies.
 set -euo pipefail
 
-if [[ ! -r /home/kristian/game-engine/Secrets.js ]]; then
-  echo "Missing Secrets.js in /home/kristian/game-engine; copy the local ignored file before setup." >&2
-  exit 1
-fi
-
 # Install nvm in the app user's home directory. Node.js is installed below so
 # the production setup only selects an LTS release.
 cd /home/kristian/game-engine
