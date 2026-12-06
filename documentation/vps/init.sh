@@ -76,6 +76,7 @@ if [[ ${MODE} == --resume ]]; then
 
   echo "Verifying the services through key-based SSH..."
   verify_remote
+  ssh -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "rm -rf -- '${RESUME_DIR}'"
   echo "Setup resumed successfully."
   echo "Remember to add Secrets.js to /home/kristian/game-engine before running npm run dev."
   exit 0
@@ -170,11 +171,12 @@ ssh -F /dev/null -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o BatchMode=ye
 echo "Configuring the app and server as root..."
 
 echo "Setting the temporary sudo password for kristian after SSH password login is disabled..."
-root_ssh "root@${VPS_HOST}" "bash -s -- '${REMOTE_DIR}/steps' '${VPS_DOMAIN}' '${CERT_EMAIL}'" <<REMOTE
+root_ssh "root@${VPS_HOST}" "bash -s -- '${REMOTE_DIR}/steps' '${VPS_DOMAIN}' '${CERT_EMAIL}' '${REMOTE_DIR}'" <<REMOTE
 set -euo pipefail
 STEP_DIR=\$1
 VPS_DOMAIN=\$2
 CERT_EMAIL=\$3
+SETUP_DIR=\$4
 
 bash "\${STEP_DIR}/04-node-app.sh"
 bash "\${STEP_DIR}/05-nginx-tls.sh" "\${VPS_DOMAIN}" "\${CERT_EMAIL}"
@@ -182,6 +184,7 @@ bash "\${STEP_DIR}/06-systemd.sh"
 bash "\${STEP_DIR}/02-user-ssh.sh"
 printf '%s\n' 'kristian:${KRISTIAN_PASSWORD}' | chpasswd
 bash "\${STEP_DIR}/03-ufw.sh"
+rm -rf -- "\${SETUP_DIR}"
 REMOTE
 
 clear_root_password
