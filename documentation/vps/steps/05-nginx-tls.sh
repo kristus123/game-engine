@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
+
 # Stage 5: configure nginx as a reverse proxy and request a TLS certificate.
-set -Eeuo pipefail
-: "${VPS_DOMAIN:?Run this through init.sh}"
-: "${CERT_EMAIL:?Run this through init.sh}"
+set -euo pipefail
+
+VPS_DOMAIN=${1:?Pass the VPS domain as the first argument.}
+CERT_EMAIL=${2:?Pass the certificate email as the second argument.}
 
 # Forward HTTP and WebSocket traffic to the Node backend on port 3000.
 cat > /etc/nginx/sites-available/game-engine <<NGINX_SITE
@@ -26,6 +28,7 @@ server {
     }
 }
 NGINX_SITE
+
 rm -f /etc/nginx/sites-enabled/default
 ln -sfn /etc/nginx/sites-available/game-engine /etc/nginx/sites-enabled/game-engine
 

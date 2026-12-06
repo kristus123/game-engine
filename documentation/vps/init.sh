@@ -1,73 +1,158 @@
 #!/usr/bin/env bash
-
-# VPS provisioning runbook
-# ========================
-# Run from a fresh Debian/Ubuntu VPS as root:
-#   bash init.sh
-#
-# VPS provider control panel: https://nerdvm.racknerd.com/login.php
-# Before starting, point the chosen hostname at this server. The SSH stage
-# installs the public keys listed in 02-user-ssh.sh before disabling passwords.
-# You need the matching private key on your client machine to log in.
-# SSH listens on port 23847 after setup; connect with: ssh -p 23847 USER@HOST
-# Each numbered script is one stage of this runbook and can be reviewed below.
-set -Eeuo pipefail
-
-if [[ ${EUID} -ne 0 ]]; then
-  echo "Run this script as root (for example: sudo bash init.sh)." >&2
-  exit 1
-fi
+# Run locally to bootstrap a fresh VPS.
+set -euo pipefail
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+REPO_ROOT=$(cd -- "${SCRIPT_DIR}/../.." && pwd)
+REMOTE_DIR=/tmp/game-engine-vps-setup
+VPS_DOMAIN=krispetter.duckdns.org
+CERT_EMAIL=krispetter@gmail.com
+RESUME_DIR=/tmp/game-engine-vps-resume
+SSH_IDENTITY_FILE=${VPS_SSH_IDENTITY_FILE:-${HOME}/.ssh/id_ed25519}
+SSH_PUBLIC_KEY_FILE=${VPS_SSH_PUBLIC_KEY_FILE:-${SSH_IDENTITY_FILE}.pub}
+SECRETS_FILE=${REPO_ROOT}/Secrets.js
 
-# Collect the server-specific values once; every stage receives them as env vars.
-read -r -p "Linux user [kristian]: " VPS_USER
-VPS_USER=${VPS_USER:-kristian}
-read -r -p "Public hostname [krispetter.duckdns.org]: " VPS_DOMAIN
-VPS_DOMAIN=${VPS_DOMAIN:-krispetter.duckdns.org}
-read -r -p "Let's Encrypt email [krispetter@gmail.com]: " CERT_EMAIL
-CERT_EMAIL=${CERT_EMAIL:-krispetter@gmail.com}
-
-if [[ ! ${VPS_USER} =~ ^[a-z_][a-z0-9_-]*[$]?$ ]]; then
-  echo "Invalid Linux username: ${VPS_USER}" >&2
+if [[ ! -r ${SSH_IDENTITY_FILE} || ! -r ${SSH_PUBLIC_KEY_FILE} ]]; then
+  echo "A readable SSH private key and matching .pub file are required." >&2
+  echo "Set VPS_SSH_IDENTITY_FILE and VPS_SSH_PUBLIC_KEY_FILE if they are elsewhere." >&2
   exit 1
 fi
-if [[ ! ${VPS_DOMAIN} =~ ^[A-Za-z0-9.-]+$ ]]; then
-  echo "Invalid hostname: ${VPS_DOMAIN}" >&2
+if ! ssh-keygen -l -f "${SSH_PUBLIC_KEY_FILE}" >/dev/null 2>&1; then
+  echo "Invalid SSH public key: ${SSH_PUBLIC_KEY_FILE}" >&2
   exit 1
 fi
-if [[ ! ${CERT_EMAIL} =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]]; then
-  echo "Invalid email address: ${CERT_EMAIL}" >&2
+if [[ ! -r ${SECRETS_FILE} ]]; then
+  echo "Missing local Secrets.js. Create the ignored production secrets file before setup." >&2
+  exit 1
+fi
+if grep -Eq '^export[[:space:]]+const[[:space:]]+Secrets[[:space:]]*=[[:space:]]*\{[[:space:]]*\}[[:space:]]*;?[[:space:]]*$' "${SECRETS_FILE}"; then
+  echo "Warning: Secrets.js is an empty stub; secret-backed integrations will not have credentials." >&2
+fi
+
+MODE=${1:-setup}
+if [[ ${MODE} == --resume ]]; then
+  VPS_HOST=${2:-}
+elif [[ ${MODE} == setup ]]; then
+  VPS_HOST=
+else
+  echo "Usage: bash init.sh [--resume [VPS_HOST]]" >&2
   exit 1
 fi
 
-echo
-echo "Provisioning user=${VPS_USER}, hostname=${VPS_DOMAIN}, certificate email=${CERT_EMAIL}."
-echo "Stages: packages → user and SSH → firewall → app → nginx and TLS → systemd."
-read -r -p "Continue? [y/N] " CONFIRM
-if [[ ! ${CONFIRM} =~ ^[Yy]$ ]]; then
-  echo "Cancelled."
+if [[ -z ${VPS_HOST} ]]; then
+  read -r -p "VPS IP address or hostname: " VPS_HOST
+fi
+if [[ ! ${VPS_HOST} =~ ^[A-Za-z0-9.-]+$ ]]; then
+  echo "Invalid VPS hostname." >&2
+  exit 1
+fi
+
+verify_remote() {
+  ssh -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "bash -s -- '${VPS_DOMAIN}'" <<'VERIFY'
+set -euo pipefail
+VPS_DOMAIN=$1
+
+for SERVICE in nginx game-engine.service game-engine-auto-redeploy-if-changes.service; do
+  systemctl is-active --quiet "${SERVICE}"
+done
+
+RESPONSE=
+for ATTEMPT in {1..60}; do
+  RESPONSE=$(curl --fail --silent --max-time 5 \
+    --resolve "${VPS_DOMAIN}:443:127.0.0.1" \
+    --request POST \
+    --header 'Content-Type: application/json' \
+    --data '{}' \
+    "https://${VPS_DOMAIN}/ping" 2>/dev/null || true)
+  if [[ ${RESPONSE} == *'"ready":true'* ]]; then
+    printf 'HTTPS /ping: %s\n' "${RESPONSE}"
+    exit 0
+  fi
+  sleep 1
+done
+
+echo "The backend did not become ready through HTTPS /ping." >&2
+exit 1
+VERIFY
+}
+
+if [[ ${MODE} == --resume ]]; then
+  echo "Uploading the current setup scripts to ${VPS_HOST}..."
+  ssh -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "mkdir -p '${RESUME_DIR}'"
+  scp -F /dev/null -P 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -r "${SCRIPT_DIR}/steps" "kristian@${VPS_HOST}:${RESUME_DIR}/"
+  scp -F /dev/null -P 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "${SECRETS_FILE}" "kristian@${VPS_HOST}:/home/kristian/game-engine/Secrets.js"
+  ssh -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "chmod 600 /home/kristian/game-engine/Secrets.js"
+
+  echo "Resuming root setup through the verified kristian key login..."
+  ssh -tt -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "su --login --command='bash ${RESUME_DIR}/steps/07-resume-after-ssh-lockdown.sh ${VPS_DOMAIN} ${CERT_EMAIL}'"
+
+  echo "Verifying the services through key-based SSH..."
+  verify_remote
+  echo "Setup resumed successfully."
   exit 0
 fi
 
-VPS_HOME=$(getent passwd "${VPS_USER}" | cut -d: -f6 || true)
-VPS_HOME=${VPS_HOME:-/home/${VPS_USER}}
-APP_DIR="${VPS_HOME}/game-engine"
-export VPS_USER VPS_DOMAIN CERT_EMAIL VPS_HOME APP_DIR
-
-# Execute the stages in order. A failure stops the runbook at that stage.
-for stage in \
-  01-packages.sh \
-  02-user-ssh.sh \
-  03-firewall.sh \
-  04-node-app.sh \
-  05-nginx-tls.sh \
-  06-systemd.sh
-do
-  printf '\n--- %s ---\n' "${stage}"
-  bash "${SCRIPT_DIR}/${stage}"
+echo "Checking that ${VPS_DOMAIN} points to this Debian/Ubuntu VPS..."
+ssh -F /dev/null "root@${VPS_HOST}" "bash -s -- '${VPS_HOST}' '${VPS_DOMAIN}'" <<'PREFLIGHT'
+set -euo pipefail
+TARGET_HOST=$1
+VPS_DOMAIN=$2
+. /etc/os-release
+case ${ID} in
+  debian|ubuntu) ;;
+  *) echo "Unsupported VPS operating system: ${ID:-unknown}. Debian or Ubuntu is required." >&2; exit 1 ;;
+esac
+mapfile -t TARGET_IPS < <(getent ahostsv4 "${TARGET_HOST}" | awk '{print $1}' | sort -u)
+mapfile -t DOMAIN_IPS < <(getent ahostsv4 "${VPS_DOMAIN}" | awk '{print $1}' | sort -u)
+if ((${#DOMAIN_IPS[@]} == 0)); then
+  echo "${VPS_DOMAIN} does not currently resolve to an IPv4 address." >&2
+  exit 1
+fi
+for TARGET_IP in "${TARGET_IPS[@]}"; do
+  for DOMAIN_IP in "${DOMAIN_IPS[@]}"; do
+    if [[ ${TARGET_IP} == "${DOMAIN_IP}" ]]; then
+      echo "OS: ${PRETTY_NAME}; ${VPS_DOMAIN} resolves to this VPS (${TARGET_IP})."
+      exit 0
+    fi
+  done
 done
+echo "${VPS_DOMAIN} does not resolve to this VPS. VPS: ${TARGET_IPS[*]:-unresolved}; domain: ${DOMAIN_IPS[*]}" >&2
+exit 1
+PREFLIGHT
 
-echo
-echo "Setup complete. Check: systemctl status game-engine game-engine-auto-redeploy-if-changes nginx"
-echo "The DNS A/AAAA record for ${VPS_DOMAIN} must point to this server for HTTPS to work."
+echo "Copying setup scripts to root@${VPS_HOST}..."
+ssh -F /dev/null "root@${VPS_HOST}" "mkdir -p '${REMOTE_DIR}'"
+scp -F /dev/null -r "${SCRIPT_DIR}/steps" "root@${VPS_HOST}:${REMOTE_DIR}/"
+
+echo "Bootstrapping the VPS as root..."
+ssh -F /dev/null "root@${VPS_HOST}" "chmod -R a+rX '${REMOTE_DIR}' && bash '${REMOTE_DIR}/steps/00-bootstrap.sh'"
+
+echo "Adding this machine's SSH key for kristian..."
+scp -F /dev/null "${SSH_PUBLIC_KEY_FILE}" "root@${VPS_HOST}:${REMOTE_DIR}/client.pub"
+ssh -F /dev/null "root@${VPS_HOST}" "grep -qxF -f '${REMOTE_DIR}/client.pub' /home/kristian/.ssh/authorized_keys || cat '${REMOTE_DIR}/client.pub' >> /home/kristian/.ssh/authorized_keys; chown kristian:kristian /home/kristian/.ssh/authorized_keys; chmod 600 /home/kristian/.ssh/authorized_keys"
+
+echo "Checking key-based SSH access as kristian..."
+ssh -F /dev/null -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o BatchMode=yes -o PreferredAuthentications=publickey -o PasswordAuthentication=no "kristian@${VPS_HOST}" true
+
+echo "Copying the local production Secrets.js into the app checkout..."
+scp -F /dev/null -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes "${SECRETS_FILE}" "kristian@${VPS_HOST}:/home/kristian/game-engine/Secrets.js"
+ssh -F /dev/null -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes "kristian@${VPS_HOST}" "chmod 600 /home/kristian/game-engine/Secrets.js"
+
+echo "Configuring the app and server as root..."
+
+ssh -F /dev/null "root@${VPS_HOST}" "bash -s -- '${REMOTE_DIR}/steps' '${VPS_DOMAIN}' '${CERT_EMAIL}'" <<'REMOTE'
+set -euo pipefail
+STEP_DIR=$1
+VPS_DOMAIN=$2
+CERT_EMAIL=$3
+
+bash "${STEP_DIR}/04-node-app.sh"
+bash "${STEP_DIR}/05-nginx-tls.sh" "${VPS_DOMAIN}" "${CERT_EMAIL}"
+bash "${STEP_DIR}/06-systemd.sh"
+bash "${STEP_DIR}/02-user-ssh.sh"
+bash "${STEP_DIR}/03-ufw.sh"
+REMOTE
+
+echo "Verifying the services through key-based SSH..."
+verify_remote
+echo "Setup complete. Reconnect with: ssh -p 23847 kristian@${VPS_HOST}"

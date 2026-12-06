@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
+
 # Stage 1: update Debian/Ubuntu and install the server packages used below.
-set -Eeuo pipefail
+set -euo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
@@ -15,4 +16,5 @@ apt-get install -y \
   nginx \
   openssh-server \
   python3-certbot-nginx \
+  sudo \
   ufw
