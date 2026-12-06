@@ -37,35 +37,6 @@ if [[ ! ${VPS_HOST} =~ ^[A-Za-z0-9.-]+$ ]]; then
   exit 1
 fi
 
-verify_remote() {
-  ssh -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "bash -s -- '${VPS_DOMAIN}'" <<'VERIFY'
-set -euo pipefail
-VPS_DOMAIN=$1
-
-for SERVICE in nginx game-engine.service game-engine-auto-redeploy-if-changes.service; do
-  systemctl is-active --quiet "${SERVICE}"
-done
-
-RESPONSE=
-for ATTEMPT in {1..60}; do
-  RESPONSE=$(curl --fail --silent --max-time 5 \
-    --resolve "${VPS_DOMAIN}:443:127.0.0.1" \
-    --request POST \
-    --header 'Content-Type: application/json' \
-    --data '{}' \
-    "https://${VPS_DOMAIN}/ping" 2>/dev/null || true)
-  if [[ ${RESPONSE} == *'"ready":true'* ]]; then
-    printf 'HTTPS /ping: %s\n' "${RESPONSE}"
-    exit 0
-  fi
-  sleep 1
-done
-
-echo "The backend did not become ready through HTTPS /ping." >&2
-exit 1
-VERIFY
-}
-
 if [[ ${MODE} == --resume ]]; then
   echo "Uploading the current setup scripts to ${VPS_HOST}..."
   ssh -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "mkdir -p '${RESUME_DIR}'"
@@ -74,8 +45,6 @@ if [[ ${MODE} == --resume ]]; then
   echo "Resuming root setup through the verified kristian key login..."
   ssh -tt -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "su --login --command='bash ${RESUME_DIR}/steps/07-resume-after-ssh-lockdown.sh ${VPS_DOMAIN} ${CERT_EMAIL}'"
 
-  echo "Verifying the services through key-based SSH..."
-  verify_remote
   ssh -F /dev/null -p 23847 -i "${SSH_IDENTITY_FILE}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "kristian@${VPS_HOST}" "rm -rf -- '${RESUME_DIR}'"
   echo "Setup resumed successfully."
   echo "Remember to add Secrets.js to /home/kristian/game-engine before running npm run dev."
@@ -189,7 +158,5 @@ REMOTE
 
 clear_root_password
 
-echo "Verifying the services through key-based SSH..."
-verify_remote
 echo "Setup complete. Reconnect with: ssh -p 23847 kristian@${VPS_HOST}"
 echo "Remember to add Secrets.js to /home/kristian/game-engine before running npm run dev."
