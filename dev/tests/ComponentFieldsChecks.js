@@ -27,7 +27,7 @@ async function fixture(definition) {
 	const dependencies = {
 		loadModule: async () => ({ default: definition }),
 		document: { createElement: () => ({ content: { append() {}, cloneNode() {
-			return {}
+			return { firstElementChild: { attributes: [] }, querySelectorAll: () => [] }
 		} } }) },
 		DOMParser: class {
 			parseFromString() {
@@ -152,6 +152,22 @@ test("object-style callbacks are bound to their component instance", async () =>
 		["method", element, "value"],
 		["hover", element, "detail"],
 	])
+})
+
+test("option factories can create private helpers and return component options", async () => {
+	const calls = []
+	const create = await fixture(({ html }) => {
+		const report = value => calls.push([html, value])
+		return {
+			fields: () => ({ value: "ready" }),
+			onFirstDomAdd: ({ html }) => report(html.fields.value),
+		}
+	})
+	const element = create()
+	assert.equal(element.fields, undefined)
+	await connect(element)
+	assert.equal(element.fields.value, "ready")
+	assert.deepEqual(calls, [[element, "ready"]])
 })
 
 test("onFirstDomAdd runs once before onDomAdd while onDomAdd runs for every connection", async () => {

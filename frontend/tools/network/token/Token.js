@@ -38,6 +38,10 @@ export class Token {
 		return this.role == "ROLE_ADMIN"
 	}
 
+	static assertAdmin() {
+		
+	}
+
 	static get user() {
 		return this.role == "ROLE_USER"
 	}
