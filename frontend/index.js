@@ -28,8 +28,8 @@ SocketClient.onServerMessage("HOT_RELOAD_BACKEND_ID", ({ data }) => {
 	}
 })
 
-// ServiceWorker.init()
-ServiceWorker.unregister()
+await ServiceWorker.init()
+// ServiceWorker.unregister()
 
 document.addEventListener("contextmenu", e => e.preventDefault())
 

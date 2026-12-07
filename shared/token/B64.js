@@ -31,4 +31,17 @@ export class B64 {
 		return new TextDecoder().decode(bytes)
 	}
 
+	// Decodes the URL-safe VAPID key format required by PushManager.
+	static decodeBytes(encoded) {
+		encoded = encoded
+			.replaceAll("-", "+")
+			.replaceAll("_", "/")
+
+		while (encoded.length % 4) {
+			encoded += "="
+		}
+
+		return Uint8Array.from(atob(encoded), character => character.charCodeAt(0))
+	}
+
 }

@@ -1,10 +1,19 @@
 export class ServiceWorker {
-	static init() {
+
+	static registration = null
+	static ready = false
+
+	static async init() {
 		if "serviceWorker" in navigator {
-			// we could use ENVIRONMENT here
-			// navigator.serviceWorker.getRegistrations().then(r => r.forEach(sw => sw.unregister()))
-			navigator.serviceWorker.register("/serviceWorker.js")
+			await navigator.serviceWorker.register("/serviceWorker.js")
+			this.registration = await navigator.serviceWorker.ready
+			this.ready = true
 		}
+	}
+
+	static async getSubscription() {
+		Assert.true(this.ready)
+		return await this.registration.pushManager.getSubscription()
 	}
 
 	static unregister() {
