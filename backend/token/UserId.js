@@ -17,13 +17,13 @@ export class UserId {
 
 	static role(userId) {
 		if this.admin(userId) {
-			return "ROLE_ADMIN"
+			return RoleEnum.ADMIN
 		}
 		else if this.user(userId) {
-			return "ROLE_USER"
+			return RoleEnum.USER
 		}
 		else {
-			return "ROLE_UNSECURE"
+			return RoleEnum.UNSECURE
 		}
 	}
 

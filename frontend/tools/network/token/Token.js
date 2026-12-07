@@ -24,6 +24,49 @@ export class Token {
 
 		this.encoded.value = encoded
 		this.decoded = Tapi.decode(this.encoded.value)
+
+		SocketClient.onClientMessage("UPDATE_TOKEN", async () => {
+			await this.update()
+			// Reconnect so the socket authenticates with the replacement token.
+			SocketClient.webSocket?.close()
+		})
+
+		SocketClient.onClientMessage("SET_TOKEN_ROLE", async ({ data, metaHeaders }) => {
+			await this.setRole(data.role, false)
+			SocketClient.sendToUser("TOKEN_ROLE_UPDATED", metaHeaders.originUserId, {
+				role: this.role,
+				userId: this.userId,
+			})
+			SocketClient.webSocket?.close()
+		})
+	}
+
+	static async update(callback = () => {}) {
+		const s = Tapi.splitEncoded(this.encoded.value)
+		const unsafe = Tapi.decodeString(s.unsafe)
+		await callback(unsafe)
+		const { encoded } = await Assert.ok(await JsonHttpClient.updateToken({
+			body: { encoded: Tapi.combine(s.internal, s.internalSignature, Tapi.encodeJson(unsafe)) },
+		}))
+		this.encoded.value = encoded
+		this.decoded = Tapi.decode(encoded)
+	}
+
+	static requestUpdateForAll() {
+		SocketClient.sendToAllUsers("UPDATE_TOKEN", {})
+	}
+
+	static async setRole(role, reconnect=true) {
+		Assert.either(role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
+		const { encoded } = await Assert.ok(await JsonHttpClient.setTokenRole({
+			body: { encoded: this.encoded.value, role: role },
+		}))
+		this.encoded.value = encoded
+		this.decoded = Tapi.decode(encoded)
+		// Reconnect so the socket authenticates with the replacement token.
+		if reconnect {
+			SocketClient.webSocket?.close()
+		}
 	}
 
 	static get role() {
@@ -35,35 +78,18 @@ export class Token {
 	}
 
 	static get admin() {
-		return this.role == "ROLE_ADMIN"
+		return this.role == RoleEnum.ADMIN
 	}
 
 	static assertAdmin() {
-		
+		Assert.true(this.admin)
 	}
 
 	static get user() {
-		return this.role == "ROLE_USER"
+		return this.role == RoleEnum.USER
 	}
 
 	static get name() {
 		return Assert.string(this.decoded.internal.name)
 	}
-
-	static async update(callback = (u) => {}) {
-		const s = Tapi.splitEncoded(this.encoded.value)
-
-		const unsafe = Tapi.decodeString(s.unsafe)
-		await callback(unsafe)
-
-		const { encoded } = await Assert.ok(await JsonHttpClient.updateToken({
-			body: {
-				encoded: Tapi.combine(s.internal, s.internalSignature, Tapi.encodeJson(unsafe)),
-			},
-		}))
-
-		this.encoded.value = encoded
-		this.decoded = Tapi.decode(this.encoded.value) // duplicated line
-	}
-
 }

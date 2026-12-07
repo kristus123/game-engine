@@ -230,15 +230,15 @@ export class Assert {
 	}
 
 	static adminRole(role) {
-		return Assert.role(role, "ROLE_ADMIN")
+		return Assert.role(role, RoleEnum.ADMIN)
 	}
 
 	static userRole(role) {
-		return Assert.role(role, "ROLE_USER")
+		return Assert.role(role, RoleEnum.USER)
 	}
 
 	static unsecureRole(role) {
-		return Assert.role(role, "ROLE_UNSECURE")
+		return Assert.role(role, RoleEnum.UNSECURE)
 	}
 
 	static noNullInArray(array) {

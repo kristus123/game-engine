@@ -1,10 +1,10 @@
 export class ShaToken {
-
 	static async create() {
-		return await this.encode({
+		const encoded = await this.encode({
 			internal: {
 				userId: crypto.randomUUID(),
-				role: "ROLE_UNSECURE",
+				tokenRevision: 0,
+				role: RoleEnum.UNSECURE,
 				realName: "todo add real name",
 			},
 			unsafe: {
@@ -12,11 +12,16 @@ export class ShaToken {
 				username: "New user",
 			},
 		})
+		return encoded
 	}
 
 	static async decode(encoded) {
 		await Sha.assertValid(encoded)
-		return Tapi.decode(encoded)
+		const decoded = Tapi.decode(encoded)
+		if decoded.internal.role != RoleEnum.UNSECURE {
+			Assert.true(await ValidToken.isValid(encoded), "Token is not active")
+		}
+		return decoded
 	}
 
 	static async encode({ internal, unsafe } = {}) {
@@ -31,14 +36,39 @@ export class ShaToken {
 		Assert.string(encoded)
 		await Sha.assertValid(encoded)
 
-		const {
-			internal,
-			unsafe,
-		} = await this.decode(encoded)
+		const decoded = Tapi.decode(encoded)
+		if decoded.internal.role != RoleEnum.UNSECURE {
+			Assert.true(await ValidToken.isValid(encoded), "Token is not active")
+		}
+		const { internal, unsafe } = decoded
 
-		internal.role = UserId.role(internal.userId)
+		internal.tokenRevision = (internal.tokenRevision ?? 0) + 1
 
-		return await this.encode({ internal, unsafe })
+		const updated = await this.encode({ internal, unsafe })
+		if internal.role != RoleEnum.UNSECURE {
+			await ValidToken.makeValid(updated)
+		}
+		return updated
+	}
+
+	static async setRole(encoded, role) {
+		Assert.string(encoded)
+		Assert.either(role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
+		await Sha.assertValid(encoded)
+		const { internal, unsafe } = Tapi.decode(encoded)
+		if internal.role != RoleEnum.UNSECURE {
+			Assert.true(await ValidToken.isValid(encoded), "Token is not active")
+		}
+		internal.role = role
+		internal.tokenRevision = (internal.tokenRevision ?? 0) + 1
+		const updated = await this.encode({ internal, unsafe })
+		if role == RoleEnum.UNSECURE {
+			ValidToken.makeInvalid(internal.userId)
+		}
+		else {
+			await ValidToken.makeValid(updated)
+		}
+		return updated
 	}
 
 }

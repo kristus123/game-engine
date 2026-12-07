@@ -183,15 +183,15 @@ export class Poop {
 		console.log("calling: " + path)
 
 		if A.value(AdminRoute[path]) {
-			Assert.either(role, ["ROLE_ADMIN"])
+			Assert.either(role, [RoleEnum.ADMIN])
 			return AdminRoute[path]
 		}
 		else if A.value(UserRoute[path]) {
-			Assert.either(role, ["ROLE_ADMIN", "ROLE_USER"])
+			Assert.either(role, [RoleEnum.ADMIN, RoleEnum.USER])
 			return UserRoute[path]
 		}
 		else if A.value(UnsecureRoute[path]) {
-			Assert.either(role, ["ROLE_ADMIN", "ROLE_USER", "ROLE_UNSECURE"])
+			Assert.either(role, [RoleEnum.ADMIN, RoleEnum.USER, RoleEnum.UNSECURE])
 			return UnsecureRoute[path] // accessible by everyone
 		}
 		else {

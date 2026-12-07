@@ -8,7 +8,7 @@ webPush.setVapidDetails(
 	vapidKeys.privateKey
 )
 
-let subscription = null
+let subscriptions = []
 
 UnsecureRoute.getVapidPublicKey = () => {
 	return {
@@ -17,26 +17,22 @@ UnsecureRoute.getVapidPublicKey = () => {
 }
 
 UnsecureRoute.subscribe = ({ body }) => {
-	subscription = body.subscription
-	return { status: "server success" }
+	subscriptions = subscriptions.filter(item => item.endpoint != body.subscription.endpoint)
+	subscriptions.push(body.subscription)
 }
 
 UnsecureRoute.unsubscribe = ({ body }) => {
-	if subscription?.endpoint == body.endpoint {
-		subscription = null
-	}
-	return { status: "server success" }
+	subscriptions = subscriptions.filter(item => item.endpoint != body.endpoint)
 }
 
-UnsecureRoute.triggerNotification = async ({ body }) => {
-	if !subscription {
+AdminRoute.triggerNotification = async ({ body }) => {
+	if subscriptions.length == 0 {
 		throw new Error("No push notification subscription is registered")
 	}
 
-	await webPush.sendNotification(subscription, JSON.stringify({
+	const payload = JSON.stringify({
 		title: body.title,
 		body: body.body
-	}))
-
-	return { status: "server success" }
+	})
+	await Promise.all(subscriptions.map(subscription => webPush.sendNotification(subscription, payload)))
 }
