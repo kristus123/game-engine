@@ -1,5 +1,5 @@
-export class ValidToken {
-	static tokens = ValidToken.load()
+export class ValidTokens {
+	static tokens = ValidTokens.load()
 
 	static load() {
 		const saved = FileDb.getFile("token/validToken.json") ?? FileDb.getFile("token/active.json") ?? {}
@@ -7,7 +7,7 @@ export class ValidToken {
 			? saved.filter(entry => Array.isArray(entry) && entry.length == 2)
 			: Object.entries(saved)
 		const tokens = new Map(entries)
-		ValidToken.save(tokens)
+		ValidTokens.save(tokens)
 		FileDb.deleteFile("token/active.json")
 		return tokens
 	}

@@ -19,7 +19,7 @@ export class ShaToken {
 		await Sha.assertValid(encoded)
 		const decoded = Tapi.decode(encoded)
 		if decoded.internal.role != RoleEnum.UNSECURE {
-			Assert.true(await ValidToken.isValid(encoded), "Token is not active")
+			Assert.true(await ValidTokens.isValid(encoded), "Token is not active")
 		}
 		return decoded
 	}
@@ -38,7 +38,7 @@ export class ShaToken {
 
 		const decoded = Tapi.decode(encoded)
 		if decoded.internal.role != RoleEnum.UNSECURE {
-			Assert.true(await ValidToken.isValid(encoded), "Token is not active")
+			Assert.true(await ValidTokens.isValid(encoded), "Token is not active")
 		}
 		const { internal, unsafe } = decoded
 
@@ -46,7 +46,7 @@ export class ShaToken {
 
 		const updated = await this.encode({ internal, unsafe })
 		if internal.role != RoleEnum.UNSECURE {
-			await ValidToken.makeValid(updated)
+			await ValidTokens.makeValid(updated)
 		}
 		return updated
 	}
@@ -57,16 +57,16 @@ export class ShaToken {
 		await Sha.assertValid(encoded)
 		const { internal, unsafe } = Tapi.decode(encoded)
 		if internal.role != RoleEnum.UNSECURE {
-			Assert.true(await ValidToken.isValid(encoded), "Token is not active")
+			Assert.true(await ValidTokens.isValid(encoded), "Token is not active")
 		}
 		internal.role = role
 		internal.tokenRevision = (internal.tokenRevision ?? 0) + 1
 		const updated = await this.encode({ internal, unsafe })
 		if role == RoleEnum.UNSECURE {
-			ValidToken.makeInvalid(internal.userId)
+			ValidTokens.makeInvalid(internal.userId)
 		}
 		else {
-			await ValidToken.makeValid(updated)
+			await ValidTokens.makeValid(updated)
 		}
 		return updated
 	}
