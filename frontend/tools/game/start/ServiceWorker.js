@@ -11,16 +11,16 @@ export class ServiceWorker {
 		}
 	}
 
-	static async getSubscription() {
-		Assert.true(this.ready)
-		return await this.registration.pushManager.getSubscription()
-	}
-
 	static unregister() {
 		navigator.serviceWorker.getRegistrations().then(registrations => {
 			for const registration of registrations {
 				registration.unregister()
 			}
 		})
+	}
+
+	static async getSubscription() {
+		Assert.true(this.ready)
+		return await this.registration.pushManager.getSubscription()
 	}
 }
