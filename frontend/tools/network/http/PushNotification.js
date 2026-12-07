@@ -11,10 +11,7 @@ export class PushNotification {
 		Assert.true(ServiceWorker.ready)
 		Assert.true(Notification.permission != "denied", "Push notifications are blocked by browser permissions")
 		Assert.null(await ServiceWorker.getSubscription(), "already subscribed")
-
-		if Notification.permission != "granted" {
-			Assert.true(await Notification.requestPermission() == "granted", "Push notification permission was not granted")
-		}
+		Assert.true(await Notification.requestPermission() == "granted", "Push notification permission was not granted")
 
 		const { publicKey } = await JsonHttpClient.getVapidPublicKey()
 
