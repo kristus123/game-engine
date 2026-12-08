@@ -1,7 +1,6 @@
 export class OtherUsers {
 	static {
 		this.userIds = []
-		this.userRoles = {}
 
 		this.onJoinListener = Listener()
 		this.onLeaveListener = Listener()
@@ -20,7 +19,7 @@ export class OtherUsers {
 		if this.userIds.missing(userId) && userId != Token.userId {
 			this.userIds.push(userId)
 			this.onJoinListener.trigger(userId)
-			this.onChangeListener.trigger({ userIds: this.userIds, userRoles: this.userRoles })
+			this.onChangeListener.trigger({ userIds: this.userIds })
 		}
 		else {
 			console.warn(`Received an existing user ID: ${userId}`)
@@ -30,28 +29,14 @@ export class OtherUsers {
 	static remove(userId) {
 		if this.userIds.includes(userId) {
 			this.userIds.remove(userId)
-			delete this.userRoles[userId]
 			this.onLeaveListener.trigger(userId)
-			this.onChangeListener.trigger({ userIds: this.userIds, userRoles: this.userRoles })
-		}
-	}
-
-	static setRole(userId, role) {
-		if this.userIds.includes(userId) && this.userRoles[userId] != role {
-			this.userRoles[userId] = role
-			this.onChangeListener.trigger({ userIds: this.userIds, userRoles: this.userRoles })
+			this.onChangeListener.trigger({ userIds: this.userIds })
 		}
 	}
 
 	static update(users) {
-		const roles = Object.fromEntries(users.map(user => [user.userId, user.role]))
-		const userIds = users.map(user => user.userId).filter(userId => userId != Token.userId)
+		const userIds = users.map(user => typeof user == "string" ? user : user.userId).filter(userId => userId != Token.userId)
 		const diffs = this.userIds.unorderedDiff(userIds)
-
-		// Set roles before add() notifies listeners so roster callbacks see a complete user record.
-		for const userId of userIds {
-			this.userRoles[userId] = roles[userId]
-		}
 
 		for const diff of diffs {
 			if diff.add {
@@ -62,11 +47,11 @@ export class OtherUsers {
 			}
 		}
 
-		this.onChangeListener.trigger({ userIds: this.userIds, userRoles: this.userRoles })
+		this.onChangeListener.trigger({ userIds: this.userIds })
 	}
 
 	static onChange(callback) {
-		callback({ userIds: this.userIds, userRoles: this.userRoles })
+		callback({ userIds: this.userIds })
 		this.onChangeListener.listen(callback)
 	}
 
