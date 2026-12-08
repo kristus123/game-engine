@@ -16,7 +16,7 @@ export class LowLevelHttpClient {
 			}
 
 			const headers = {
-				"token": Token.encodedToken, // token is allowed to be null
+				"token": Token.encoded, // token is allowed to be null
 			}
 
 			switch method {

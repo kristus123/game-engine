@@ -1,10 +1,10 @@
 export class Token {
 
-	static encoded = LocalValue("ENCODED_TOKEN", "NULL")
+	static _encoded = LocalValue("ENCODED_TOKEN", "NULL")
 	static decoded = null
 
-	static get encodedToken() {
-		const t = this.encoded.value
+	static get encoded() {
+		const t = this._encoded.value
 		if t == "NULL" {
 			return null
 		}
@@ -13,28 +13,32 @@ export class Token {
 		}
 	}
 
-	static async init() {
-		const encoded = this.encoded.value == "NULL"
-			? (await Assert.ok(await JsonHttpClient.createToken())).encoded
-			: (await Assert.ok(await JsonHttpClient.updateToken({
-				body: {
-					encoded: this.encoded.value
-				},
-			}))).encoded
-
-		this.encoded.value = encoded
-		this.decoded = Tapi.decode(this.encoded.value)
+	static set encoded(v) {
+		this._encoded.value = Assert.value(v)
+		this.decoded = Tapi.decode(this.encoded)
 	}
 
-	static async update(callback = () => {}) {
-		const s = Tapi.splitEncoded(this.encoded.value)
-		const unsafe = Tapi.decodeString(s.unsafe)
-		await callback(unsafe)
-		const { encoded } = await Assert.ok(await JsonHttpClient.updateToken({
-			body: { encoded: Tapi.combine(s.internal, s.internalSignature, Tapi.encodeJson(unsafe)) },
-		}))
-		this.encoded.value = encoded
-		this.decoded = Tapi.decode(encoded)
+	static async init() {
+		if this.encoded == null {
+			const r = await Assert.ok(await JsonHttpClient.createToken())
+			this.encoded = r.encoded
+		}
+		else {
+			const r = await Assert.ok(await JsonHttpClient.updateToken({
+				body: {
+					encoded: this.encoded,
+				},
+			}))
+			this.encoded = r.encoded
+		}
+
+		SocketClient.onServerMessage("TOKEN_UPDATED", ({ data }) => {
+			// todo - when will this happen?
+			// also, it needs to update itself in socket as well
+			// so we need to palce the logic at a centraliazed place
+			// it is not clear that the socket client is also dependent on the token.
+			this.encoded = data.encoded
+		})
 	}
 
 	static get role() {

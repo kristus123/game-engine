@@ -12,7 +12,7 @@ export async function Transcribe(blob, { signal, languages = [], includeMetadata
 		method: "POST",
 		headers: {
 			"Content-Type": "application/octet-stream",
-			token: Token.encodedToken ?? "null",
+			token: Token.encoded ?? "null",
 		},
 		body: blob,
 		signal: AbortSignal.any([AbortSignal.timeout(40_000), ...(signal ? [signal] : [])]),

@@ -16,7 +16,7 @@ export class SocketClient {
 		this.clientActionListener = ActionListener()
 		this.serverActionListener = ActionListener()
 
-		this.onRemovedUser = (userId) => {}
+		this.onRemovedUser = userId => {}
 
 		this.serverActionListener.listen("UPDATE_USERS_LIST", ({ data }) => {
 			const users = data.users ?? data.userIds.map(userId => ({ userId: userId, role: null }))
@@ -31,7 +31,7 @@ export class SocketClient {
 			this.clientActionListener.trigger(metaHeaders.subAction, { data: data, metaHeaders: metaHeaders })
 		})
 
-		this.serverActionListener.listen("USER_ID", ({ metaHeaders }) => {
+		this.serverActionListener.listen("NEW_USER_ID", ({ metaHeaders }) => {
 			Assert.true(metaHeaders.targetUserId == Token.userId, "The socket server returned a different user ID")
 		})
 
@@ -67,9 +67,10 @@ export class SocketClient {
 	static openConnection() {
 		const connectionPromise = new Promise((resolve, reject) => {
 			ChaosMonkey.maybeCrash("SOCKET")
-			const socketUrl = new URL(Config.wsUrl)
-			socketUrl.searchParams.set("token", Token.encodedToken)
-			const nextSocket = new WebSocket(socketUrl)
+			const url = new URL(Config.wsUrl)
+			url.searchParams.set("encodedToken", Token.encoded)
+
+			const nextSocket = new WebSocket(url)
 			this.webSocket = nextSocket
 
 			nextSocket.onopen = () => {

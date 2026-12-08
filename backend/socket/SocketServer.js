@@ -31,7 +31,7 @@ export class SocketServer {
 	static start(server, { onJoin, onLeave } = {}) { // allow-null // todo add async await for this one
 		this.server = new WebSocketServer({ server: server })
 		this.server.on("connection", async (client, request) => {
-			const urlParameters = new URLSearchParams(request.url.split("?")[1])
+			const params = new URLSearchParams(request.url.split("?")[1])
 			let userId
 			let closed = false
 			const pendingMessages = []
@@ -80,10 +80,8 @@ export class SocketServer {
 			})
 
 			try {
-				const token = urlParameters.get("token")
-				const decodedToken = await ShaToken.decode(token)
-				userId = Assert.string(decodedToken.internal.userId)
-				Assert.true(userId.length > 0, "Token is missing a user ID")
+				const decoded = await ShaToken.decode(params.get("encodedToken"))
+				userId = Assert.string(decoded.internal.userId)
 			}
 			catch {
 				pendingMessages.length = 0
@@ -102,7 +100,7 @@ export class SocketServer {
 			this.sendToClient(client, {
 				data: {},
 				metaHeaders: {
-					action: "USER_ID",
+					action: "NEW_USER_ID",
 					originUserId: userId,
 				},
 			})

@@ -1,7 +1,7 @@
 export async function TranslateText(text, source, target, { signal } = {}) { // allow-null
 	const response = await fetch(`${Config.httpUrl}/translateText`, {
 		method: "POST",
-		headers: { "Content-Type": "application/json", token: Token.encodedToken ?? "null" },
+		headers: { "Content-Type": "application/json", token: Token.encoded ?? "null" },
 		body: JSON.stringify({ text, source, target }),
 		signal: AbortSignal.any([AbortSignal.timeout(35_000), ...(signal ? [signal] : [])]),
 	})
