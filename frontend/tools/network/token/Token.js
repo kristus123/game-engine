@@ -37,6 +37,10 @@ export class Token {
 			// also, it needs to update itself in socket as well
 			// so we need to palce the logic at a centraliazed place
 			// it is not clear that the socket client is also dependent on the token.
+			// Token.onUpdated(encoed => {
+			// 
+			// })
+			//
 			this.encoded = data.encoded
 		})
 	}
