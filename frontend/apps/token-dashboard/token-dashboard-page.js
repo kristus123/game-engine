@@ -24,7 +24,6 @@ export default {
 			html.roleBadge.textContent = roleLabel(Token.role)
 			html.roleBadge.className = `role-badge ${roleClass(Token.role)}`
 			html.userIdText.textContent = Token.userId
-			html.revisionText.textContent = Token.decoded.internal.tokenRevision ?? "legacy"
 			html.tokenText.value = Token.encodedToken
 		}
 		const createUserRow = (userId, role, isCurrentUser) => {

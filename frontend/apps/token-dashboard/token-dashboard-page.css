@@ -197,11 +197,6 @@ token-dashboard-page .detail-block code {
 	white-space: nowrap;
 }
 
-token-dashboard-page .revision-block strong {
-	color: #46536b;
-	font-size: 18px;
-}
-
 token-dashboard-page .role-badge {
 	display: inline-flex;
 	align-items: center;

@@ -135,8 +135,8 @@ export class SocketClient {
 					metaHeaders: message.metaHeaders,
 				})
 			}
-
 		})
+
 		return connectionPromise
 	}
 
