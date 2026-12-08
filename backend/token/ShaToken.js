@@ -2,6 +2,7 @@ export class ShaToken {
 	static async create() {
 		return await this.encode({
 			internal: {
+				environment: Env.active,
 				userId: crypto.randomUUID(),
 				role: RoleEnum.UNSECURE,
 				realName: "todo add real name",

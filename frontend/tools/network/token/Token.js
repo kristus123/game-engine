@@ -1,8 +1,6 @@
 export class Token {
-	static {
-		this.changeListener = Listener()
-	}
 
+	static changeListener = Listener()
 	static encoded = LocalValue("ENCODED_TOKEN", "NULL")
 	static decoded = null
 
