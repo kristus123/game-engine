@@ -10,8 +10,3 @@ UnsecureRoute.updateToken = async ({ body }) => {
 	}
 }
 
-UnsecureRoute.setTokenRole = async ({ body }) => {
-	return {
-		encoded: await ShaToken.setRole(body.encoded, body.role)
-	}
-}

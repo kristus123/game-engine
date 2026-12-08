@@ -29,16 +29,6 @@ export class OnlineLobbyManager {
 			userObject[data.key] = data.value
 		})
 
-		OtherUsers.onJoin(newUserId => {
-			for const lobby of Lobbies.myLobbies {
-				SocketClient.sendToUser("SYNC_EXISTING_LOBBIES", newUserId, {
-					lobbyId: lobby.lobbyId,
-					hostUserId: lobby.hostUserId,
-					userIds: lobby.userIds,
-					userObjects: Object.fromEntries(Object.entries(lobby.userObjects).map(([userId, userObject]) => [userId, { ...userObject }]))
-				})
-			}
-		})
 	}
 
 	static onNewLobby(callback) {
@@ -46,32 +36,15 @@ export class OnlineLobbyManager {
 	}
 
 	static updateLobbyObjectField(lobbyId, key, value) {
-		SocketClient.sendToOtherUsers("UPDATE_LOBBY_CLIENT_OBJECT", {
-			lobbyId: lobbyId,
-			key: key,
-			value: value,
-		})
 	}
 
 	static notifyClientCreatedNewLobby(lobby) {
-		SocketClient.sendToOtherUsers("CLIENT_CREATED_NEW_LOBBY", {
-			lobbyId: lobby.lobbyId,
-			userObjects: Object.fromEntries(
-				Object.entries(lobby.userObjects).map(([id, obj]) => [id, { ...obj }])
-			)
-		})
 	}
 
 	static notifyClientJoinsLobby(lobbyId) {
-		SocketClient.sendToOtherUsers("CLIENT_JOINS_LOBBY", {
-			lobbyId: lobbyId,
-		})
 	}
 
 	static notifyClientLeavesLobby(lobbyId) {
-		SocketClient.sendToOtherUsers("CLIENT_LEAVES_LOBBY", {
-			lobbyId: lobbyId,
-		})
 
 	}
 }

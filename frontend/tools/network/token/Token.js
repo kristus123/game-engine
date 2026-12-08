@@ -37,13 +37,6 @@ export class Token {
 			await this.update()
 		})
 
-		SocketClient.onClientMessage("SET_TOKEN_ROLE", async ({ data, metaHeaders }) => {
-			await this.setRole(data.role, false)
-			SocketClient.sendToUser("TOKEN_ROLE_UPDATED", metaHeaders.originUserId, {
-				role: this.role,
-				userId: this.userId,
-			})
-		})
 	}
 
 	static async update(callback = () => {}) {
@@ -58,38 +51,8 @@ export class Token {
 		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
 	}
 
-	static requestUpdateForAll() {
-		SocketClient.sendToAllUsers("UPDATE_TOKEN", {})
-	}
-
-	static async setRole(role) {
-		Assert.either(role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
-		const { encoded } = await Assert.ok(await JsonHttpClient.setTokenRole({
-			body: { encoded: this.encoded.value, role: role },
-		}))
-		this.encoded.value = encoded
-		this.decoded = Tapi.decode(encoded)
-		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
-	}
-
-	static get role() {
-		return Assert.string(this.decoded.internal.role)
-	}
-
 	static get userId() {
 		return Assert.uuid(this.decoded.internal.userId)
-	}
-
-	static get admin() {
-		return this.role == RoleEnum.ADMIN
-	}
-
-	static assertAdmin() {
-		Assert.true(this.admin)
-	}
-
-	static get user() {
-		return this.role == RoleEnum.USER
 	}
 
 	static get name() {

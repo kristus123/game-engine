@@ -30,11 +30,6 @@ async function setup(html) {
 		chatQueue.add(() => Tts(message)).catch(error => console.warn("Could not read chat message", error))
 	})
 
-	OtherUsers.onCountChange(c => {
-		console.log("updating viewcount baby")
-		html.viewCount.content = c
-	})
-
 	const cams = Permission.granted ? await Cam.all() : []
 
 	return {

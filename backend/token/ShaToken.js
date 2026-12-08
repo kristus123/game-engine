@@ -3,7 +3,6 @@ export class ShaToken {
 		return await this.encode({
 			internal: {
 				userId: crypto.randomUUID(),
-				role: RoleEnum.UNSECURE,
 				realName: "todo add real name",
 			},
 			unsafe: {
@@ -34,16 +33,6 @@ export class ShaToken {
 		const decoded = Tapi.decode(encoded)
 		const { internal, unsafe } = decoded
 
-		return await this.encode({ internal, unsafe })
-	}
-
-	static async setRole(encoded, role) {
-		Assert.string(encoded)
-		Assert.either(role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
-		await Sha.assertValid(encoded)
-
-		const { internal, unsafe } = Tapi.decode(encoded)
-		internal.role = role
 		return await this.encode({ internal, unsafe })
 	}
 

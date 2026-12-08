@@ -153,19 +153,6 @@ export class SocketServer {
 		}
 	}
 
-	static sendToOtherUsers(originClient, { data = {}, metaHeaders = {} } = {}) {
-		const originUserId = SocketClients.userIdFrom(originClient)
-		const targetUserIds = SocketClients.userIds.filter(userId => userId != originUserId)
-
-		this.sendToUsers(targetUserIds, {
-			data: data,
-			metaHeaders: {
-				...metaHeaders,
-				originUserId: originUserId,
-			},
-		})
-	}
-
 	static sendToEveryone({ data = {}, metaHeaders = {} } = {}) {
 		const clients = [...SocketClients.all]
 

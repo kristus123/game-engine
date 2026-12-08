@@ -16,17 +16,6 @@ export class SocketClient {
 		this.clientActionListener = ActionListener()
 		this.serverActionListener = ActionListener()
 
-		this.onRemovedUser = (userId) => {}
-
-		this.serverActionListener.listen("UPDATE_USERS_LIST", ({ data }) => {
-			const users = data.users ?? data.userIds.map(userId => ({ userId: userId, role: null }))
-			const removedUserIds = OtherUsers.userIds.filter(userId => users.every(user => user.userId != userId))
-			OtherUsers.update(users)
-			for const userId of removedUserIds {
-				this.onRemovedUser(userId)
-			}
-		})
-
 		this.serverActionListener.listen("USER_TO_USER", ({ data, metaHeaders }) => {
 			this.clientActionListener.trigger(metaHeaders.subAction, { data: data, metaHeaders: metaHeaders })
 		})
@@ -176,14 +165,6 @@ export class SocketClient {
 			...targetHeaders,
 			subAction: subAction,
 		})
-	}
-
-	static sendToOtherUsers(subAction, data) {
-		this.sendToUser(subAction, [...OtherUsers.userIds], data)
-	}
-
-	static sendToAllUsers(subAction, data) {
-		this.sendToUser(subAction, [...OtherUsers.userIds, Token.userId], data)
 	}
 
 	static onServerMessage(action, callback) {

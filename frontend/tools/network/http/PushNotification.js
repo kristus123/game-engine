@@ -35,7 +35,6 @@ export class PushNotification {
 	}
 
 	static push(title, body) {
-		Token.assertAdmin()
 		return JsonHttpClient.triggerNotification({ body: { title, body } })
 	}
 }
