@@ -153,11 +153,19 @@ export class Files {
 		return fs.readFileSync(path, "utf-8")
 	}
 
+	static readJson(path) {
+		return JSON.parse(this.read(path))
+	}
+
 	static write(filePath, content) {
 		const dir = Path.dirname(filePath)
 
 		fs.mkdirSync(dir, { recursive: true })
 		fs.writeFileSync(filePath, content)
+	}
+
+	static writeJson(filePath, value) {
+		this.write(filePath, JSON.stringify(value, null, 2))
 	}
 
 	// rename to replaceContent or replaceAll In order to make it clear that we are editing the file.

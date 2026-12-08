@@ -6,10 +6,9 @@ export class SocketClients {
 
 		this._fromUserId = {}
 		this._userIdFrom = new WeakMap()
-		this._roleFromClient = new WeakMap()
 	}
 
-	static add(client, userId, role) {
+	static add(client, userId) {
 		this.all.push(client)
 
 		if !this._fromUserId[userId] {
@@ -19,7 +18,6 @@ export class SocketClients {
 
 		this._fromUserId[userId].push(client)
 		this._userIdFrom.set(client, userId)
-		this._roleFromClient.set(client, role)
 	}
 
 	static remove(client) {
@@ -35,17 +33,7 @@ export class SocketClients {
 		}
 
 		this._userIdFrom.delete(client)
-		this._roleFromClient.delete(client)
 		return lastConnection
-	}
-
-	static roleFromUserId(userId) {
-		const client = this.clientsFromUserId(userId)[0]
-		return client == null ? null : this._roleFromClient.get(client)
-	}
-
-	static get users() {
-		return this.userIds.map(userId => ({ userId: userId, role: this.roleFromUserId(userId) }))
 	}
 
 	static clientsFromUserId(userId) {

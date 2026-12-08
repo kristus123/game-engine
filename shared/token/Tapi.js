@@ -40,4 +40,8 @@ export class Tapi {
 		return `${i}.${s}.${u}`
 	}
 
+	static userId(encoded) {
+		return Tapi.decode(encoded).internal.userId
+	}
+
 }

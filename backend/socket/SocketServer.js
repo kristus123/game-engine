@@ -33,7 +33,6 @@ export class SocketServer {
 		this.server.on("connection", async (client, request) => {
 			const urlParameters = new URLSearchParams(request.url.split("?")[1])
 			let userId
-			let role
 			let closed = false
 			const pendingMessages = []
 
@@ -84,7 +83,6 @@ export class SocketServer {
 				const token = urlParameters.get("token")
 				const decodedToken = await ShaToken.decode(token)
 				userId = Assert.string(decodedToken.internal.userId)
-				role = Assert.string(decodedToken.internal.role)
 				Assert.true(userId.length > 0, "Token is missing a user ID")
 			}
 			catch {
@@ -98,7 +96,7 @@ export class SocketServer {
 				return
 			}
 
-			SocketClients.add(client, userId, role)
+			SocketClients.add(client, userId)
 			onJoin?.({ client: client, userId: userId })
 
 			this.sendToClient(client, {
@@ -124,7 +122,6 @@ export class SocketServer {
 		this.sendToEveryone({
 			data: {
 				userIds: SocketClients.userIds,
-				users: SocketClients.users,
 			},
 			metaHeaders: {
 				action: "UPDATE_USERS_LIST",

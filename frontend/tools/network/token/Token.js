@@ -35,8 +35,6 @@ export class Token {
 
 		SocketClient.onClientMessage("UPDATE_TOKEN", async () => {
 			await this.update()
-			// Reconnect so the socket authenticates with the replacement token.
-			SocketClient.webSocket?.close()
 		})
 
 		SocketClient.onClientMessage("SET_TOKEN_ROLE", async ({ data, metaHeaders }) => {
@@ -45,7 +43,6 @@ export class Token {
 				role: this.role,
 				userId: this.userId,
 			})
-			SocketClient.webSocket?.close()
 		})
 	}
 
@@ -65,7 +62,7 @@ export class Token {
 		SocketClient.sendToAllUsers("UPDATE_TOKEN", {})
 	}
 
-	static async setRole(role, reconnect=true) {
+	static async setRole(role) {
 		Assert.either(role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
 		const { encoded } = await Assert.ok(await JsonHttpClient.setTokenRole({
 			body: { encoded: this.encoded.value, role: role },
@@ -73,10 +70,6 @@ export class Token {
 		this.encoded.value = encoded
 		this.decoded = Tapi.decode(encoded)
 		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
-		// Reconnect so the socket authenticates with the replacement token.
-		if reconnect {
-			SocketClient.webSocket?.close()
-		}
 	}
 
 	static get role() {
