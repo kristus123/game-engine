@@ -35,6 +35,7 @@ export class HttpServer {
 						throw new Error("wtf is : " + t)
 					}
 				})()
+
 				let decoded
 				try {
 					decoded = await ShaToken.decode(encoded)
