@@ -1,6 +1,5 @@
 export class Token {
 
-	static changeListener = Listener()
 	static encoded = LocalValue("ENCODED_TOKEN", "NULL")
 	static decoded = null
 
@@ -14,10 +13,6 @@ export class Token {
 		}
 	}
 
-	static onChange(callback) {
-		this.changeListener.listen(callback)
-	}
-
 	static async init() {
 		const encoded = this.encoded.value == "NULL"
 			? (await Assert.ok(await JsonHttpClient.createToken())).encoded
@@ -29,19 +24,6 @@ export class Token {
 
 		this.encoded.value = encoded
 		this.decoded = Tapi.decode(this.encoded.value)
-		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
-
-		SocketClient.onClientMessage("UPDATE_TOKEN", async () => {
-			await this.update()
-		})
-
-		SocketClient.onClientMessage("SET_TOKEN_ROLE", async ({ data, metaHeaders }) => {
-			await this.setRole(data.role, false)
-			SocketClient.sendToUser("TOKEN_ROLE_UPDATED", metaHeaders.originUserId, {
-				role: this.role,
-				userId: this.userId,
-			})
-		})
 	}
 
 	static async update(callback = () => {}) {
@@ -53,21 +35,6 @@ export class Token {
 		}))
 		this.encoded.value = encoded
 		this.decoded = Tapi.decode(encoded)
-		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
-	}
-
-	static requestUpdateForAll() {
-		SocketClient.sendToAllUsers("UPDATE_TOKEN", {})
-	}
-
-	static async setRole(role) {
-		Assert.either(role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
-		const { encoded } = await Assert.ok(await JsonHttpClient.setTokenRole({
-			body: { encoded: this.encoded.value, role: role },
-		}))
-		this.encoded.value = encoded
-		this.decoded = Tapi.decode(encoded)
-		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
 	}
 
 	static get role() {
