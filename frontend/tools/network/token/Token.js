@@ -1,4 +1,7 @@
 export class Token {
+	static {
+		this.changeListener = Listener()
+	}
 
 	static encoded = LocalValue("ENCODED_TOKEN", "NULL")
 	static decoded = null
@@ -13,6 +16,10 @@ export class Token {
 		}
 	}
 
+	static onChange(callback) {
+		this.changeListener.listen(callback)
+	}
+
 	static async init() {
 		const encoded = this.encoded.value == "NULL"
 			? (await Assert.ok(await JsonHttpClient.createToken())).encoded
@@ -24,6 +31,7 @@ export class Token {
 
 		this.encoded.value = encoded
 		this.decoded = Tapi.decode(this.encoded.value)
+		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
 
 		SocketClient.onClientMessage("UPDATE_TOKEN", async () => {
 			await this.update()
@@ -50,6 +58,7 @@ export class Token {
 		}))
 		this.encoded.value = encoded
 		this.decoded = Tapi.decode(encoded)
+		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
 	}
 
 	static requestUpdateForAll() {
@@ -63,6 +72,7 @@ export class Token {
 		}))
 		this.encoded.value = encoded
 		this.decoded = Tapi.decode(encoded)
+		this.changeListener.trigger({ encoded: this.encoded.value, decoded: this.decoded })
 		// Reconnect so the socket authenticates with the replacement token.
 		if reconnect {
 			SocketClient.webSocket?.close()

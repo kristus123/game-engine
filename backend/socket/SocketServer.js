@@ -33,6 +33,7 @@ export class SocketServer {
 		this.server.on("connection", async (client, request) => {
 			const urlParameters = new URLSearchParams(request.url.split("?")[1])
 			let userId
+			let role
 			let closed = false
 			const pendingMessages = []
 
@@ -75,23 +76,15 @@ export class SocketServer {
 
 				if lastConnection {
 					SfuServer.closeConnectionWithUser(userId)
-
-					this.sendToEveryone({
-						data: {
-							userIds: SocketClients.userIds,
-						},
-						metaHeaders: {
-							action: "UPDATE_USERS_LIST",
-							originUserId: userId,
-						},
-					})
 				}
+				this.sendUsersList(userId)
 			})
 
 			try {
 				const token = urlParameters.get("token")
 				const decodedToken = await ShaToken.decode(token)
 				userId = Assert.string(decodedToken.internal.userId)
+				role = Assert.string(decodedToken.internal.role)
 				Assert.true(userId.length > 0, "Token is missing a user ID")
 			}
 			catch {
@@ -105,7 +98,7 @@ export class SocketServer {
 				return
 			}
 
-			SocketClients.add(client, userId)
+			SocketClients.add(client, userId, role)
 			onJoin?.({ client: client, userId: userId })
 
 			this.sendToClient(client, {
@@ -118,20 +111,25 @@ export class SocketServer {
 
 			console.log(`${userId} has connected`)
 
-			this.sendToEveryone({
-				data: {
-					userIds: SocketClients.userIds,
-				},
-				metaHeaders: {
-					action: "UPDATE_USERS_LIST",
-					originUserId: userId,
-				},
-			})
+			this.sendUsersList(userId)
 
 			for const message of pendingMessages {
 				handleMessage(message)
 			}
 			pendingMessages.length = 0
+		})
+	}
+
+	static sendUsersList(originUserId) {
+		this.sendToEveryone({
+			data: {
+				userIds: SocketClients.userIds,
+				users: SocketClients.users,
+			},
+			metaHeaders: {
+				action: "UPDATE_USERS_LIST",
+				originUserId: originUserId,
+			},
 		})
 	}
 
