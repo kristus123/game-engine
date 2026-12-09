@@ -19,6 +19,9 @@ export class Token {
 	}
 
 	static async init() {
+		Assert.false(SocketClient.connected)
+		// token should be prepared before connecting to be socket client
+
 		if this.encoded == null {
 			const r = await Assert.ok(await JsonHttpClient.createToken())
 			this.encoded = r.encoded
@@ -32,18 +35,11 @@ export class Token {
 			this.encoded = r.encoded
 		}
 
-		SocketClient.onServerMessage("TOKEN_UPDATED", ({ data }) => {
-			// todo - when will this happen?
-			// also, it needs to update itself in socket as well
-			// so we need to palce the logic at a centraliazed place
-			// it is not clear that the socket client is also dependent on the token.
-			// Token.onUpdated(encoed => {
-			// 
-			// })
-			//
+		SocketClient.onServerMessage("TOKEN_UPDATED", ({data}) => {
 			this.encoded = data.encoded
 		})
 	}
+
 
 	static get role() {
 		return Assert.string(this.decoded.internal.role)

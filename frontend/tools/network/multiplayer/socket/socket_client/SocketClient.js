@@ -44,7 +44,7 @@ export class SocketClient {
 	}
 
 	static async connect() {
-		if this.webSocket?.readyState == WebSocket.OPEN {
+		if this.connected {
 			return
 		}
 		if this._connectionPromise != null {
@@ -64,10 +64,17 @@ export class SocketClient {
 		}
 	}
 
+	static get connected() {
+		return this.webSocket?.readyState == WebSocket.OPEN
+	}
+
 	static openConnection() {
 		const connectionPromise = new Promise((resolve, reject) => {
 			ChaosMonkey.maybeCrash("SOCKET")
+
 			const url = new URL(Config.wsUrl)
+
+			// The only value we are extracting from this token is the user ID.
 			url.searchParams.set("encodedToken", Token.encoded)
 
 			const nextSocket = new WebSocket(url)
@@ -193,10 +200,6 @@ export class SocketClient {
 
 	static onClientMessage(action, callback) {
 		this.clientActionListener.listen(action, callback)
-	}
-
-	static get connected() {
-		return this.webSocket?.readyState == WebSocket.OPEN
 	}
 
 	static onOnline(callback) {
