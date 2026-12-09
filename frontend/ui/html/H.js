@@ -14,6 +14,23 @@ export class H {
 		return { canvas, ctx: canvas.getContext("2d") }
 	}
 
+	static select(options) {
+		const select = document.createElement("select")
+
+		for (const {value, content} of options) {
+			select.append(this.option(value, content))
+		}
+
+		return select
+	}
+
+	static option(value, content) {
+		document.createElement("option")
+		option.value = value
+		option.content = content
+	}
+
+
 	static CanvasWithStream(width=300, height=150, frameRate=30) {
 		const { canvas, ctx } = this.Canvas(width, height)
 		const canvasStream = canvas.captureStream(frameRate)

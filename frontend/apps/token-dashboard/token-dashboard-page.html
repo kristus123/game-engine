@@ -5,7 +5,6 @@
 			<h1>Token dashboard</h1>
 			<p>Choose this browser or an active connection to decode and edit its signed token.</p>
 		</div>
-		<button id="refresh" on-click="refresh">Refresh</button>
 	</div>
 
 	<div id="currentToken">
@@ -14,17 +13,12 @@
 				<p>Selected token</p>
 				<h2>Token editor</h2>
 			</div>
-			<span id="currentRole">Loading</span>
 		</div>
-		<label for="tokenTarget">Edit token for</label>
-		<select id="tokenTarget"></select>
-		<div id="details">
-			<div><strong>User ID</strong><span id="currentUserId">Loading…</span></div>
-			<div><strong>Role</strong><span id="currentRoleName">Loading…</span></div>
-		</div>
-		<label for="tokenJson">Decoded token JSON</label>
-		<textarea id="tokenJson" rows="10" spellcheck="false" placeholder="Loading token…"></textarea>
-		<button id="saveToken" on-click="saveToken">Save token changes</button>
+
+		<select id="selectToken"></select>
+
+		<textarea id="tokenJson" rows="15" spellcheck="false" placeholder="Loading token…"></textarea>
+		<button id="updateToken" on-click="updateToken">Save token changes</button>
 	</div>
 
 	<p id="status"></p>
