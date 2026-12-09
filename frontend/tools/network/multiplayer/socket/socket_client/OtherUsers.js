@@ -15,6 +15,10 @@ export class OtherUsers {
 		}
 	}
 
+	static onLeave(callback) {
+		this.onLeaveListener.listen(callback)
+	}
+
 	static add(userId) {
 		if this.userIds.missing(userId) && userId != Token.userId {
 			this.userIds.push(userId)
@@ -35,18 +39,21 @@ export class OtherUsers {
 	}
 
 	static update(users) {
-		const userIds = users.map(user => typeof user == "string" ? user : user.userId).filter(userId => userId != Token.userId)
-		const diffs = this.userIds.unorderedDiff(userIds)
+		const nextUserIds = users
+			.map(user => typeof user == "string" ? user : user.userId)
+			.filter(userId => userId != Token.userId)
+		const previousUserIds = [...this.userIds]
+		const addedUserIds = nextUserIds.filter(userId => !previousUserIds.includes(userId))
+		const removedUserIds = previousUserIds.filter(userId => !nextUserIds.includes(userId))
 
-		for const diff of diffs {
-			if diff.add {
-				this.add(diff.value)
-			}
-			else if diff.remove {
-				this.remove(diff.value)
-			}
+		this.userIds.length = 0
+		this.userIds.push(...nextUserIds)
+		for const userId of addedUserIds {
+			this.onJoinListener.trigger(userId)
 		}
-
+		for const userId of removedUserIds {
+			this.onLeaveListener.trigger(userId)
+		}
 		this.onChangeListener.trigger({ userIds: this.userIds })
 	}
 

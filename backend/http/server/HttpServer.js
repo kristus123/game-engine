@@ -71,6 +71,7 @@ export class HttpServer {
 								req: req,
 								res: res,
 								userId: decoded.internal.userId,
+								encodedToken: encoded,
 								body: await HttpBody(req),
 								headers: req.headers,
 								params: Poop.getQueryParameters(req),

@@ -3,13 +3,15 @@ export class SocketClients {
 	static {
 		this.all = []
 		this.userIds = []
+		this.encodedTokens = {}
 
 		this._fromUserId = {}
 		this._userIdFrom = new WeakMap()
 	}
 
-	static add(client, userId) {
+	static add(client, userId, encodedToken) {
 		this.all.push(client)
+		this.encodedTokens[userId] = encodedToken
 
 		if !this._fromUserId[userId] {
 			this._fromUserId[userId] = []
@@ -30,6 +32,7 @@ export class SocketClients {
 		if lastConnection {
 			this.userIds.remove(userId)
 			delete this._fromUserId[userId]
+			delete this.encodedTokens[userId]
 		}
 
 		this._userIdFrom.delete(client)
@@ -42,5 +45,15 @@ export class SocketClients {
 
 	static userIdFrom(client) {
 		return this._userIdFrom.get(client)
+	}
+
+	static tokenFromUserId(userId) {
+		return this.encodedTokens[userId] ?? null
+	}
+
+	static updateToken(userId, encodedToken) {
+		if this.encodedTokens[userId] != null {
+			this.encodedTokens[userId] = encodedToken
+		}
 	}
 }

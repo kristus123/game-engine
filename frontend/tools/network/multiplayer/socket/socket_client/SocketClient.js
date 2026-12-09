@@ -19,9 +19,9 @@ export class SocketClient {
 		this.onRemovedUser = userId => {}
 
 		this.serverActionListener.listen("UPDATE_USERS_LIST", ({ data }) => {
-			const users = data.users ?? data.userIds.map(userId => ({ userId: userId, role: null }))
-			const removedUserIds = OtherUsers.userIds.filter(userId => users.every(user => user.userId != userId))
-			OtherUsers.update(users)
+			const userIds = data.userIds ?? data.users.map(user => user.userId)
+			const removedUserIds = OtherUsers.userIds.filter(userId => !userIds.includes(userId))
+			OtherUsers.update(userIds)
 			for const userId of removedUserIds {
 				this.onRemovedUser(userId)
 			}

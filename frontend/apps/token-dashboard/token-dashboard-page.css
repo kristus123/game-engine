@@ -1,188 +1,181 @@
-token-dashboard-page.page-host {
+token-dashboard-page {
 	box-sizing: border-box;
 	min-height: 100%;
-	padding: clamp(20px, 5vw, 56px);
 	background: #f1f5f9;
 	color: #172033;
 	font-family: system-ui, sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
 }
 
-token-dashboard-page .token-dashboard {
-	width: min(100%, 1000px);
+token-dashboard-page #dashboard {
+	box-sizing: border-box;
+	width: min(100%, 1120px);
 	margin: 0 auto;
+	padding: clamp(20px, 4vw, 64px);
 }
 
-token-dashboard-page .dashboard-header,
-token-dashboard-page .panel-heading {
+token-dashboard-page #heading,
+token-dashboard-page #currentHeading {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 20px;
+	gap: 16px;
 }
 
-token-dashboard-page .dashboard-header {
-	margin-bottom: 28px;
+token-dashboard-page #heading {
+	margin-bottom: 24px;
 }
 
-token-dashboard-page .eyebrow {
-	margin: 0 0 6px;
-	color: #536887;
+token-dashboard-page p {
+	margin: 0 0 8px;
+	color: #59677d;
+	font-size: clamp(16px, 1.25vw, 18px);
+	line-height: 1.5;
+}
+
+token-dashboard-page #heading p:first-child,
+token-dashboard-page #currentHeading p,
+token-dashboard-page #usersHeading p {
 	font-size: 12px;
 	font-weight: 750;
 	letter-spacing: .12em;
+	line-height: 1.35;
 	text-transform: uppercase;
 }
 
+token-dashboard-page #heading p:last-child {
+	max-width: 58ch;
+}
+
 token-dashboard-page h1,
-token-dashboard-page h2,
-token-dashboard-page p {
-	margin-top: 0;
+token-dashboard-page h2 {
+	margin: 0 0 8px;
 }
 
 token-dashboard-page h1 {
-	margin-bottom: 8px;
-	font-size: clamp(30px, 5vw, 44px);
+	font-size: clamp(32px, 3.5vw, 48px);
+	line-height: 1.1;
 }
 
 token-dashboard-page h2 {
-	margin-bottom: 0;
-	font-size: 22px;
+	font-size: clamp(21px, 1.8vw, 26px);
+	line-height: 1.2;
 }
 
-token-dashboard-page .intro,
-token-dashboard-page .section-note {
-	margin-bottom: 0;
-	color: #59677d;
-}
-
-token-dashboard-page .refresh-button,
-token-dashboard-page .user-row button {
-	border: 0;
-	border-radius: 9px;
-	padding: 10px 16px;
-	background: #2456a6;
-	color: white;
-	font: inherit;
-	font-weight: 700;
-	cursor: pointer;
-}
-
-token-dashboard-page .panel {
-	margin-bottom: 18px;
-	padding: clamp(18px, 3vw, 28px);
+token-dashboard-page #currentToken {
+	margin-bottom: 16px;
+	padding: clamp(20px, 3vw, 36px);
 	border: 1px solid #dce4ef;
 	border-radius: 16px;
 	background: white;
 	box-shadow: 0 8px 24px rgb(28 48 78 / 6%);
 }
 
-token-dashboard-page .role-badge,
-token-dashboard-page .count-badge {
+token-dashboard-page #currentRole {
 	border-radius: 999px;
 	padding: 7px 12px;
 	background: #eaf1fb;
 	color: #2456a6;
-	font-size: 13px;
+	font-size: 14px;
+	line-height: 1.2;
 	font-weight: 750;
 }
 
-token-dashboard-page .token-details {
+token-dashboard-page #details {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 16px;
-	margin: 24px 0;
+	margin: 16px 0 22px;
 }
 
-token-dashboard-page .token-details div {
+token-dashboard-page #details div {
 	min-width: 0;
 }
 
-token-dashboard-page dt,
-token-dashboard-page .token-label {
+token-dashboard-page #details strong,
+token-dashboard-page label {
+	display: block;
 	margin-bottom: 6px;
 	color: #59677d;
-	font-size: 13px;
-	font-weight: 700;
+	font-size: 14px;
+	line-height: 1.35;
 }
 
-token-dashboard-page dd {
-	margin: 0;
+token-dashboard-page #details span {
 	overflow-wrap: anywhere;
 	font-family: ui-monospace, monospace;
-}
-
-token-dashboard-page .token-label {
-	display: block;
+	font-size: 15px;
+	line-height: 1.5;
 }
 
 token-dashboard-page textarea {
 	box-sizing: border-box;
 	width: 100%;
+	min-height: 260px;
 	resize: vertical;
 	border: 1px solid #dce4ef;
 	border-radius: 9px;
 	padding: 12px;
 	background: #f8fafc;
 	color: #36445a;
-	font: 12px/1.5 ui-monospace, monospace;
+	font: clamp(13px, 1vw, 15px)/1.6 ui-monospace, monospace;
 }
 
-token-dashboard-page .section-note {
-	margin: 12px 0 20px;
+token-dashboard-page button,
+token-dashboard-page select {
+	min-height: 46px;
+	border: 0;
+	border-radius: 9px;
+	padding: 9px 14px;
+	font: inherit;
 }
 
-token-dashboard-page .user-list {
-	display: grid;
-	gap: 10px;
+token-dashboard-page button {
+	background: #2456a6;
+	color: white;
+	font-size: 16px;
+	font-weight: 700;
+	cursor: pointer;
 }
 
-token-dashboard-page .empty-state {
-	margin: 0;
-	border: 1px dashed #cbd5e1;
-	border-radius: 10px;
-	padding: 20px;
-	color: #68768a;
-	text-align: center;
+token-dashboard-page #tokenTarget {
+	width: 100%;
+	margin-bottom: 16px;
+	border: 1px solid #dce4ef;
+	background: #f8fafc;
 }
 
-token-dashboard-page .user-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	border: 1px solid #e2e8f0;
-	border-radius: 10px;
-	padding: 14px 16px;
+token-dashboard-page #saveToken {
+	margin-top: 10px;
 }
 
-token-dashboard-page .user-row strong {
-	display: block;
-	margin-bottom: 4px;
-}
-
-token-dashboard-page .user-row small {
-	color: #68768a;
-	font-family: ui-monospace, monospace;
-	font-size: 12px;
-}
-
-token-dashboard-page .user-row button {
-	background: #16815f;
-}
-
-token-dashboard-page .dashboard-status {
+token-dashboard-page #status {
 	min-height: 1.5em;
-	color: #59677d;
 	font-size: 14px;
+	line-height: 1.5;
 }
 
 @media (max-width: 600px) {
-	token-dashboard-page .dashboard-header,
-	token-dashboard-page .user-row {
-		align-items: flex-start;
+	token-dashboard-page #dashboard {
+		padding: 20px 16px 28px;
+	}
+
+	token-dashboard-page #heading {
+		align-items: stretch;
 		flex-direction: column;
 	}
-	token-dashboard-page .token-details {
+
+	token-dashboard-page #heading button,
+	token-dashboard-page #saveToken {
+		width: 100%;
+	}
+
+	token-dashboard-page #details {
 		grid-template-columns: 1fr;
+	}
+
+	token-dashboard-page textarea {
+		min-height: 240px;
 	}
 }
