@@ -1,0 +1,42 @@
+main class="token-dashboard">
+	<header class="dashboard-header">
+		<div>
+			<p class="eyebrow">Access control</p>
+			<h1>Token dashboard</h1>
+			<p class="intro">Inspect your current browser token and manage roles for connected users.</p>
+		</div>
+		<button class="refresh-button" on-click="refresh">Refresh</button>
+	</header>
+
+	<section class="panel current-token">
+		<div class="panel-heading">
+			<div>
+				<p class="eyebrow">This browser</p>
+				<h2>Current token</h2>
+			</div>
+			<span class="role-badge" id="currentRole">Loading</span>
+		</div>
+		<dl class="token-details">
+			<div><dt>User ID</dt><dd id="currentUserId">Loading…</dd></div>
+			<div><dt>Role</dt><dd id="currentRoleName">Loading…</dd></div>
+		</dl>
+		<label class="token-label" for="encodedToken">Signed token</label>
+		<textarea id="encodedToken" readonly rows="3" placeholder="Loading token…"></textarea>
+	</section>
+
+	<section class="panel users-panel">
+		<div class="panel-heading">
+			<div>
+				<p class="eyebrow">Live connections</p>
+				<h2>Connected users</h2>
+			</div>
+			<span class="count-badge" id="userCount">0 users</span>
+		</div>
+		<p class="section-note">Promote a connected browser to grant access. New browsers start with an anonymous token.</p>
+		<div class="user-list" id="userList">
+			<p class="empty-state">Loading connected users…</p>
+		</div>
+	</section>
+
+	<p class="dashboard-status" id="status" aria-live="polite"></p>
+</main>

@@ -43,7 +43,7 @@ export class Enhance_js_String extends NativeEnhancer {
 			.join("\n")
 	}
 
-	sha256Hex() {
+	async sha256Hex() {
 		const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(this))
 		return Buffer.from(digest).toString("hex")
 	}
