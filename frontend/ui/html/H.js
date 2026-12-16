@@ -28,11 +28,11 @@ export class H {
 		return select
 	}
 
-	static option(value, content) {
+	static option(text, value) {
 		const o = document.createElement("option")
 
-		o.value = value
-		o.content = content
+		o.value = text
+		o.content = value
 
 		return o
 	}

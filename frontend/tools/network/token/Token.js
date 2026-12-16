@@ -27,7 +27,7 @@ export class Token {
 			this.encoded = r.encoded
 		}
 		else {
-			const r = await Assert.ok(await JsonHttpClient.updateToken({
+			const r = await Assert.ok(await JsonHttpClient.editToken({
 				body: {
 					encoded: this.encoded,
 				},

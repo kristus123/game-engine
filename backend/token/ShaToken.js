@@ -1,6 +1,6 @@
 export class ShaToken {
 	static async create() {
-		return await this.encode({
+		const encoded = await this.encode({
 			internal: {
 				environment: Env.active,
 				userId: crypto.randomUUID(),
@@ -12,6 +12,8 @@ export class ShaToken {
 				nickname: "New user",
 			},
 		})
+		await UserDb.addToken(encoded)
+		return encoded
 	}
 
 	static async encode({ internal, unsafe } = {}) {
@@ -28,14 +30,17 @@ export class ShaToken {
 		return Tapi.decode(encoded)
 	}
 
-	static async update(encoded) {
-		Assert.string(encoded)
-		await Sha.assertValid(encoded)
+	static async update({ decoded, expectedUserId } = {}) {
+		Assert.object(decoded)
+		Assert.object(decoded.internal)
+		Assert.object(decoded.unsafe)
+		Assert.true(decoded.internal.userId == expectedUserId, "Token edits cannot change the user ID")
+		Assert.either(decoded.internal.role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
 
-		const decoded = Tapi.decode(encoded)
-		const { internal, unsafe } = decoded
-
-		return await this.encode({ internal, unsafe })
+		return await this.encode({
+			internal: decoded.internal,
+			unsafe: decoded.unsafe,
+		})
 	}
 
 	static async setRole(encoded, role) {

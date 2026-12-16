@@ -1,3 +1,4 @@
+// It is not very clear that this is about connected users, so I guess we need to change this name to something better.
 export class OtherUsers {
 	static {
 		this.userIds = []

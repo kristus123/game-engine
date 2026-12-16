@@ -33,7 +33,6 @@ export class SocketServer {
 		this.server.on("connection", async (client, request) => {
 			const params = new URLSearchParams(request.url.split("?")[1])
 			let userId
-			let encodedToken
 			let closed = false
 			const pendingMessages = []
 
@@ -81,7 +80,7 @@ export class SocketServer {
 			})
 
 			try {
-				encodedToken = params.get("encodedToken")
+				const encodedToken = params.get("encodedToken")
 				const decoded = await ShaToken.decode(encodedToken)
 				userId = Assert.string(decoded.internal.userId)
 			}
@@ -96,7 +95,7 @@ export class SocketServer {
 				return
 			}
 
-			SocketClients.add(client, userId, encodedToken)
+			SocketClients.add(client, userId)
 			onJoin?.({ client: client, userId: userId })
 
 			this.sendToClient(client, {
