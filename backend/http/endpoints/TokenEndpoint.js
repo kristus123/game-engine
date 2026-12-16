@@ -21,17 +21,14 @@ UnsecureRoute.decodeToken = async ({ body }) => {
 
 UnsecureRoute.editToken = async ({ body }) => {
 
-	console.log(body.decoded)
-	const userId = body.decoded.internal.userId
-
 	const encoded = await ShaToken.update({
 		decoded: body.decoded,
-		expectedUserId: userId,
+		expectedUserId: body.userId,
 	})
 
-	await UserDb.updateToken(userId, encoded)
+	await UserDb.updateToken(body.userId, encoded)
 
-	SocketServer.sendToUser(userId, {
+	SocketServer.sendToUser(body.userId, {
 		data: { encoded: encoded },
 		metaHeaders: { action: "TOKEN_UPDATED" },
 	})

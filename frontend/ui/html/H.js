@@ -18,11 +18,11 @@ export class H {
 		const select = document.createElement("select")
 
 		for (const {text, value } of options) {
-			select.append(this.option(value, text))
+			select.append(this.option(text, value))
 		}
 
 		select.addEventListener("change", e => {
-			callback(e.target.value)
+			onChange(e.target.value)
 		})
 
 		return select
@@ -31,8 +31,8 @@ export class H {
 	static option(text, value) {
 		const o = document.createElement("option")
 
-		o.value = text
-		o.content = value
+		o.textContent = text
+		o.value = value
 
 		return o
 	}

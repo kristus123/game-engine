@@ -67,6 +67,10 @@ export class Enhance_js_Object extends NativeEnhancer {
 		return Object.keys(this).length == 0
 	}
 
+	prettifyJson() {
+		return JSON.stringify(this, null, 4)
+	}
+
 
 	map(fn) {
 		return Object.entries(this).map(([k, v]) => fn(k, v))

@@ -4,7 +4,7 @@ export default {
 	},
 	onFirstDomAdd: ({ html }) => {
 
-		html.selectToken.onChange(userId => {
+		html.selectToken.onChange(async userId => {
 			const response = Assert.ok(await JsonHttpClient.getToken({ body: { userId: userId } }))
 			html.decodedToken.value = response.decoded.prettifyJson()
 		})

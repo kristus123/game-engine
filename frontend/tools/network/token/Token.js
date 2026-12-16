@@ -22,6 +22,10 @@ export class Token {
 		Assert.false(SocketClient.connected)
 		// token should be prepared before connecting to be socket client
 
+		if this.encoded != null {
+			this.decoded = Tapi.decode(this.encoded)
+		}
+
 		if this.encoded == null {
 			const r = await Assert.ok(await JsonHttpClient.createToken())
 			this.encoded = r.encoded
@@ -29,7 +33,8 @@ export class Token {
 		else {
 			const r = await Assert.ok(await JsonHttpClient.editToken({
 				body: {
-					encoded: this.encoded,
+					userId: this.userId,
+					decoded: this.decoded,
 				},
 			}))
 			this.encoded = r.encoded
