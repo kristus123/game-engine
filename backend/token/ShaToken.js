@@ -1,3 +1,6 @@
+// todo we should add a lastLoggedIn
+// this will be useful
+
 export class ShaToken {
 	static async create() {
 		const encoded = await this.encode({
