@@ -1,4 +1,4 @@
-import { Imports, Files, Paths, TranspileContent } from "#root/AllImports.js"
+import { Imports, Files, Paths, TranspileContent, TranspileControlFlow } from "#root/AllImports.js"
 
 export function Transpiler(ENVIRONMENT, jsFiles) {
 	if (!ENVIRONMENT) {
@@ -22,6 +22,7 @@ export function Transpiler(ENVIRONMENT, jsFiles) {
 
 	for (let sharedFilePath of sharedFiles) {
 		let content = Files.read(sharedFilePath)
+		content = TranspileControlFlow(sharedFilePath, content)
 
 		content = content.replaceAll("ENV_REPLACED_BY_TRANSPILER", `"${ENVIRONMENT}"`)
 

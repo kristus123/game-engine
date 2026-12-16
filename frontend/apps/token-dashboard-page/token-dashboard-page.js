@@ -1,55 +1,31 @@
-activeUserId = null
-
-async function loadToken(html) {
-	try {
-		const body = userId == Token.userId
-			? { encoded: Token.encoded }
-			: { userId: userId }
-
-		activeUserId = userId
-
-		const decoded = Assert.ok(await JsonHttpClient.decodeToken({ body: body }))
-
-		html.decodedToken.value = JSON.stringify(decoded, null, 2) // todo try to set it to 4
-	}
-	catch (error) {
-		activeUserId = null
-		html.decodedToken.value = ""
-	}
-}
-
 export default {
 	page: {
 		persistOnClose: true,
 	},
-	fields: () => ({
-		loadedTarget: null,
-		loadRequestId: 0,
-	}),
 	onFirstDomAdd: ({ html }) => {
 		OtherUsers.onChange(() => {
-			html.selectToken.replaceChildren()
+			html.selectToken.clear()
 
 			for const userId of [Token.userId, ...OtherUsers.userIds] {
-				html.selectToken.append(H.option(userId, userId.slice(0, 8)))
+				html.selectToken.append(H.option(userId, userId.first(8)))
 			}
+
+			html.selectToken.onChange(userId => {
+				console.log("now showing " + userId)
+				html.decodedToken = Assert.ok(await JsonHttpClient.getToken())
+			})
 		})
 	},
 	methods: {
-		updateToken: html => {
-			const decoded = JSON.parse(html.decodedToken.value)
+		updateToken: async html => {
+			const editedDecodedToken = JSON.parse(html.decodedToken.value)
 			const { encoded } = Assert.ok(await JsonHttpClient.editToken({
 				body: {
 					userId: userId,
-					internal: decoded.internal,
-					unsafe: decoded.unsafe,
+					internal: editedDecodedToken.internal,
+					unsafe: editedDecodedToken.unsafe,
 				},
 			}))
-			if userId == Token.userId {
-				Token.encoded = encoded
-			}
-
-			await loadToken(html, userId)
 		},
 	},
 }

@@ -4,6 +4,12 @@ UnsecureRoute.createToken = async ({ }) => {
 	}
 }
 
+UnsecureRoute.getToken = async ({ body }) => {
+	return {
+		encoded: await ShaToken.update(body.userId)
+	}
+}
+
 UnsecureRoute.updateToken = async ({ body }) => {
 	return {
 		encoded: await ShaToken.update(body.encoded)

@@ -3,7 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 export class ConvertControlFlowSyntax {
-	static folders = ["frontend", "backend"]
+	static folders = ["frontend", "backend", "shared"]
 
 	static filesAt(directory) {
 		return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {

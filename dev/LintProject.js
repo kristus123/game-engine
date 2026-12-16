@@ -114,7 +114,7 @@ export async function LintProject() {
 				continue
 			}
 
-			const custom = /^(frontend|backend)\//.test(file) && !source.includes("// disable-transpiling")
+			const custom = /^(frontend|backend|shared)\//.test(file) && !source.includes("// disable-transpiling")
 			const normalized = source.replace(/^[\t ]+/gm, indent => indent.replaceAll("    ", "\t"))
 			const input = custom ? ConvertControlFlowSyntax.forLint(normalized) : normalized
 			const [result] = await eslint.lintText(input, { filePath: file })

@@ -155,6 +155,21 @@ export class Enhance_html extends NativeEnhancer {
 		}
 	}
 
+	onChange(callback) {
+		switch this.tag {
+			case "select" {
+				this.addEventListener("change", e => {
+					callback(e.target.value)
+				})
+			}
+			default {
+				throw new Error("unsupported tag for onChange: " + this.tag)
+			}
+		}
+
+		return this
+	}
+
 	splitWords() {
 		const walker = document.createTreeWalker(
 			this,
@@ -404,12 +419,19 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	clear() {
-		if (this.tag == "input") {
-			this.value = ""
+		switch this.tag {
+			case "input" {
+				this.value = ""
+			}
+			case "select" {
+				this.replaceChildren()
+			}
+			default: {
+				throw new Error("unsupported: " + this.tag + " - you need to explcititly tell how this.clear should work")
+			}
 		}
-		else {
-			throw new Error("unsupported: " + this.tag + " - you need to explcititly tell how this.clear should work")
-		}
+
+		return this
 	}
 
 	removeChildren() {

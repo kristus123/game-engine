@@ -24,6 +24,10 @@ export class Enhance_js_String extends NativeEnhancer {
 		return this.split(/[.,?]/)[0]
 	}
 
+	first(amount) {
+		return this.slice(0, amount)
+	}
+
 	toHtml() {
 		console.warn("toHtml() is buggy and not standardized yet, currently it returns firstchild")
 		return new DOMParser() // .innerHTML is also an option

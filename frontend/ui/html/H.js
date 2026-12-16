@@ -14,20 +14,27 @@ export class H {
 		return { canvas, ctx: canvas.getContext("2d") }
 	}
 
-	static select(options) {
+	static select(options, onChange) {
 		const select = document.createElement("select")
 
-		for (const {value, content} of options) {
-			select.append(this.option(value, content))
+		for (const {text, value } of options) {
+			select.append(this.option(value, text))
 		}
+
+		select.addEventListener("change", e => {
+			callback(e.target.value)
+		})
 
 		return select
 	}
 
 	static option(value, content) {
-		document.createElement("option")
-		option.value = value
-		option.content = content
+		const o = document.createElement("option")
+
+		o.value = value
+		o.content = content
+
+		return o
 	}
 
 

@@ -1,5 +1,5 @@
 import path from "path"
-import { Files, Imports, Paths, TranspileContent } from "#root/AllImports.js"
+import { Files, Imports, Paths, TranspileContent, TranspileControlFlow } from "#root/AllImports.js"
 
 export function GenerateBackend(ENVIRONMENT) {
 	if (!ENVIRONMENT) {
@@ -14,6 +14,9 @@ export function GenerateBackend(ENVIRONMENT) {
 	for (let sharedFilePath of Files.at(Paths.sharedFolder)) {
 
 		let content = Files.read(sharedFilePath)
+		if (sharedFilePath.endsWith(".js")) {
+			content = TranspileControlFlow(sharedFilePath, content)
+		}
 		content = content.replaceAll("ENV_REPLACED_BY_TRANSPILER", `"${ENVIRONMENT}"`)
 
 		const imports = Imports.needed(content, [
