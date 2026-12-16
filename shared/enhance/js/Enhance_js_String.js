@@ -52,5 +52,9 @@ export class Enhance_js_String extends NativeEnhancer {
 		return Buffer.from(digest).toString("hex")
 	}
 
+	static prettifyJson() {
+		return JSON.stringify(this, null, 4)
+	}
+
 
 }

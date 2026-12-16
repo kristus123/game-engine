@@ -6,7 +6,7 @@ export default {
 
 		html.selectToken.onChange(userId => {
 			const response = Assert.ok(await JsonHttpClient.getToken({ body: { userId: userId } }))
-			html.decodedToken.value = JSON.stringify(response.decoded, null, 2)
+			html.decodedToken.value = response.decoded.prettifyJson()
 		})
 
 		OtherUsers.onChange(() => {
@@ -15,8 +15,6 @@ export default {
 			for const userId of [Token.userId, ...OtherUsers.userIds] {
 				html.selectToken.append(H.option(userId.first(8), userId))
 			}
-
-			html.selectToken.value = Token.userId
 		})
 	},
 	methods: {
