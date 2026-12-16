@@ -1,18 +1,20 @@
+activeUserId = null
+
 async function loadToken(html) {
 	try {
 		const body = userId == Token.userId
 			? { encoded: Token.encoded }
 			: { userId: userId }
 
-		html.fields.loadedTarget = userId
+		activeUserId = userId
 
 		const decoded = Assert.ok(await JsonHttpClient.decodeToken({ body: body }))
 
-		html.tokenJson.value = JSON.stringify(decoded, null, 2) // todo try to set it to 4
+		html.decodedToken.value = JSON.stringify(decoded, null, 2) // todo try to set it to 4
 	}
 	catch (error) {
-		html.fields.loadedTarget = null
-		html.tokenJson.value = ""
+		activeUserId = null
+		html.decodedToken.value = ""
 	}
 }
 
@@ -25,10 +27,6 @@ export default {
 		loadRequestId: 0,
 	}),
 	onFirstDomAdd: ({ html }) => {
-		html.tokenTarget.addEventListener("change", async () => {
-			html.fields.loadedTarget = null
-			await loadToken(html)
-		})
 		OtherUsers.onChange(() => {
 			html.selectToken.replaceChildren()
 
@@ -39,8 +37,7 @@ export default {
 	},
 	methods: {
 		updateToken: html => {
-			const userId = html.tokenTarget.value
-			const decoded = JSON.parse(html.tokenJson.value)
+			const decoded = JSON.parse(html.decodedToken.value)
 			const { encoded } = Assert.ok(await JsonHttpClient.editToken({
 				body: {
 					userId: userId,
@@ -51,10 +48,8 @@ export default {
 			if userId == Token.userId {
 				Token.encoded = encoded
 			}
-			if html.tokenTarget.value == userId {
-				html.fields.loadedTarget = null
-				await loadToken(html, userId)
-			}
+
+			await loadToken(html, userId)
 		},
 	},
 }
