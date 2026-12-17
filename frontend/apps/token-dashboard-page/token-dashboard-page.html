@@ -2,5 +2,11 @@
 	<h1>Token dashboard</h1>
 	<select id="selectToken"></select>
 	<textarea max-width no-scroll id="decodedToken" rows="15" spellcheck="false" placeholder="Token will be displayed here"></textarea>
-	<button on-click="editToken">Save token changes</button>
+
+
+	<pop-over id="pop">
+		<h1>You are hovering</h1>
+	</pop-over>
+	<button on-click="editToken" on-hover-show="pop">Save token changes</button>
+
 </div>

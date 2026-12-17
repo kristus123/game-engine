@@ -45,7 +45,7 @@ export class GlobalPopoverLogic {
 	open(popover, origin, mode, alwaysShow=false) {
 		const anchorName = this.anchor(origin)
 		if popover.tag == "pop-over" {
-			popover.open({ origin, mode, alwaysShow })
+			popover.show(origin)
 		}
 		else if !popover.matches(":popover-open") {
 			popover.style.setProperty("position-anchor", anchorName)
@@ -58,7 +58,7 @@ export class GlobalPopoverLogic {
 
 	close(popover, origin, mode) {
 		if popover.tag == "pop-over" {
-			popover.close({ origin, mode })
+			popover.hide()
 		}
 		else if popover.matches(":popover-open") {
 			popover.hidePopover()
@@ -81,7 +81,7 @@ export class GlobalPopoverLogic {
 
 	hideTarget(target) {
 		if target.tag == "pop-over" {
-			target.dismiss()
+			target.hide()
 			return
 		}
 		if target.hasAttribute("popover") {
@@ -128,7 +128,8 @@ export class GlobalPopoverLogic {
 
 		this.anchor(origin)
 		origin.addEventListener("mouseenter", () => {
-			this.open(this.getPopover(id), origin, "hover")
+			const popover = this.getPopover(id)
+			this.open(popover, origin, "hover")
 		})
 		origin.addEventListener("mouseleave", () => {
 			this.close(this.getPopover(id), origin, "hover")
