@@ -4,10 +4,10 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	forEach(callback) {
-		const children = this.children
+		const descendants = this.querySelectorAll("*")
 
-		for (let i = 0; i < children.length; i++) {
-			callback(children[i], i, this)
+		for (let i = 0; i < descendants.length; i++) {
+			callback(descendants[i], i, this)
 		}
 
 		return this

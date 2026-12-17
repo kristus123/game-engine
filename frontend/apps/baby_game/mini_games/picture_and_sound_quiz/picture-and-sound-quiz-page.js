@@ -6,7 +6,7 @@ export default {
 		layout: "mini-game-layout",
 	},
 
-	onFirstDomAdd: ({ html }) => {
+	onFirstDomAdd: async ({ html }) => {
 		quiz = {
 			text: "Can you find the reindeer?",
 			choices: {
@@ -20,22 +20,29 @@ export default {
 		html.answers.replaceChildren()
 
 		for const [choice, audio] of quiz.choices.all {
-			html.answers.append(H.button(choice, () => {
+			html.answers.append(H.button(choice, async () => {
 				if choice == quiz.answer {
-					// Tts("success")
-					console.log(audio)
-					Mix.master.play(audio)
+					Mix.master.play(Ableton.projects.voices.norwegian.veryGood)
+					html.section.forEach(e => {
+						e.play("flyAway", {
+							variables: {
+								"fly-away-x": `${Random.floatBetween(-100, 100)}vw`,
+								"fly-away-y": `${Random.floatBetween(-100, 100)}vh`,
+								"fly-away-rotation": `${Random.floatBetween(-720, 720)}deg`,
+								"fly-away-scale": Random.floatBetween(0.2, 1.5),
+							},
+						})
+					})
 				}
 				else {
-					Mix.master.play(audio)
-					// Tts("Try again!")
+					await Mix.master.play(Random.choice(Ableton.projects.voices.norwegian.UhOh))
 				}
 			}))
 		}
 	},
 	methods: {
 		playPrompt: html => {
-			Tts(quiz.text)
+			Mix.master.play(quiz.choices[quiz.answer])
 		},
 	},
 }
