@@ -1,19 +1,8 @@
-<div id="dashboard" scrollable>
+<div scrollable>
 	<h1>Token dashboard</h1>
 
-	<div id="currentToken">
-		<div id="currentHeading">
-			<div>
-				<p>Selected token</p>
-				<h2>Token editor</h2>
-			</div>
-		</div>
+	<select id="selectToken"></select>
 
-		<select id="selectToken"></select>
-
-		<textarea id="decodedToken" rows="15" spellcheck="false" placeholder="Token will be displayed here"></textarea>
-		<button on-click="editToken">Save token changes</button>
-	</div>
-
-	<p id="status"></p>
+	<textarea max-width id="decodedToken" rows="15" spellcheck="false" placeholder="Token will be displayed here"></textarea>
+	<button center-h on-click="editToken">Save token changes</button>
 </div>
