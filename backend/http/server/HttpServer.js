@@ -3,6 +3,7 @@ import http from "http"
 export class HttpServer {
 
 	static activeServer = null
+
 	static start() {
 
 		Assert.null(this.activeServer, "HttpServer is already running")
@@ -10,35 +11,26 @@ export class HttpServer {
 		const server = http.createServer(async (req, res) => {
 			Poop.addCorsHeaders(res)
 
-			const encoded = await (async () => {
-				const t = req.headers["token"]
+			let decoded = null
+			let userId = "USER_ID_MISSING"
+			let role = RoleEnum.UNSECURE
 
-				if t == undefined || t == "null" {
-					return await ShaToken.create()
+			// client sends a "null" string if token not present
+			if req.headers["token"] != "null" {
+				try {
+					decoded = await ShaToken.decode(req.headers["token"])
+					userId = decoded.internal.userId
+					role = decoded.internal.role
 				}
-				else if A.string(t) {
-					return t
+				catch (e) {
+					Poop.sendJson(res, 401, {
+						error: "invalid token",
+					})
+					return
 				}
-				else {
-					throw new Error("wtf is : " + t)
-				}
-			})()
-
-			let decoded
-			try {
-				decoded = await ShaToken.decode(encoded)
 			}
-			catch (e) {
-				Poop.sendJson(res, 401, {
-					error: "invalid token",
-				})
-				return
-			}
-
-			const role = decoded.internal.role
 
 			switch req.method {
-
 				case "GET" {
 					try {
 						// todo need to add some role validation
@@ -57,8 +49,8 @@ export class HttpServer {
 						return await Poop.formatResponse(res, await (await Poop.route(req, role))({
 							req: req,
 							res: res,
-							userId: decoded.internal.userId,
-							encodedToken: encoded,
+							userId: userId,
+							encodedToken: req.headers["token"],
 							body: await HttpBody(req),
 							headers: req.headers,
 							params: Poop.getQueryParameters(req),

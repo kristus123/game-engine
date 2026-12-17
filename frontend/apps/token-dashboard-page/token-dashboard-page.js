@@ -19,11 +19,10 @@ export default {
 	},
 	methods: {
 		editToken: async html => {
-			const editedDecodedToken = JSON.parse(html.decodedToken.value)
-			const { encoded } = Assert.ok(await JsonHttpClient.editToken({
+			Assert.ok(await JsonHttpClient.editToken({
 				body: {
 					userId: html.selectToken.value,
-					decoded: editedDecodedToken,
+					decoded: JSON.parse(html.decodedToken.value),
 				},
 			}))
 		},
