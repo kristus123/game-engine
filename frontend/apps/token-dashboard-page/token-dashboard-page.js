@@ -12,6 +12,8 @@ export default {
 		OtherUsers.onChange(() => {
 			html.selectToken.clear()
 
+			html.selectToken.append(H.emptyOption("Select a token"))
+
 			for const userId of [Token.userId, ...OtherUsers.userIds] {
 				html.selectToken.append(H.option(userId.first(8), userId))
 			}

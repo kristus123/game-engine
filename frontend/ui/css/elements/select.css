@@ -1,0 +1,23 @@
+select {
+	width: 100%;
+	padding: 14px;
+	margin: 14px;
+	font-size: 18px;
+	font-weight: 500;
+	border: 2px solid #e9a15a;
+	border-radius: 10px;
+	background: #fff7ed;
+	color: #78350f;
+	cursor: pointer;
+	outline: none;
+}
+
+select:focus {
+	border-color: #ea8b32;
+	box-shadow: 0 0 0 3px #ea8b3233;
+}
+
+select:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}

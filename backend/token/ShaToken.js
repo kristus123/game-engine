@@ -15,7 +15,9 @@ export class ShaToken {
 				nickname: "New user",
 			},
 		})
+
 		await UserDb.addToken(encoded)
+
 		return encoded
 	}
 
@@ -45,7 +47,7 @@ export class ShaToken {
 			unsafe: decoded.unsafe,
 		})
 
-		await UserDb.updateToken(body.userId, encoded)
+		await UserDb.updateToken(userId, encoded)
 
 		return encoded
 	}

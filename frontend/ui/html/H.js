@@ -37,6 +37,16 @@ export class H {
 		return o
 	}
 
+	static emptyOption(text="") {
+		const o = document.createElement("option")
+
+		o.value = ""
+		o.textContent = text
+		o.disabled = true
+		o.selected = true
+
+		return o
+	}
 
 	static CanvasWithStream(width=300, height=150, frameRate=30) {
 		const { canvas, ctx } = this.Canvas(width, height)

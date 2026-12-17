@@ -11,6 +11,12 @@ export class HttpServer {
 		const server = http.createServer(async (req, res) => {
 			Poop.addCorsHeaders(res)
 
+			if req.method == "OPTIONS" {
+				res.writeHead(204)
+				res.end()
+				return
+			}
+
 			let decoded = null
 			let userId = "USER_ID_MISSING"
 			let role = RoleEnum.UNSECURE
@@ -62,11 +68,6 @@ export class HttpServer {
 							error: "error: " + e,
 						})
 					}
-				}
-				// Preflight / CORS
-				case "OPTIONS" {
-					res.writeHead(204)
-					res.end()
 				}
 				default {
 					Poop.sendJson(res, 500, {
