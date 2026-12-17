@@ -1,6 +1,6 @@
 const toastOverlay = Assert.value(document.getElementById("toastOverlay"))
 
-function showToast(text, position=null) {
+function showToast(text, position=null) { // allow-null
 	const toast = H.create("default-toast")
 	toast.textContent = text
 	if position {
