@@ -16,7 +16,7 @@ export class ShaToken {
 			},
 		})
 
-		await UserDb.addToken(encoded)
+		await BackendUserDb.addToken(encoded)
 
 		return encoded
 	}
@@ -47,7 +47,7 @@ export class ShaToken {
 			unsafe: decoded.unsafe,
 		})
 
-		await UserDb.updateToken(userId, encoded)
+		await BackendUserDb.updateToken(userId, encoded)
 
 		return encoded
 	}

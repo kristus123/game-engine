@@ -1,4 +1,4 @@
-export class UserDb {
+export class BackendUserDb {
 
 	static users = Files.readJson("backend/user/userDb.json")
 

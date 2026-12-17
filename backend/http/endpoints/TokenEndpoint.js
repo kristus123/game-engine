@@ -6,7 +6,7 @@ UnsecureRoute.createToken = async ({ }) => {
 
 UnsecureRoute.getToken = async ({ body }) => {
 
-	const encoded = UserDb.getByUserId(body.userId).encoded
+	const encoded = BackendUserDb.getByUserId(body.userId).encoded
 
 	return {
 		encoded: encoded,

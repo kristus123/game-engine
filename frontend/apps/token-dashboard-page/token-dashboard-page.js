@@ -2,22 +2,20 @@ export default {
 	page: {
 		persistOnClose: true,
 	},
-	onFirstDomAdd: ({ html }) => {
+	onFirstDomAdd: async ({ html }) => {
 
 		html.selectToken.onChange(async userId => {
 			const response = Assert.ok(await JsonHttpClient.getToken({ body: { userId: userId } }))
 			html.decodedToken.value = response.decoded.prettifyJson()
 		})
 
-		OtherUsers.onChange(() => {
-			html.selectToken.clear()
+		html.selectToken.clear()
 
-			html.selectToken.append(H.emptyOption("Select a token"))
+		html.selectToken.append(H.emptyOption("Select a token"))
 
-			for const userId of [Token.userId, ...OtherUsers.userIds] {
-				html.selectToken.append(H.option(userId.first(8), userId))
-			}
-		})
+		for const userId of await UserDb.getUserIds() {
+			html.selectToken.append(H.option(userId.first(8), userId))
+		}
 	},
 	methods: {
 		editToken: async html => {
