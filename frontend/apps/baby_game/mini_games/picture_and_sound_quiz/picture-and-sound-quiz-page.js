@@ -22,17 +22,20 @@ export default {
 		for const [choice, audio] of quiz.choices.all {
 			html.answers.append(H.button(choice, async () => {
 				if choice == quiz.answer {
-					Mix.master.play(Ableton.projects.voices.norwegian.veryGood)
-					html.section.forEach(e => {
-						e.play("flyAway", {
-							variables: {
-								"fly-away-x": `${Random.floatBetween(-100, 100)}vw`,
-								"fly-away-y": `${Random.floatBetween(-100, 100)}vh`,
-								"fly-away-rotation": `${Random.floatBetween(-720, 720)}deg`,
-								"fly-away-scale": Random.floatBetween(0.2, 1.5),
-							},
-						})
-					})
+					await Promise.all([
+						Mix.master.play(Ableton.projects.voices.norwegian.veryGood),
+						...html.walk(e => {
+							return e.play("flyAway", {
+								variables: {
+									x: Random.floatBetween(-100, 100) + "vw",
+									y: Random.floatBetween(-100, 100) + "vh",
+									rotation: Random.floatBetween(-720, 720) + "deg",
+									scale: Random.floatBetween(0.2, 1.5),
+								},
+							})
+						}),
+					])
+
 				}
 				else {
 					await Mix.master.play(Random.choice(Ableton.projects.voices.norwegian.UhOh))

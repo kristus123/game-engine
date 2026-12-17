@@ -797,16 +797,20 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	walk(action) {
+		const results = []
+
 		function walk(node) {
 			for (const child of node.children) {
 				walk(child)
-				action?.(child)
+				if (typeof action == "function") {
+					results.push(action(child))
+				}
 			}
 		}
 
 		walk(this)
 
-		return this
+		return typeof action == "function" ? results : this
 	}
 
 

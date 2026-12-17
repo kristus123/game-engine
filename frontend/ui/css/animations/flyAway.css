@@ -11,9 +11,9 @@
         opacity: 1;
     }
     to {
-        translate: var(--fly-away-x) var(--fly-away-y);
-        rotate: var(--fly-away-rotation);
-        scale: var(--fly-away-scale);
+        translate: var(--x) var(--y);
+        rotate: var(--rotation);
+        scale: var(--scale);
         opacity: 0;
     }
 }
