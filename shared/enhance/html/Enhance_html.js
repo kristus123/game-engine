@@ -567,6 +567,16 @@ export class Enhance_html extends NativeEnhancer {
 		return this
 	}
 
+	onHover(run) {
+		this.removeListener("mouseenter")
+
+		this.listen("mouseenter", () => {
+			run(this)
+		})
+
+		return this
+	}
+
 	onMouseDown(run) {
 		this.removeListener("mousedown")
 

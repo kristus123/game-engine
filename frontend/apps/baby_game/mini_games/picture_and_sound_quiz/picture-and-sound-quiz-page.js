@@ -40,6 +40,8 @@ export default {
 				else {
 					await Mix.master.play(Random.choice(Ableton.projects.voices.norwegian.UhOh))
 				}
+			}).onHover(() => {
+				Mix.master.play(audio)
 			}))
 		}
 	},

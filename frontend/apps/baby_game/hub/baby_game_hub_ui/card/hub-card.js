@@ -9,9 +9,13 @@ export default {
 		])
 
 		html.img.src = pic
-		html.gameTitle.textContent = html.data.name.replaceAll("_", " ")
+		const title = html.getId(`gameTitle_${html.data.name}`)
+		title.textContent = html.data.name.replaceAll("_", " ")
 
 		if html.data.page != "" {
+			html.button.onHover(() => {
+				Mix.master.play(Random.choice(Ableton.projects.voices.norwegian.hello))
+			})
 			html.button.onClick(async () => {
 				await Promise.all([
 					Mix.master.play(Random.choice(Ableton.projects.voices.norwegian.hello)),

@@ -23,7 +23,7 @@ export default {
 			}
 		})
 
-		for const [key, game] of Frontend.mini_games.all {
+		for const [name, game] of Frontend.mini_games.all {
 			if game == null || typeof game != "object" {
 				continue
 			}
@@ -31,8 +31,12 @@ export default {
 			const pageFile = Object.keys(game).find(name => name.endsWith("-page.html"))
 			html.list.add(H.create("hub-card", {
 				data: {
-					name: key,
+					name: name,
 					page: pageFile ? pageFile.replace(".html", "") : "",
+				},
+				slots: {
+					name: name,
+					title: `gameTitle_${name}`,
 				},
 			}))
 		}

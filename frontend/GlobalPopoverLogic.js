@@ -17,15 +17,20 @@ export class GlobalPopoverLogic {
 		return { id, alwaysShow: options.includes("alwaysShow") }
 	}
 
-	getTarget(id) {
-		return Assert.value(
-			document.getElementById(id),
-			`target not found: ${id}`,
-		)
+	getTarget(id, origin=null) { // allow-null
+		let scope = origin?.parentElement
+		while (scope && scope != document.body) {
+			const target = [...scope.querySelectorAll("[id]")].find(element => element.id == id)
+			if target {
+				return target
+			}
+			scope = scope.parentElement
+		}
+		return Assert.value(document.getElementById(id), `target not found: ${id}`)
 	}
 
-	getPopover(id) {
-		const popover = this.getTarget(id)
+	getPopover(id, origin=null) { // allow-null
+		const popover = this.getTarget(id, origin)
 		Assert.true(
 			this.isPopover(popover),
 			`popover target must be a <pop-over> or have the popover attribute: ${id}`,
@@ -105,7 +110,7 @@ export class GlobalPopoverLogic {
 		const value = origin.getAttribute("on-click-show")
 		const config = value ? this.parseClickShow(value) : null
 		origin.addEventListener("click", () => {
-			const target = config ? this.getTarget(config.id) : origin
+			const target = config ? this.getTarget(config.id, origin) : origin
 			this.showTarget(target, origin, config?.alwaysShow ?? false)
 		})
 	}
@@ -116,7 +121,7 @@ export class GlobalPopoverLogic {
 		}
 		const id = origin.getAttribute("on-click-hide")
 		origin.addEventListener("click", () => {
-			this.hideTarget(id ? this.getTarget(id) : origin)
+			this.hideTarget(id ? this.getTarget(id, origin) : origin)
 		})
 	}
 
@@ -128,11 +133,11 @@ export class GlobalPopoverLogic {
 
 		this.anchor(origin)
 		origin.addEventListener("mouseenter", () => {
-			const popover = this.getPopover(id)
+			const popover = this.getPopover(id, origin)
 			this.open(popover, origin, "hover")
 		})
 		origin.addEventListener("mouseleave", () => {
-			this.close(this.getPopover(id), origin, "hover")
+			this.close(this.getPopover(id, origin), origin, "hover")
 		})
 	}
 
@@ -142,7 +147,7 @@ export class GlobalPopoverLogic {
 			return
 		}
 
-		const target = () => this.getTarget(id)
+		const target = () => this.getTarget(id, origin)
 		origin.addEventListener("mouseleave", () => {
 			this.showTarget(target(), origin)
 		})

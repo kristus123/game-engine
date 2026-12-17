@@ -188,7 +188,6 @@ export async function RegisterCustomWebComponent(name, html, js = null) { // all
 			})()
 
 			await this._setupPromise
-
 			await this._lifecyclePromise.add(async () => {
 				if this.isConnected {
 					if !this._didFirstDomAdd {
