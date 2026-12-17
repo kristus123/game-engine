@@ -22,7 +22,7 @@ export function InjectGlobalAttributeLogicToHtml() {
 
 	const enableSortable = node => {
 		if node.hasAttribute("sortable") {
-			Assert.true(["flex-h", "flex-v"].includes(node.tag), `sortable is not supported on <${node.tag}>`)
+			Assert.true(["flex-h", "flex-v"].includes(node.tag), `sortable is not supported on <${node.tag}>`) // replace with Assert.either
 		}
 
 		if node.hasAttribute("sortable") && !sortableListeners.has(node) {
