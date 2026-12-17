@@ -20,6 +20,6 @@ curl --fail --silent --show-error --resolve "${VPS_DOMAIN}:443:127.0.0.1" \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{}' \
-  "https://${VPS_DOMAIN}/ping" | grep -q '"ready":true'
+  "https://${VPS_DOMAIN}/ping" | grep -q '"pong":true'
 
 echo "Resumed VPS setup; services and HTTPS /ping are ready."

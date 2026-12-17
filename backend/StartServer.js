@@ -4,7 +4,6 @@ EnhanceBackend()
 
 async function shutdownBackend(signal) {
 	console.log(`Shutting down backend (${signal})`)
-	HttpServer.markNotReady()
 	const stopSteps = [
 		["FFmpeg", async function stopFfmpeg() {
 			if Ffmpeg.p {
@@ -65,7 +64,6 @@ export async function StartServer(backendId) {
 		})
 	})
 
-	HttpServer.markReady()
 }
 
 import { fileURLToPath } from "url"

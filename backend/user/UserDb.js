@@ -1,4 +1,5 @@
 export class UserDb {
+
 	static users = Files.readJson("backend/user/userDb.json")
 
 	static async addToken(encoded) {
@@ -9,9 +10,11 @@ export class UserDb {
 	static async updateToken(userId, encoded) {
 		const decoded = await ShaToken.decode(encoded)
 		Assert.true(decoded.internal.userId == userId, "Token user ID does not match database key")
+
 		this.users[userId] = {
 			encoded: encoded,
 		}
+
 		Files.writeJson("backend/user/userDb.json", this.users)
 	}
 

@@ -33,27 +33,21 @@ export class ShaToken {
 		return Tapi.decode(encoded)
 	}
 
-	static async update({ decoded, expectedUserId } = {}) {
+	static async edit({ decoded, userId } = {}) {
 		Assert.object(decoded)
 		Assert.object(decoded.internal)
 		Assert.object(decoded.unsafe)
-		Assert.true(decoded.internal.userId == expectedUserId, "Token edits cannot change the user ID")
+		Assert.true(decoded.internal.userId == userId, "Token edits cannot change the user ID")
 		Assert.either(decoded.internal.role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
 
-		return await this.encode({
+		const encoded = await this.encode({
 			internal: decoded.internal,
 			unsafe: decoded.unsafe,
 		})
-	}
 
-	static async setRole(encoded, role) {
-		Assert.string(encoded)
-		Assert.either(role, [RoleEnum.UNSECURE, RoleEnum.USER, RoleEnum.ADMIN])
-		await Sha.assertValid(encoded)
+		await UserDb.updateToken(body.userId, encoded)
 
-		const { internal, unsafe } = Tapi.decode(encoded)
-		internal.role = role
-		return await this.encode({ internal, unsafe })
+		return encoded
 	}
 
 }
