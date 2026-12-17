@@ -1,0 +1,51 @@
+default-toast {
+	display: block;
+	pointer-events: none;
+	min-width: 200px;
+	padding: 12px 20px;
+	background: black;
+	color: white;
+	font-size: 24px;
+	text-align: center;
+	border-radius: 12px;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
+	animation: default-toast-enter 180ms ease-out both;
+}
+
+default-toast[at-mouse] {
+	position: fixed;
+	animation: default-toast-at-mouse 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes default-toast-enter {
+	from {
+		opacity: 0;
+		transform: translateY(-8px) scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes default-toast-at-mouse {
+	from {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes toastFadeAway {
+	to {
+		opacity: 0;
+		transform: translateY(-6px) scale(0.96);
+	}
+}
+
+.toastFadeAway {
+	animation: toastFadeAway 300ms ease-in forwards;
+}

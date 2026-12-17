@@ -690,6 +690,30 @@ export class Enhance_html extends NativeEnhancer {
 		return this
 	}
 
+	positionWithinScreen(anchor=null) { // allow-null
+		const margin = 12
+		const gap = 12
+		const width = this.offsetWidth
+		const height = this.offsetHeight
+		let left = this.x
+		let top = this.y
+		if anchor {
+			left = anchor.x - width / 2
+			const above = anchor.y - height - gap
+			top = above >= margin ? above : anchor.y + gap
+		}
+
+		left = Math.max(margin, Math.min(left, window.innerWidth - width - margin))
+		if top + height > window.innerHeight - margin {
+			top = window.innerHeight - height - margin
+		}
+		top = Math.max(margin, top)
+
+		this.style.left = left + "px"
+		this.style.top = top + "px"
+		return this
+	}
+
 	css(newCss) {
 		this.style.cssText += newCss
 		return this

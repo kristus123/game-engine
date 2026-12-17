@@ -19,6 +19,9 @@ export default {
 	},
 	methods: {
 		editToken: async html => {
+			Toast("hei")
+			Toast.mouse("hei")
+
 			Assert.ok(await JsonHttpClient.editToken({
 				body: {
 					userId: html.selectToken.value,
