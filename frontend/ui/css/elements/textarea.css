@@ -1,3 +1,8 @@
 textarea {
 	display: block;
 }
+
+textarea[no-scroll] {
+	overflow: hidden;
+	resize: none;
+}
