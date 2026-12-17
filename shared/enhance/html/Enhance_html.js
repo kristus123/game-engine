@@ -692,7 +692,7 @@ export class Enhance_html extends NativeEnhancer {
 
 	positionWithinScreen(anchor=null) { // allow-null
 		const margin = 12
-		const gap = 12
+		const gap = 100
 		const width = this.offsetWidth
 		const height = this.offsetHeight
 		let left = this.x
