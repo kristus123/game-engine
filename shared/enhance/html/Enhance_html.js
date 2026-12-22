@@ -810,6 +810,13 @@ export class Enhance_html extends NativeEnhancer {
 		})
 	}
 
+	async waitForAnimationEnd() {
+		await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+		const animations = this.getAnimations({ subtree: true })
+		await Promise.all(animations.map(animation => animation.finished.catch(() => {})))
+		return this
+	}
+
 	playAndRemove(className, options = {}) {
 		const onEnd = options.onEnd
 

@@ -3,6 +3,7 @@ export class AudioTrack {
 	constructor() {
 		this.inputGain = SoundContext.createGain()
 		this.output = this.inputGain
+		this.sources = new Set()
 
 		this.analyser = Vst.analyser(512)
 
@@ -56,6 +57,31 @@ export class AudioTrack {
 		return this.playbackQueue.add(() => this.startPlayback(playback))
 	}
 
+	clearQueue() {
+		this.playbackQueue.clear()
+		return this
+	}
+
+	forcePlay(sound) {
+		const playback = this.getPlayback(sound)
+		this.stop()
+
+		return this.playbackQueue.addFirst(() => this.startPlayback(playback))
+	}
+
+	stop() {
+		for const source of this.sources {
+			try {
+				source.stop()
+			}
+			catch (_) {
+				// The source has already ended.
+			}
+		}
+
+		return this
+	}
+
 	getPlayback(sound) {
 		Assert.notList(sound, "AudioTrack.play() cannot play an array. Choose one cue from the array and pass that cue instead.")
 
@@ -71,6 +97,7 @@ export class AudioTrack {
 		await SoundContext.resumeIfSuspended()
 
 		const source = SoundContext.createBufferSource(buffer, this.inputGain)
+		this.sources.add(source)
 		const playbackFinished = new Promise(resolvePlayback => {
 			source.onended = resolvePlayback
 
@@ -82,6 +109,9 @@ export class AudioTrack {
 			}
 		})
 
-		await playbackFinished.finally(() => source.disconnect())
+		await playbackFinished.finally(() => {
+			this.sources.delete(source)
+			source.disconnect()
+		})
 	}
 }

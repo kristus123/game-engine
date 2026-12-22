@@ -4,6 +4,8 @@ export default {
 		layout: "mini-game-layout",
 	},
 	onDomAdd: async ({ html }) => {
+		const asyncLock = AsyncLock()
+
 		for const info of [SamiCards.reindeer, SamiCards.mouse] {
 			Iterate(2, () => {
 				html.cards.add(H.create("flip-card", {
@@ -18,29 +20,34 @@ export default {
 						found: "false",
 					},
 					onClick: async e => {
-						await GlobalLock.run(async () => {
-							if e.data.clicked == "true" || e.data.found == "true" {
-								return // do nothing
+						if e.data.clicked == "true" || e.data.found == "true" || asyncLock.locked {
+							return
+						}
+
+						e.data.clicked = "true"
+						Mix.master.forcePlay(info.audio.norwegian)
+
+						const clickedCards = html.cards.filter(c => c.data.clicked == "true")
+						if clickedCards.length < 2 {
+							return
+						}
+
+						await asyncLock.run(async () => {
+							if clickedCards.every(c => c.data.name == e.data.name) {
+								clickedCards.forEach(c => c.data.found = "true")
+								Mix.master.forcePlay(SamiCards.blue.audio.norwegian)
 							}
 							else {
-								e.data.clicked = "true"
-							}
-
-							await Mix.master.play(info.audio.norwegian)
-
-							const allClicked = html.cards.filter(c => c.data.clicked == "true")
-
-							if allClicked.length >= 2 {
-								if allClicked.every(c => c.data.name == e.data.name) {
-									allClicked.forEach(c => c.data.found = "true")
-									await Mix.master.play(SamiCards.blue.audio.norwegian)
+								for (const c of clickedCards) {
+									await c.waitForAnimationEnd()
 								}
-
-								allClicked.forEach(c => c.data.clicked = "false")
 							}
+
+							clickedCards.forEach(c => c.data.clicked = "false")
 
 							if html.cards.every(c => c.data.found == "true") {
-								await Mix.master.play(SamiCards.veryGood.audio.norwegian)
+								Mix.master.clearQueue()
+								await Mix.master.forcePlay(SamiCards.veryGood.audio.norwegian)
 								await html.play("moveOut")
 								Page.open("find-pair-page")
 							}
