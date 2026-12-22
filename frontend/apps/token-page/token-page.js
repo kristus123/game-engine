@@ -19,15 +19,19 @@ export default {
 	},
 	methods: {
 		editToken: async html => {
-			Toast("hei")
-			Toast.mouse("hei")
-
-			Assert.ok(await JsonHttpClient.editToken({
-				body: {
-					userId: html.selectToken.value,
-					decoded: JSON.parse(html.decodedToken.value),
-				},
-			}))
+			try {
+				Assert.ok(await JsonHttpClient.editToken({
+					body: {
+						userId: html.selectToken.value,
+						decoded: JSON.parse(html.decodedToken.value),
+					},
+				}))
+				
+				Toast("Success! Token saved")
+			}
+			catch (e) {
+				Toast("Error while saving token")
+			}
 		},
 	},
 }
