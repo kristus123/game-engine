@@ -6,7 +6,7 @@ export default {
 	onDomAdd: async ({ html }) => {
 		const asyncLock = AsyncLock()
 
-		for const info of [SamiCards.reindeer, SamiCards.mouse] {
+		for const info of [SamiCards.reindeer, SamiCards.mouse, SamiCards.one, SamiCards.blue, SamiCards.dog, SamiCards.fish, SamiCards.cat, SamiCards.cold] {
 			Iterate(2, () => {
 				html.cards.add(H.create("flip-card", {
 					slots: {
