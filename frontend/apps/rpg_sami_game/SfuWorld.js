@@ -43,7 +43,7 @@ export class SfuWorld {
 			await Permission.request()
 			const mic = await Mic.enable()
 			mic.connect(Mix.mic.input)
-			SfuClient.audioStream.routeTo(Mix.mic)
+			Mix.mic.routeTo(SfuClient.audioStream.destination)
 			Mix.master.volume = 0
 		}
 

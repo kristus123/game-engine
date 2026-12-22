@@ -23,6 +23,12 @@ export class SoundContext {
 		await this.context.resume()
 	}
 
+	static async resumeIfSuspended() {
+		if (this.suspended) {
+			await this.resume()
+		}
+	}
+
 	static createMediaStreamDestination() {
 		return this.context.createMediaStreamDestination()
 	}
@@ -49,10 +55,10 @@ export class SoundContext {
 		// AudioBuffer
 	}
 
-	static createBufferSource(audioBuffer) {
+	static createBufferSource(audioBuffer, destination = this.globalGain) {
 		const s = this.context.createBufferSource()
 		s.buffer = audioBuffer
-		s.connect(this.globalGain)
+		s.connect(destination)
 
 		return s
 	}

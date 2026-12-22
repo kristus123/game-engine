@@ -73,8 +73,8 @@ await Promise.all([
 	// these are MainCanvas and CanvasGame assets
 ])
 
-Ableton._init() // ok solution for now
-SamiCards._init() // ok solution for now
+Ableton._init() // ok solution for now - these are coupled
+SamiCards._init() // ok solution for now - these are coupled
 
 document.getElementById("initialSpin").remove()
 Font.use("VT323")

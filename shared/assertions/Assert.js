@@ -9,6 +9,30 @@ export class Assert {
 		}
 	}
 
+	static audioBuffer(value) {
+		if (typeof AudioBuffer != "undefined" && value instanceof AudioBuffer) {
+			return value
+		}
+
+		throw new TypeError("Expected AudioBuffer")
+	}
+
+	static audioNode(value) {
+		if (typeof AudioNode != "undefined" && value instanceof AudioNode) {
+			return value
+		}
+
+		throw new TypeError("Expected AudioNode")
+	}
+
+	static numberBetween(value, min, max) {
+		if (typeof value == "number" && Number.isFinite(value) && value >= min && value <= max) {
+			return value
+		}
+
+		throw new RangeError(`Expected a number between ${min} and ${max}, got ${value}`)
+	}
+
 	static onlyOneValue(...args) { // codex verify this is correct
 		const values = args.filter(v => A.value(v))
 
@@ -117,9 +141,9 @@ export class Assert {
 		return m
 	}
 
-	static notList(e) {
+	static notList(e, message = "element is a list") {
 		if (Array.isArray(e)) {
-			throw new Error("element is a list")
+			throw new Error(message)
 		}
 		else {
 		}

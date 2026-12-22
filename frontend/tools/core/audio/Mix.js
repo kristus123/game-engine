@@ -8,9 +8,9 @@ export class Mix {
 	static {
 		Mix.fx
 			.apply(Vst.reverb({ decay: 1.2 }))
-			.routeTo(Mix.master)
+			.routeTo(Mix.master.inputGain)
 
-		Mix.voices.routeTo(Mix.master)
+		Mix.voices.routeTo(Mix.master.inputGain)
 
 		Mix.master.routeTo(SoundContext.destination)
 	}

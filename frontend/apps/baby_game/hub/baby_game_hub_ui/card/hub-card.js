@@ -14,11 +14,11 @@ export default {
 
 		if html.data.page != "" {
 			html.button.onHover(() => {
-				Mix.master.play(Random.choice(Ableton.projects.voices.norwegian.hello))
+				Mix.master.playIfNothingIsQueued(Random.choice(Ableton.projects.voices.norwegian.hello))
 			})
 			html.button.onClick(async () => {
 				await Promise.all([
-					Mix.master.play(Random.choice(Ableton.projects.voices.norwegian.hello)),
+					Mix.master.playIfNothingIsQueued(Random.choice(Ableton.projects.voices.norwegian.hello)),
 					html.play("jump"),
 				])
 				Page.open(html.data.page)

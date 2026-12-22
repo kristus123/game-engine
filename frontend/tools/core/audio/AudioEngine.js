@@ -5,9 +5,7 @@ export class AudioEngine {
 	}
 
 	async play(startPosition = 0, duration = null) {
-		if SoundContext.suspended {
-			await SoundContext.context.resume()
-		}
+		await SoundContext.resumeIfSuspended()
 
 		this.stop()
 

@@ -2,11 +2,14 @@ export class AudioTrack {
 
 	constructor() {
 		this.inputGain = SoundContext.createGain()
-		this.output = this.inputGain // codex - is this one redundant? isn't it just the same as this.inputGain ?
-		this.sources = new Set()
+		this.output = this.inputGain
+
 		this.analyser = Vst.analyser(512)
+
 		this.levelBuffer = new Float32Array(this.analyser.fftSize)
 		this.inputGain.connect(this.analyser)
+
+		this.playbackQueue = PromiseQueue()
 	}
 
 	get db() {
@@ -24,13 +27,13 @@ export class AudioTrack {
 	}
 
 	set gain(val) {
-		// I think this should have a minimum and maximum value but I'm not sure what those should be
+		Assert.numberBetween(val, 0.0, 1.0)
 		this.inputGain.gain.value = val
 	}
 
-	routeTo(target) {
-		this.output.connect(target.input ?? target.inputGain ?? target)
-		return target
+	routeTo(destination) {
+		this.output.connect(Assert.audioNode(destination))
+		return destination
 	}
 
 	apply(effect) {
@@ -40,59 +43,45 @@ export class AudioTrack {
 	}
 
 	play(sound) {
-		if Array.isArray(sound) {
-			throw new Error("AudioTrack.play() cannot play an array. Choose one cue from the array and pass that cue instead.")
-		}
+		return this.startPlayback(this.getPlayback(sound))
+	}
 
-		const buffer = sound?.buffer ?? sound
-		if !(buffer instanceof AudioBuffer) {
-			throw new Error("AudioTrack.play() expects an AudioBuffer or a cue containing an AudioBuffer in its buffer property.")
-		}
+	async playIfNothingIsQueued(sound) {
+		const playback = this.getPlayback(sound)
+		return this.playbackQueue.addIfNothingIsQueued(() => this.startPlayback(playback))
+	}
 
-		if SoundContext.suspended {
-			SoundContext.context.resume()
-		}
+	putInPlayQueue(sound) {
+		const playback = this.getPlayback(sound)
+		return this.playbackQueue.add(() => this.startPlayback(playback))
+	}
 
-		const source = SoundContext.context.createBufferSource()
-		source.buffer = buffer
-		source.connect(this.inputGain)
-		let resolvePlayback
-		const playbackFinished = new Promise(resolve => resolvePlayback = resolve)
-		source.onended = () => {
-			this.sources.delete(source)
-			resolvePlayback()
-		}
-		this.sources.add(source)
+	getPlayback(sound) {
+		Assert.notList(sound, "AudioTrack.play() cannot play an array. Choose one cue from the array and pass that cue instead.")
 
-		const startTime = sound?.startTime ?? 0
-		try {
-			if sound?.duration == null {
+		return {
+			buffer: Assert.audioBuffer(sound?.buffer ?? sound),
+			startTime: sound?.startTime ?? 0,
+			duration: sound?.duration,
+		}
+	}
+
+	async startPlayback(playback) {
+		const { buffer, startTime, duration } = playback
+		await SoundContext.resumeIfSuspended()
+
+		const source = SoundContext.createBufferSource(buffer, this.inputGain)
+		const playbackFinished = new Promise(resolvePlayback => {
+			source.onended = resolvePlayback
+
+			if (duration == null) {
 				source.start(0, startTime)
 			}
 			else {
-				source.start(0, startTime, sound.duration)
+				source.start(0, startTime, duration)
 			}
-		}
-		catch (error) {
-			this.sources.delete(source)
-			source.disconnect()
-			throw error
-		}
+		})
 
-		return playbackFinished
-	}
-
-	stop() { // is this ever used ? and when should it be used?
-		for const source of this.sources {
-			try {
-				source.stop()
-			}
-			catch (_) {
-				// The source may already have ended.
-			}
-		}
-		this.sources.clear()
-
-		return this
+		await playbackFinished.finally(() => source.disconnect())
 	}
 }
