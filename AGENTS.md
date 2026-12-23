@@ -207,7 +207,7 @@ Before editing, inspect nearby modules and current Git changes. Do not overwrite
 ## Documentation references
 
 - `documentation/README.md`: local setup, Aseprite, and deployment entry points (some commands there predate the current `scripts/` layout).
-- `documentation/aseprite/`: installing/configuring the Aseprite CLI used by asset export.
+- `documentation/aseprite/`: installing/configuring the Aseprite CLI used by asset export. `install_aseprite_windows.bat` installs the Windows build tools, fetches the Skia version declared by the source checkout, builds Aseprite, and adds the tools plus Aseprite's output folder to the current user's PATH; it expects WinGet on 64-bit Windows 11.
 - `documentation/capacitor/`: experimental Android packaging workflow.
 - `documentation/vps/`: deployment/server setup notes with host-specific examples.
 

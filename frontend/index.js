@@ -31,6 +31,7 @@ SocketClient.onServerMessage("HOT_RELOAD_BACKEND_ID", ({ data }) => {
 await ServiceWorker.init()
 // ServiceWorker.unregister()
 
+// Right click menu
 document.addEventListener("contextmenu", e => e.preventDefault())
 
 InjectGlobalAttributeLogicToHtml()

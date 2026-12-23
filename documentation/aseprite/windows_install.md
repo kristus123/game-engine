@@ -1,60 +1,7 @@
 # Setup Aseprite for Windows
 
-**Dependencies:**
-- Git: https://git-scm.com/install/windows,
-- Cmake: https://cmake.org/download/,
-- Ninja: https://github.com/ninja-build/ninja/releases,
-- Visual Studio: https://visualstudio.microsoft.com/downloads/,
-- And a compiled version of the `aseprite-m124` branch of the Skia library: https://github.com/aseprite/skia/releases/tag/m124-08a5439a6b,
+Run [install_aseprite_windows.bat](install_aseprite_windows.bat). It installs the build tools, downloads the Skia version declared by the Aseprite checkout, builds Aseprite, and adds the installed tools plus Aseprite to your user PATH. It also replaces the old Windows Environment Variables dialog steps from [SET_UP_ASEPRITE_IN_ENVIRONMENT_VARIABLES.md](SET_UP_ASEPRITE_IN_ENVIRONMENT_VARIABLES.md).
 
-**Setup Dependencies:**
+The installer targets 64-bit Windows 11 and requires WinGet (`winget`, included with Microsoft's App Installer) and an internet connection. It requests administrator access for Visual Studio and tool installation. Visual Studio 2022 Community, its **Desktop development with C++** workload, and the Windows 11 SDK are installed automatically. A Visual Studio setup that requests a restart must be completed by restarting Windows and running the batch file again.
 
-1. Download And Install `git`, `cmake`, `ninja` and `visual studio` from the given links.
-
-> **Note:** While installing Visual Studio remember to select "Desktop development with C++": ![Example Image](https://i.imgur.com/lnW0x5L.png)
-
-2. Set the `PATH` variable for `ninja`:
-
-> **Note:** Make sure to use the path of your binary. I used `D:\apps\ninja` because that is the path for mine.
-> 
-> Example Images:
-> ![Example Image 2](https://i.imgur.com/Acmjo5X.png)
-> ![Example Image 3](https://i.imgur.com/f0iyCCn.png)
-> ![Example Image 4](https://i.imgur.com/pPl2PbN.png)
-> ![Example Image 5](https://i.imgur.com/QIMvDrc.png)
->
-> You Can Verify By Running:
-> ```sh
-> ninja --version
-> cmake --version
-> ```
-> .
-
-3. Download `skia-m124` binary from the provided link.
-4. Extract and Rename the extracted folder to `skia`. Then move it to `C:\deps\skia`.
-
-**Build Steps:**
-1. Open a `cmd.exe` and run:
-```sh
-cd C:
-```
-2. Clone the Aseprite github repository:
-```sh
-git clone --recursive https://github.com/aseprite/aseprite.git
-```
-3. Then run:
-```sh
-call "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VsDevCmd.bat" -arch=x64
-```
-4. Finally, we can start the actual build process:
-```sh
-cd aseprite
-mkdir build
-cd build
-cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DLAF_BACKEND=skia -DSKIA_DIR=C:\deps\skia -DSKIA_LIBRARY_DIR=C:\deps\skia\out\Release-x64 -DSKIA_LIBRARY=C:\deps\skia\out\Release-x64\skia.lib -G ninja ..
-ninja aseprite
-```
-
-> **Note:** After this there will be an `aseprite.exe` binary generated at `C:\aseprite\build\bin`. If you want you can move this `bin` folder to somewhere else.
-
-> **Note:** If there are errors related to Aseprite while trying to run the engine try adding the path of your aseprite binary in `Aseprite.js` excluding the `.exe` part.
+The source checkout is kept at `%SystemDrive%\aseprite`, Skia is stored in a versioned folder under `%SystemDrive%\deps`, and the executable is built at `%SystemDrive%\aseprite\build\bin\aseprite.exe` (normally `C:\aseprite\build\bin\aseprite.exe`). When re-run, the installer reuses an existing Aseprite checkout without pulling or resetting source changes. Open a new terminal after setup so it receives the updated PATH.
