@@ -1,7 +1,3 @@
-if Env.prod {
-	Log.sendConsoleToServer()
-}
-
 const loadingText = document.getElementById("loadingText")
 
 let lastRatio = devicePixelRatio
@@ -62,6 +58,12 @@ await Promise.all([
 				Network.httpCheck(),
 				Token.init(),
 			])
+
+			if Env.prod {
+				Log.sendConsoleToServer()
+			}
+
+
 			return SocketClient.connect()
 		}
 	}),
@@ -83,7 +85,8 @@ Font.use("VT323")
 
 // CanvasGame()
 // await Page.start("hub-page")
-//
+
+
 switch Netlify.name {
 	case "romskip-streamer" {
 		await Page.start("streamer-page")
