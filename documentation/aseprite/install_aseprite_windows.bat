@@ -1,403 +1,311 @@
 @echo off
-setlocal EnableExtensions DisableDelayedExpansion
-title Install Aseprite for Windows
+rem Aseprite Windows installer
+rem Run this file and approve the administrator prompt.
+rem If Windows blocks the locally built executable, follow the on-screen
+rem Smart App Control instructions, then press Enter to retry verification.
+rem Turning off Smart App Control reduces protection across Windows.
+rem Use --no-pause to skip the final batch-file pause.
+setlocal
+set "ASEPRITE_INSTALLER_FILE=%~f0"
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command "$s = Get-Content -Raw -LiteralPath $env:ASEPRITE_INSTALLER_FILE; $parts = $s -split '(?m)^#==POWERSHELL==\r?$', 2; if ($parts.Count -ne 2) { exit 1 }; & ([scriptblock]::Create($parts[1]))"
+set "result=%errorlevel%"
+if /i not "%~1"=="--no-pause" pause
+exit /b %result%
+#==POWERSHELL==
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-rem Visual Studio and the C++ toolchain require an elevated install.
-fltmc >nul 2>&1
-if errorlevel 1 (
-	echo Requesting administrator access to install Aseprite build tools...
-	powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:ComSpec -ArgumentList '/d /c ""%~f0""' -Verb RunAs"
-	if errorlevel 1 (
-		echo Could not start the elevated installer. Right-click this file and choose Run as administrator.
-		pause
-		exit /b 1
-	)
-	exit /b 0
-)
+function Invoke-Checked {
+    param([string]$File, [string[]]$Arguments)
+    & $File @Arguments
+    if ($LASTEXITCODE -ne 0) { throw "$File failed with exit code $LASTEXITCODE." }
+}
 
-if /i not "%PROCESSOR_ARCHITECTURE%"=="AMD64" if /i not "%PROCESSOR_ARCHITEW6432%"=="AMD64" (
-	echo This installer requires 64-bit Windows x64.
-	goto :failed
-)
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "if ([Environment]::OSVersion.Version.Build -lt 22000) { exit 1 }"
-if errorlevel 1 (
-	echo Aseprite's supported Windows build environment requires Windows 11 x64.
-	goto :failed
-)
+function Refresh-ToolPath {
+    $machine = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+    $user = [Environment]::GetEnvironmentVariable('Path', 'User')
+    $env:Path = "$machine;$user;$env:Path"
+}
 
-where.exe winget.exe >nul 2>&1
-if errorlevel 1 (
-	echo WinGet was not found. Install App Installer from the Microsoft Store, then run this file again.
-	goto :failed
-)
+function Find-Tool([string]$Name) {
+    $cmd = Get-Command $Name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($cmd) { return $cmd.Source }
+}
 
-where.exe curl.exe >nul 2>&1
-if errorlevel 1 (
-	echo curl.exe was not found. This installer expects Windows 11, which includes curl.exe.
-	goto :failed
-)
+function Download-File([string]$Url, [string]$Destination) {
+    Write-Host "Downloading $Url"
+    $curl = Find-Tool 'curl.exe'
+    if ($curl) {
+        Invoke-Checked $curl @('--fail', '--location', '--retry', '3', '--output', $Destination, $Url)
+    } else {
+        Invoke-WebRequest -UseBasicParsing -Uri $Url -OutFile $Destination
+    }
+}
 
-set "ASEPRITE_ROOT=%SystemDrive%\aseprite"
-set "ASEPRITE_BUILD=%ASEPRITE_ROOT%\build"
-set "ASEPRITE_BIN=%ASEPRITE_BUILD%\bin"
-set "ASEPRITE_EXE=%ASEPRITE_BIN%\aseprite.exe"
-set "SKIA_BASE=%SystemDrive%\deps"
-set "PROGRAM_FILES_64=%ProgramW6432%"
-if not defined PROGRAM_FILES_64 set "PROGRAM_FILES_64=%ProgramFiles%"
-set "NINJA_DIR=%PROGRAM_FILES_64%\Ninja"
-set "INSTALL_TEMP=%TEMP%\aseprite-windows-installer-%RANDOM%-%RANDOM%"
-set "NINJA_ZIP=%INSTALL_TEMP%\ninja-win.zip"
-set "NINJA_EXTRACT=%INSTALL_TEMP%\ninja"
-set "VS_BOOTSTRAPPER=%INSTALL_TEMP%\vs_community.exe"
-set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+function Install-WingetPackage([string]$Id, [bool]$Upgrade = $false) {
+    $winget = Find-Tool 'winget.exe'
+    if (-not $winget) { throw 'Install Microsoft App Installer (WinGet), then run this script again.' }
+    $verb = if ($Upgrade) { 'upgrade' } else { 'install' }
+    $arguments = @(
+        $verb, '--exact', '--id', $Id, '--source', 'winget', '--silent',
+        '--accept-source-agreements', '--accept-package-agreements'
+    )
+    Invoke-Checked $winget $arguments
+    Refresh-ToolPath
+}
 
-if not exist "%INSTALL_TEMP%" mkdir "%INSTALL_TEMP%"
-if errorlevel 1 (
-	echo Could not create temporary folder: %INSTALL_TEMP%
-	goto :failed
-)
+function Find-VS([bool]$RequireTools) {
+    if (-not (Test-Path -LiteralPath $vswhere)) { return $null }
+    $argsVS = @('-latest', '-products', '*', '-version', '[17.0,18.0)', '-property', 'installationPath')
+    if ($RequireTools) {
+        $argsVS += @(
+            '-requires',
+            'Microsoft.VisualStudio.Component.VC.Tools.x86.x64',
+            'Microsoft.VisualStudio.Component.Windows11SDK.26100'
+        )
+    }
+    $result = & $vswhere @argsVS
+    if ($LASTEXITCODE -ne 0) { throw 'vswhere failed.' }
+    return ($result | Select-Object -First 1)
+}
 
-echo.
-echo [1/7] Installing Git and CMake when needed...
-where.exe git.exe >nul 2>&1
-if errorlevel 1 (
-	winget install --exact --id Git.Git --source winget --silent --accept-source-agreements --accept-package-agreements
-	if errorlevel 1 (
-		echo WinGet could not install Git.
-		goto :failed
-	)
-)
+function Add-UserPath([string[]]$Directories) {
+    $old = [Environment]::GetEnvironmentVariable('Path', 'User')
+    $all = @($Directories) + @($old -split ';')
+    $seen = @{}
+    $entries = foreach ($entry in $all) {
+        if (-not $entry) { continue }
+        $entry = $entry.Trim()
+        if (-not $entry) { continue }
+        $key = $entry.TrimEnd('\')
+        if (-not $seen.ContainsKey($key)) { $seen[$key] = $true; $entry }
+    }
+    [Environment]::SetEnvironmentVariable('Path', ($entries -join ';'), 'User')
+    $env:Path = ($Directories -join ';') + ';' + $env:Path
+}
 
-where.exe cmake.exe >nul 2>&1
-if errorlevel 1 goto :install_cmake
-set "CMAKE_VERSION="
-for /f "tokens=3" %%V in ('cmake.exe --version') do if not defined CMAKE_VERSION set "CMAKE_VERSION=%%V"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { if ([version]'%CMAKE_VERSION%' -lt [version]'3.24.0') { exit 1 } } catch { exit 1 }"
-if errorlevel 1 goto :install_cmake
-set "CMAKE_BIN_DIR="
-for /f "delims=" %%I in ('where.exe cmake.exe') do if not defined CMAKE_BIN_DIR set "CMAKE_BIN_DIR=%%~dpI"
-goto :cmake_ready
+function Test-AsepriteExecutable([string]$Exe) {
+    $stdout = Join-Path $temp 'aseprite-version.txt'
+    $stderr = Join-Path $temp 'aseprite-version-error.txt'
+    while ($true) {
+        try {
+            $process = Start-Process -FilePath $Exe -ArgumentList '--version' `
+                -Wait -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+            break
+        } catch {
+            $reason = $_.Exception.Message
+            if ($reason -notmatch 'Application Control|policy has blocked') {
+                throw "Windows could not launch $Exe. $reason"
+            }
 
-:install_cmake
-winget install --exact --id Kitware.CMake --source winget --silent --accept-source-agreements --accept-package-agreements --force
-if errorlevel 1 (
-	echo WinGet could not install or update CMake.
-	goto :failed
-)
-set "PATH=%PROGRAM_FILES_64%\CMake\bin;%ProgramFiles(x86)%\CMake\bin;%PATH%"
-set "CMAKE_BIN_DIR="
-for /f "delims=" %%I in ('where.exe cmake.exe') do if not defined CMAKE_BIN_DIR set "CMAKE_BIN_DIR=%%~dpI"
+            Write-Host ''
+            Write-Host 'Windows blocked the locally built Aseprite executable.' -ForegroundColor Yellow
+            Write-Host 'To continue with this build on a personal PC, open Windows Security and go to'
+            Write-Host 'App & browser control > Smart App Control settings > Off.'
+            Write-Host 'This reduces protection for the whole PC. On a managed PC, contact your administrator.'
+            Write-Host 'An official signed build is also available at https://aseprite.org/buy.'
+            try {
+                Start-Process 'windowsdefender:'
+            } catch {
+                Write-Host 'Open Windows Security manually from the Start menu.'
+            }
+            $answer = Read-Host 'After reviewing the setting, press Enter to retry or type Q to quit'
+            if ($answer -eq 'Q') { throw 'Verification cancelled.' }
+        }
+    }
+    if ($process.ExitCode -ne 0) {
+        throw "Aseprite version check failed with exit code $($process.ExitCode)."
+    }
+    $version = Get-Content -LiteralPath $stdout -Raw -ErrorAction SilentlyContinue
+    if ($version) { Write-Host $version.Trim() }
+}
 
-:cmake_ready
+$temp = $null
+try {
+    $os = [Environment]::OSVersion.Version
+    if ($os.Build -lt 22000 -or -not [Environment]::Is64BitOperatingSystem -or
+        $env:PROCESSOR_ARCHITECTURE -eq 'ARM64' -or $env:PROCESSOR_ARCHITEW6432 -eq 'ARM64') {
+        throw 'This installer requires Windows 11 x64.'
+    }
+    $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+    if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+        Write-Host 'Requesting administrator access...'
+        $file = $env:ASEPRITE_INSTALLER_FILE.Replace("'", "''")
+        $bootstrap = @(
+            '$env:ASEPRITE_ELEVATED = ''1'''
+            ('$env:ASEPRITE_INSTALLER_FILE = ''' + $file + '''')
+            '$s = Get-Content -Raw -LiteralPath $env:ASEPRITE_INSTALLER_FILE'
+            '$p = $s -split ''(?m)^#==POWERSHELL==\r?$'', 2'
+            '& ([scriptblock]::Create($p[1]))'
+        ) -join '; '
+        $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($bootstrap))
+        $arguments = @('-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $encoded)
+        $proc = Start-Process powershell.exe -Verb RunAs -ArgumentList $arguments -Wait -PassThru
+        exit $proc.ExitCode
+    }
 
-rem Add the default WinGet installation locations to this process immediately.
-set "PATH=%PROGRAM_FILES_64%\Git\cmd;%ProgramFiles(x86)%\Git\cmd;%CMAKE_BIN_DIR%;%PATH%"
-set "GIT_BIN_DIR="
-for /f "delims=" %%I in ('where.exe git.exe') do if not defined GIT_BIN_DIR set "GIT_BIN_DIR=%%~dpI"
-where.exe git.exe >nul 2>&1
-if errorlevel 1 (
-	echo Git was installed or detected, but git.exe is not on PATH.
-	goto :failed
-)
-where.exe cmake.exe >nul 2>&1
-if errorlevel 1 (
-	echo CMake was installed or detected, but cmake.exe is not on PATH.
-	goto :failed
-)
+    $root = Join-Path $env:SystemDrive 'aseprite'
+    $deps = Join-Path $env:SystemDrive 'deps'
+    $build = Join-Path $root 'build'
+    $temp = Join-Path $env:TEMP ('aseprite-installer-' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $temp -Force | Out-Null
+    $pf = $env:ProgramW6432
+    if (-not $pf) { $pf = $env:ProgramFiles }
+    $pf86 = ${env:ProgramFiles(x86)}
+    $vswhere = Join-Path $pf86 'Microsoft Visual Studio\Installer\vswhere.exe'
 
-echo.
-echo [2/7] Installing Ninja and adding it to PATH...
-if not exist "%NINJA_DIR%\ninja.exe" (
-	if not exist "%NINJA_EXTRACT%" mkdir "%NINJA_EXTRACT%"
-	if errorlevel 1 (
-		echo Could not create temporary Ninja folder.
-		goto :failed
-	)
-	curl.exe --fail --location --retry 3 --output "%NINJA_ZIP%" "https://github.com/ninja-build/ninja/releases/latest/download/ninja-win.zip"
-	if errorlevel 1 (
-		echo Could not download Ninja.
-		goto :failed
-	)
-	set "ASEPRITE_NINJA_ZIP=%NINJA_ZIP%"
-	set "ASEPRITE_NINJA_EXTRACT=%NINJA_EXTRACT%"
-	powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { Expand-Archive -LiteralPath $env:ASEPRITE_NINJA_ZIP -DestinationPath $env:ASEPRITE_NINJA_EXTRACT -Force -ErrorAction Stop } catch { Write-Error $_; exit 1 }"
-	if errorlevel 1 (
-		echo Could not extract Ninja.
-		goto :failed
-	)
-	if not exist "%NINJA_EXTRACT%\ninja.exe" (
-		echo The Ninja download did not contain ninja.exe.
-		goto :failed
-	)
-	if not exist "%NINJA_DIR%" mkdir "%NINJA_DIR%"
-	if errorlevel 1 (
-		echo Could not create Ninja install folder: %NINJA_DIR%
-		goto :failed
-	)
-	copy /y "%NINJA_EXTRACT%\ninja.exe" "%NINJA_DIR%\ninja.exe" >nul
-	if errorlevel 1 (
-		echo Could not install ninja.exe to %NINJA_DIR%.
-		goto :failed
-	)
-)
-set "PATH=%NINJA_DIR%;%PATH%"
-where.exe ninja.exe >nul 2>&1
-if errorlevel 1 (
-	echo Ninja is not available on PATH.
-	goto :failed
-)
-echo Git:
-git.exe --version
-if errorlevel 1 goto :failed
-echo CMake:
-cmake.exe --version
-if errorlevel 1 goto :failed
-echo Ninja:
-ninja.exe --version
-if errorlevel 1 goto :failed
+    # Prefer an existing official installation when available.
+    $officialCandidates = @(
+        (Join-Path $pf 'Aseprite\Aseprite.exe'),
+        (Join-Path $pf86 'Aseprite\Aseprite.exe'),
+        (Join-Path $pf86 'Steam\steamapps\common\Aseprite\Aseprite.exe')
+    )
+    foreach ($candidate in $officialCandidates) {
+        if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
+        $signature = Get-AuthenticodeSignature -LiteralPath $candidate
+        if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'Igara Studio') {
+            continue
+        }
+        Test-AsepriteExecutable $candidate
+        Add-UserPath @((Split-Path $candidate))
+        Write-Host "Official Aseprite is ready at $candidate. Open a new terminal to use it."
+        exit 0
+    }
 
-echo.
-echo [3/7] Checking Visual Studio 2022 and its C++ workload...
-set "VS_INSTALL="
-if exist "%VSWHERE%" call :find_visual_studio
-if errorlevel 1 (
-	echo Could not check the Visual Studio installation.
-	goto :failed
-)
+    Write-Host '[1/6] Checking Git, CMake and Ninja...'
+    $env:Path = "$pf\Git\cmd;$pf\CMake\bin;$pf\Ninja;$deps\aseprite-tools;$env:Path"
+    $git = Find-Tool 'git.exe'
+    if (-not $git) { Install-WingetPackage 'Git.Git'; $git = Find-Tool 'git.exe' }
+    if (-not $git) { throw 'Git was installed but git.exe could not be found.' }
+    $cmake = Find-Tool 'cmake.exe'
+    $oldCmake = $false
+    if ($cmake) {
+        $versionLine = (& $cmake --version | Select-Object -First 1)
+        if ($versionLine -match '(\d+\.\d+\.\d+)') { $oldCmake = [version]$Matches[1] -lt [version]'3.24.0' }
+        else { $oldCmake = $true }
+    }
+    if (-not $cmake -or $oldCmake) {
+        Install-WingetPackage 'Kitware.CMake' $oldCmake
+        $env:Path = "$pf\CMake\bin;$env:Path"
+        $cmake = Find-Tool 'cmake.exe'
+    }
+    if (-not $cmake) { throw 'CMake could not be found.' }
+    $ninja = Find-Tool 'ninja.exe'
+    if (-not $ninja) {
+        $zip = Join-Path $temp 'ninja.zip'
+        $unpack = Join-Path $temp 'ninja'
+        Download-File 'https://github.com/ninja-build/ninja/releases/latest/download/ninja-win.zip' $zip
+        Expand-Archive -LiteralPath $zip -DestinationPath $unpack
+        $tools = Join-Path $deps 'aseprite-tools'
+        New-Item -ItemType Directory -Path $tools -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $unpack 'ninja.exe') -Destination $tools
+        $ninja = Join-Path $tools 'ninja.exe'
+    }
+    Invoke-Checked $git @('--version')
+    Invoke-Checked $cmake @('--version')
+    Invoke-Checked $ninja @('--version')
 
-if defined VS_INSTALL goto :vs_ready
-set "VS_EXISTING_INSTALL="
-call :find_any_visual_studio
-if errorlevel 1 (
-	echo Could not check for an existing Visual Studio 2022 installation.
-	goto :failed
-)
-if defined VS_EXISTING_INSTALL goto :modify_visual_studio
-goto :install_visual_studio
+    Write-Host '[2/6] Checking Visual Studio 2022 C++ tools and SDK...'
+    $vs = Find-VS $true
+    if (-not $vs) {
+        $existing = Find-VS $false
+        $components = @(
+            '--add Microsoft.VisualStudio.Workload.NativeDesktop'
+            '--includeRecommended'
+            '--add Microsoft.VisualStudio.Component.Windows11SDK.26100'
+        ) -join ' '
+        if ($existing) {
+            $setup = Join-Path $pf86 'Microsoft Visual Studio\Installer\setup.exe'
+            if (-not (Test-Path -LiteralPath $setup)) { throw 'Visual Studio Installer setup.exe was not found.' }
+            $setupArgs = "modify --installPath `"$existing`" --passive --norestart $components"
+        } else {
+            $setup = Join-Path $temp 'vs_community.exe'
+            Download-File 'https://aka.ms/vs/17/release/vs_community.exe' $setup
+            $setupArgs = "--installPath `"$pf\Microsoft Visual Studio\2022\Community`" --passive --norestart --wait $components"
+        }
+        $proc = Start-Process -FilePath $setup -ArgumentList $setupArgs -Wait -PassThru
+        if ($proc.ExitCode -in @(3010, 1641)) { throw 'Visual Studio requires a restart. Restart Windows and run this script again.' }
+        if ($proc.ExitCode -ne 0) { throw "Visual Studio setup failed with exit code $($proc.ExitCode)." }
+        $vs = Find-VS $true
+        if (-not $vs) { throw 'Visual Studio 2022 C++ tools and SDK could not be verified.' }
+    }
+    $devcmd = Join-Path $vs 'Common7\Tools\VsDevCmd.bat'
+    if (-not (Test-Path -LiteralPath $devcmd)) { throw 'VsDevCmd.bat was not found.' }
+    $envCmd = Join-Path $temp 'load-env.cmd'
+    Set-Content -LiteralPath $envCmd -Encoding Default -Value "@echo off`r`ncall `"$devcmd`" -no_logo -arch=x64 -host_arch=x64 >nul`r`nif errorlevel 1 exit /b 1`r`nset"
+    Push-Location $temp
+    try {
+        $lines = & $env:ComSpec /d /c load-env.cmd
+        if ($LASTEXITCODE -ne 0) { throw 'Could not initialize the Visual Studio x64 environment.' }
+    } finally { Pop-Location }
+    foreach ($line in $lines) {
+        $idx = $line.IndexOf('=')
+        if ($idx -gt 0) { [Environment]::SetEnvironmentVariable($line.Substring(0, $idx), $line.Substring($idx + 1), 'Process') }
+    }
+    $env:Path = "$(Split-Path $ninja);$(Split-Path $cmake);$(Split-Path $git);$env:Path"
+    if (-not (Find-Tool 'cl.exe')) { throw 'The MSVC compiler was not found.' }
 
-:modify_visual_studio
-echo Adding the C++ workload and Windows SDK to "%VS_EXISTING_INSTALL%"...
-pushd "%INSTALL_TEMP%"
-if errorlevel 1 goto :failed
-"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\setup.exe" modify --installPath "%VS_EXISTING_INSTALL%" --passive --norestart --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended --add Microsoft.VisualStudio.Component.Windows11SDK.26100
-set "VS_EXIT_CODE=%ERRORLEVEL%"
-popd
-goto :check_visual_studio_setup
+    Write-Host '[3/6] Getting Aseprite source and submodules...'
+    if (-not (Test-Path -LiteralPath $root)) {
+        Invoke-Checked $git @('clone', '--recursive', 'https://github.com/aseprite/aseprite.git', $root)
+    } else {
+        & $git -C $root rev-parse --is-inside-work-tree | Out-Null
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $root 'CMakeLists.txt'))) {
+            throw "$root exists and is not an Aseprite checkout. Move it before retrying."
+        }
+        Write-Host 'Reusing existing checkout without pulling or resetting it.'
+    }
+    Invoke-Checked $git @('-C', $root, 'submodule', 'update', '--init', '--recursive')
 
-:install_visual_studio
-echo Installing Visual Studio Community 2022, Desktop development with C++, and Windows SDK 10.0.26100...
-curl.exe --fail --location --retry 3 --output "%VS_BOOTSTRAPPER%" "https://aka.ms/vs/17/release/vs_community.exe"
-if errorlevel 1 (
-	echo Could not download the Visual Studio 2022 installer.
-	goto :failed
-)
-"%VS_BOOTSTRAPPER%" --installPath "%PROGRAM_FILES_64%\Microsoft Visual Studio\2022\Community" --passive --wait --norestart --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended --add Microsoft.VisualStudio.Component.Windows11SDK.26100
-set "VS_EXIT_CODE=%ERRORLEVEL%"
+    Write-Host '[4/6] Getting matching Skia release...'
+    $tagFile = Join-Path $root 'laf\misc\skia-tag.txt'
+    $tag = (Get-Content -Raw -LiteralPath $tagFile).Trim()
+    if ($tag -notmatch '^[a-zA-Z0-9._-]+$') { throw 'Invalid Skia release tag.' }
+    $skia = Join-Path $deps "skia-$tag"
+    $libDir = Join-Path $skia 'out\Release-x64'
+    $lib = Join-Path $libDir 'skia.lib'
+    if (-not (Test-Path -LiteralPath $lib)) {
+        $zip = Join-Path $temp 'skia.zip'
+        $unpack = Join-Path $temp 'skia'
+        Download-File "https://github.com/aseprite/skia/releases/download/$tag/Skia-Windows-Release-x64.zip" $zip
+        Expand-Archive -LiteralPath $zip -DestinationPath $unpack
+        if (-not (Test-Path -LiteralPath (Join-Path $unpack 'out\Release-x64\skia.lib'))) { throw 'Skia archive is missing skia.lib.' }
+        New-Item -ItemType Directory -Path $skia -Force | Out-Null
+        Get-ChildItem -LiteralPath $unpack -Force | Copy-Item -Destination $skia -Recurse -Force
+    }
 
-:check_visual_studio_setup
-if "%VS_EXIT_CODE%"=="3010" goto :reboot_required
-if "%VS_EXIT_CODE%"=="1641" goto :reboot_required
-if not "%VS_EXIT_CODE%"=="0" (
-	echo Visual Studio setup failed with exit code %VS_EXIT_CODE%.
-	goto :failed
-)
-set "VS_INSTALL="
-call :find_visual_studio
-if errorlevel 1 (
-	echo Could not verify the Visual Studio installation.
-	goto :failed
-)
-if not defined VS_INSTALL (
-	echo Visual Studio setup finished, but the required 2022 C++ components were not found.
-	goto :failed
-)
+    Write-Host '[5/6] Configuring and building Aseprite...'
+    $cache = Join-Path $build 'CMakeCache.txt'
+    if (Test-Path -LiteralPath $cache) {
+        if (-not (Select-String -LiteralPath $cache -Pattern '^CMAKE_GENERATOR:INTERNAL=Ninja$' -Quiet)) {
+            $build = Join-Path $root 'build-aseprite-installer'
+            Write-Host "Using $build to preserve the existing build."
+        }
+    }
+    $configure = @(
+        '-S', $root, '-B', $build, '-G', 'Ninja',
+        '-DCMAKE_BUILD_TYPE=RelWithDebInfo', '-DLAF_BACKEND=skia',
+        "-DSKIA_DIR=$skia", "-DSKIA_LIBRARY_DIR=$libDir",
+        "-DSKIA_LIBRARY=$lib", "-DCMAKE_MAKE_PROGRAM=$ninja"
+    )
+    Invoke-Checked $cmake $configure
+    Invoke-Checked $cmake @('--build', $build, '--target', 'aseprite')
 
-:vs_ready
-if defined VS_INSTALL echo Visual Studio 2022 C++ tools are ready at "%VS_INSTALL%".
-
-set "VSDEVCMD=%VS_INSTALL%\Common7\Tools\VsDevCmd.bat"
-if not exist "%VSDEVCMD%" (
-	echo Visual Studio developer command file was not found: %VSDEVCMD%
-	goto :failed
-)
-call "%VSDEVCMD%" -arch=x64
-if errorlevel 1 (
-	echo Could not initialize the Visual Studio x64 build environment.
-	goto :failed
-)
-set "PATH=%NINJA_DIR%;%CMAKE_BIN_DIR%;%GIT_BIN_DIR%;%PATH%"
-where.exe cl.exe >nul 2>&1
-if errorlevel 1 (
-	echo The Visual Studio C++ compiler cl.exe is not available.
-	goto :failed
-)
-where.exe cmake.exe >nul 2>&1
-if errorlevel 1 (
-	echo CMake is not available after loading the Visual Studio environment.
-	goto :failed
-)
-set "CMAKE_VERSION="
-for /f "tokens=3" %%V in ('cmake.exe --version') do if not defined CMAKE_VERSION set "CMAKE_VERSION=%%V"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { if ([version]'%CMAKE_VERSION%' -lt [version]'3.24.0') { exit 1 } } catch { exit 1 }"
-if errorlevel 1 (
-	echo CMake 3.24 or newer is required after loading Visual Studio.
-	goto :failed
-)
-echo Using CMake %CMAKE_VERSION% with the Visual Studio x64 compiler.
-set "CC=cl.exe"
-set "CXX=cl.exe"
-
-echo.
-echo [4/7] Cloning Aseprite and downloading its matching Skia library...
-if not exist "%ASEPRITE_ROOT%" (
-	git clone --recursive https://github.com/aseprite/aseprite.git "%ASEPRITE_ROOT%"
-	if errorlevel 1 (
-		echo Could not clone the Aseprite repository.
-		goto :failed
-	)
-) else (
-	git -C "%ASEPRITE_ROOT%" rev-parse --is-inside-work-tree >nul 2>&1
-	if errorlevel 1 (
-		echo %ASEPRITE_ROOT% already exists and is not an Aseprite Git checkout.
-		echo Move that folder or choose another location, then run this installer again.
-		goto :failed
-	)
-	echo Using the existing Aseprite checkout without pulling or resetting its changes.
-)
-
-git -C "%ASEPRITE_ROOT%" submodule update --init --recursive
-if errorlevel 1 (
-	echo Could not initialize Aseprite Git submodules.
-	goto :failed
-)
-
-set "SKIA_TAG="
-if exist "%ASEPRITE_ROOT%\laf\misc\skia-tag.txt" set /p "SKIA_TAG="<"%ASEPRITE_ROOT%\laf\misc\skia-tag.txt"
-if not defined SKIA_TAG set "SKIA_TAG=m124-08a5439a6b"
-set "SKIA_DIR=%SKIA_BASE%\skia-%SKIA_TAG%"
-set "SKIA_LIBRARY_DIR=%SKIA_DIR%\out\Release-x64"
-set "SKIA_LIBRARY=%SKIA_LIBRARY_DIR%\skia.lib"
-set "SKIA_ZIP=%INSTALL_TEMP%\Skia-Windows-Release-x64.zip"
-set "ASEPRITE_SKIA_ZIP=%SKIA_ZIP%"
-set "ASEPRITE_SKIA_DIR=%SKIA_DIR%"
-
-if not exist "%SKIA_LIBRARY%" (
-	if not exist "%SKIA_DIR%" mkdir "%SKIA_DIR%"
-	if errorlevel 1 (
-		echo Could not create Skia folder: %SKIA_DIR%
-		goto :failed
-	)
-	curl.exe --fail --location --retry 3 --output "%SKIA_ZIP%" "https://github.com/aseprite/skia/releases/download/%SKIA_TAG%/Skia-Windows-Release-x64.zip"
-	if errorlevel 1 (
-		echo Could not download Skia release %SKIA_TAG%.
-		goto :failed
-	)
-	powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { Expand-Archive -LiteralPath $env:ASEPRITE_SKIA_ZIP -DestinationPath $env:ASEPRITE_SKIA_DIR -Force -ErrorAction Stop } catch { Write-Error $_; exit 1 }"
-	if errorlevel 1 (
-		echo Could not extract Skia.
-		goto :failed
-	)
-)
-if not exist "%SKIA_LIBRARY%" (
-	echo Skia was extracted, but the required library is missing: %SKIA_LIBRARY%
-	goto :failed
-)
-echo Using Skia %SKIA_TAG% from %SKIA_DIR%.
-
-echo.
-echo [5/7] Preparing the build folder...
-if exist "%ASEPRITE_BUILD%\CMakeCache.txt" (
-	findstr.exe /x /c:"CMAKE_GENERATOR:INTERNAL=Ninja" "%ASEPRITE_BUILD%\CMakeCache.txt" >nul
-	if errorlevel 1 (
-		echo The existing build folder was configured with a generator other than Ninja.
-		echo Rename %ASEPRITE_BUILD% and run this installer again. Existing files were left untouched.
-		goto :failed
-	)
-)
-if not exist "%ASEPRITE_BUILD%" mkdir "%ASEPRITE_BUILD%"
-if errorlevel 1 (
-	echo Could not create build folder: %ASEPRITE_BUILD%
-	goto :failed
-)
-
-echo.
-echo [6/7] Configuring and building Aseprite. This can take a while...
-cmake -S "%ASEPRITE_ROOT%" -B "%ASEPRITE_BUILD%" -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DLAF_BACKEND=skia "-DSKIA_DIR=%SKIA_DIR%" "-DSKIA_LIBRARY_DIR=%SKIA_LIBRARY_DIR%" "-DSKIA_LIBRARY=%SKIA_LIBRARY%"
-if errorlevel 1 (
-	echo CMake configuration failed.
-	goto :failed
-)
-
-ninja.exe -C "%ASEPRITE_BUILD%" aseprite
-if errorlevel 1 (
-	echo The Aseprite build failed. Review the compiler output above.
-	goto :failed
-)
-
-echo.
-echo [7/7] Verifying Aseprite and saving PATH settings...
-if not exist "%ASEPRITE_EXE%" (
-	echo The build finished, but %ASEPRITE_EXE% was not found.
-	goto :failed
-)
-set "PATH=%ASEPRITE_BIN%;%NINJA_DIR%;%PATH%"
-where.exe aseprite >nul 2>&1
-if errorlevel 1 (
-	echo Aseprite was built, but the aseprite command could not be resolved from PATH.
-	goto :failed
-)
-aseprite --version
-if errorlevel 1 (
-	echo Aseprite.exe exists but could not run its version check.
-	goto :failed
-)
-
-set "ASEPRITE_PATH_ENTRIES=%NINJA_DIR%;%ASEPRITE_BIN%;%GIT_BIN_DIR%;%CMAKE_BIN_DIR%"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { $entries = @($env:ASEPRITE_PATH_ENTRIES -split ';' | Where-Object { $_ }); $userPath = [Environment]::GetEnvironmentVariable('Path', 'User'); if ($null -eq $userPath) { $userPath = '' }; $otherPaths = @(); foreach ($current in ($userPath -split ';')) { $current = $current.Trim(); if (-not $current) { continue }; $alreadyAdded = $false; foreach ($entry in $entries) { if ($current.TrimEnd('\') -ieq $entry.TrimEnd('\')) { $alreadyAdded = $true; break } }; if (-not $alreadyAdded) { $otherPaths += $current } }; $userPath = (@($entries + $otherPaths) -join ';'); [Environment]::SetEnvironmentVariable('Path', $userPath, 'User') } catch { Write-Error $_; exit 1 }"
-if errorlevel 1 (
-	echo Aseprite built successfully, but saving the user PATH failed.
-	echo Add these folders to your user PATH manually: %NINJA_DIR% and %ASEPRITE_BIN%
-	goto :failed
-)
-
-echo.
-echo Aseprite setup finished successfully.
-echo Executable: %ASEPRITE_EXE%
-echo Ninja and Aseprite were added to your user PATH.
-echo Open a new terminal window before using the updated PATH.
-echo.
-rmdir /s /q "%INSTALL_TEMP%" >nul 2>&1
-pause
-exit /b 0
-
-:find_visual_studio
-set "VS_INSTALL="
-if not exist "%VSWHERE%" exit /b 1
-set "ASEPRITE_VSWHERE=%VSWHERE%"
-set "VS_RESULT=%INSTALL_TEMP%\vs-install-path.txt"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$vswhere = $env:ASEPRITE_VSWHERE; $path = & $vswhere -latest -products Microsoft.VisualStudio.Product.Community -version '[17.0,18.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.Windows11SDK.26100 -property installationPath; if ($path) { $path | Select-Object -First 1 }" > "%VS_RESULT%"
-if errorlevel 1 exit /b 1
-if exist "%VS_RESULT%" set /p "VS_INSTALL="<"%VS_RESULT%"
-exit /b 0
-
-:find_any_visual_studio
-set "VS_EXISTING_INSTALL="
-if not exist "%VSWHERE%" exit /b 0
-set "ASEPRITE_VSWHERE=%VSWHERE%"
-set "VS_RESULT=%INSTALL_TEMP%\vs-install-path.txt"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$vswhere = $env:ASEPRITE_VSWHERE; $path = & $vswhere -latest -products Microsoft.VisualStudio.Product.Community -version '[17.0,18.0)' -property installationPath; if ($path) { $path | Select-Object -First 1 }" > "%VS_RESULT%"
-if errorlevel 1 exit /b 1
-if exist "%VS_RESULT%" set /p "VS_EXISTING_INSTALL="<"%VS_RESULT%"
-exit /b 0
-
-:reboot_required
-echo Visual Studio setup requires a restart before Aseprite can be built.
-echo Restart Windows, then run this installer again.
-pause
-exit /b 1
-
-:failed
-echo.
-echo Aseprite setup did not finish. Fix the issue shown above and run this file again.
-pause
-exit /b 1
+    Write-Host '[6/6] Verifying and saving PATH...'
+    $bin = Join-Path $build 'bin'
+    $exe = Join-Path $bin 'aseprite.exe'
+    if (-not (Test-Path -LiteralPath $exe)) { throw "Build finished but $exe was not found." }
+    Test-AsepriteExecutable $exe
+    Add-UserPath @($bin, (Split-Path $ninja), (Split-Path $git), (Split-Path $cmake))
+    Write-Host "Aseprite is ready at $exe"
+    Write-Host 'Open a new terminal and run aseprite.'
+} catch {
+    Write-Host "Installation failed: $($_.Exception.Message)" -ForegroundColor Red
+    if ($env:ASEPRITE_ELEVATED -eq '1') { Read-Host 'Press Enter to close this window' | Out-Null }
+    exit 1
+} finally {
+    if ($temp -and (Test-Path -LiteralPath $temp)) {
+        Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+exit 0
