@@ -22,7 +22,7 @@ export class HttpServer {
 			let role = RoleEnum.UNSECURE
 
 			// client sends a "null" string if token not present
-			if req.headers["token"] != "null" {
+			if req.headers["token"] && req.headers["token"] != "null" {
 				try {
 					decoded = await ShaToken.decode(req.headers["token"])
 					userId = decoded.internal.userId

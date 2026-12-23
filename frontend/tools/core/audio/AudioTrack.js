@@ -23,6 +23,10 @@ export class AudioTrack {
 		return rms == 0 ? -Infinity : 20 * Math.log10(rms)
 	}
 
+	get input() {
+		return this.inputGain
+	}
+
 	get gain() {
 		return this.inputGain.gain.value
 	}
