@@ -4,6 +4,7 @@ cd
 
 set -e  # Exit on any error
 
+sudo apt update -y
 sudo apt install g++ clang libc++-dev libc++abi-dev cmake ninja-build libx11-dev libxcursor-dev libxi-dev libgl1-mesa-dev libfontconfig1-dev curl nano -y
 
 sudo apt install libxrandr-dev -y
@@ -17,9 +18,19 @@ mkdir -p ~/src/ase
 cd ~/src/ase
 
 
-# make sure the version is correct. you might need to look closely
-# https://github.com/aseprite/aseprite/releases
-aseprite_version="v1.3.18.1"
+# Read the latest stable release tag from GitHub's releases API.
+aseprite_version=$(curl -fsSL https://api.github.com/repos/aseprite/aseprite/releases/latest \
+  | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' \
+  | head -n 1)
+if [ -z "$aseprite_version" ]; then
+  echo "Could not determine the latest Aseprite release version from GitHub." >&2
+  exit 1
+fi
+if [[ ! "$aseprite_version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+  echo "GitHub returned an unexpected Aseprite release version: ${aseprite_version}" >&2
+  exit 1
+fi
+echo "Installing Aseprite ${aseprite_version}"
 
 curl -LO "https://github.com/aseprite/aseprite/releases/download/${aseprite_version}/Aseprite-${aseprite_version}-Source.zip"
 
