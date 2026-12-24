@@ -1,10 +1,12 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { Paths } from "../Paths.js"
 import { Xml } from "./Xml.js"
 
-const repoDirectory = path.dirname(fileURLToPath(import.meta.url))
-const projectsDirectory = path.join(repoDirectory, "ableton")
+const abletonDirectory = path.dirname(fileURLToPath(import.meta.url))
+const repoDirectory = path.dirname(abletonDirectory)
+const projectsDirectory = path.join(repoDirectory, Paths.abletonProjectFolder)
 const outputXml = true
 const audioExtension = "wav"
 
@@ -69,7 +71,7 @@ export const AbletonParser = (() => {
 						: filename.slice(exportedPrefix.length, -(`.${audioExtension}`).length)
 					const sourcePath = path.join(exportedDirectory, filename)
 
-					const audioPath = `/ableton/${projectName}/${filename}`
+					const audioPath = `/ableton/projects/${projectName}/${filename}`
 					const distPath = path.join(repoDirectory, "dist", audioPath.slice(1))
 					fs.mkdirSync(path.dirname(distPath), { recursive: true })
 					fs.copyFileSync(sourcePath, distPath)

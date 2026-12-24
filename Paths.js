@@ -1,6 +1,7 @@
 export class Paths {
 	static frontendFolder = "frontend"
-	static abletonProjectFolder = "ableton"
+	static abletonFolder = "ableton"
+	static abletonProjectFolder = "ableton/projects"
 	static backendFolder = "backend"
 	static sharedFolder = "shared"
 	static devFolder = "dev"

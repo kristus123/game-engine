@@ -1,4 +1,5 @@
 export class HlsBroadcast {
+
 	static session = null
 	static pending = Promise.resolve()
 
@@ -90,10 +91,13 @@ export class HlsBroadcast {
 		if sequence != session.sequence + 1 || buffer.length == 0 {
 			return { accepted: false, expired: false }
 		}
+
 		await Ffmpeg.write(buffer)
+
 		session.sequence = sequence
 		session.hasMedia = true
 		session.lastMediaAt = Date.now()
+
 		return { accepted: true }
 	}
 

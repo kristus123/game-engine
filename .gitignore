@@ -32,4 +32,4 @@ Secrets.js
 
 # Keep source WAVs ignored, but track WAV stems exported for Ableton playback.
 *.wav
-!ableton/*/exported/*.wav
+!ableton/projects/*/exported/*.wav

@@ -49,7 +49,7 @@ git clone https://github.com/kristus123/game-engine
 You also need to set up your ssh key
 
 ```bash
-ssh-keygen -t ed25519 -C "your email"
+ssh-keygen -t ed25519 -C "todo replace with your email"
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 clip < ~/.ssh/id_ed25519.pub
@@ -64,4 +64,3 @@ Now you can follow the readme as usual
 ## Find the path of the project inside the windows file explorer
 
 use `explorer.exe .` to open the path of the file, you can then use the editor of your choice.
-If you are using vsCode, it is recommended to download the wsl extension, which makes it seamless to work within wsl.

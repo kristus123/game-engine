@@ -102,7 +102,7 @@ async function processRebuilds() {
 				const frontendChanged = changes.some(([file]) =>
 					file.startsWith("frontend/")
 					|| file.startsWith("shared/")
-					|| file.startsWith(Paths.abletonProjectFolder + "/"))
+					|| file.startsWith(Paths.abletonFolder + "/"))
 				const backendChanged = changes.some(([file]) => file.startsWith("backend/") || file.startsWith("shared/"))
 
 				if (frontendChanged) {
@@ -149,7 +149,7 @@ async function processRebuilds() {
 	}
 }
 
-stopFileWatcher = FileWatcher([Paths.sharedFolder, Paths.frontendFolder, Paths.backendFolder, Paths.abletonProjectFolder], [".js", ".mjs", ".aseprite", ".html", ".css", ".md", ".als", ".mp3", ".wav"], {
+stopFileWatcher = FileWatcher([Paths.sharedFolder, Paths.frontendFolder, Paths.backendFolder, Paths.abletonFolder], [".js", ".mjs", ".aseprite", ".html", ".css", ".md", ".als", ".mp3", ".wav"], {
 	onAdd: (path) => {
 		scheduleRebuild(path, "add")
 	},

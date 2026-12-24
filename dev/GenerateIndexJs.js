@@ -1,5 +1,5 @@
 import { Files, Paths, Markdown } from "#root/AllImports.js"
-import { AbletonParser } from "#root/AbletonParser.js"
+import { AbletonParser } from "#root/ableton/AbletonParser.js"
 
 export function GenerateIndexJs() {
 	const ableton = AbletonParser.prepareAssets()
