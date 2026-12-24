@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import Xml from "./Xml.js"
+import { Xml } from "./Xml.js"
 
 const repoDirectory = path.dirname(fileURLToPath(import.meta.url))
 const projectsDirectory = path.join(repoDirectory, "ableton")

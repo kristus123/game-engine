@@ -1,26 +1,27 @@
 import fs from "node:fs"
 import zlib from "node:zlib"
 
-const Xml = (() => {
-	function parseAls(filePath, outputPath = null) {
+export class Xml {
+
+	static parseAls(filePath, outputPath = null) {
 		const compressedFile = fs.readFileSync(filePath)
 		const xml = zlib.gunzipSync(compressedFile).toString("utf8")
 		if (outputPath) {
 			fs.writeFileSync(outputPath, xml)
 		}
-		return addSearchMethods(parse(xml))
+		return Xml.addSearchMethods(Xml.parse(xml))
 	}
 
-	function addSearchMethods(node) {
-		node.findAll = name => findAll(node, name)
-		node.find = name => find(node, name)
+	static addSearchMethods(node) {
+		node.findAll = name => Xml.findAll(node, name)
+		node.find = name => Xml.find(node, name)
 		for (const child of node.children || []) {
-			addSearchMethods(child)
+			Xml.addSearchMethods(child)
 		}
 		return node
 	}
 
-	function parse(xml) {
+	static parse(xml) {
 		const root = { name: null, attributes: {}, children: [] }
 		const stack = [root]
 
@@ -75,7 +76,7 @@ const Xml = (() => {
 		return root.children[0]
 	}
 
-	function findAll(node, name, result = []) {
+	static findAll(node, name, result = []) {
 		if (!node) {
 			return result
 		}
@@ -84,17 +85,13 @@ const Xml = (() => {
 		}
 
 		for (const child of node.children || []) {
-			findAll(child, name, result)
+			Xml.findAll(child, name, result)
 		}
 
 		return result
 	}
 
-	function find(node, name) {
-		return findAll(node, name)[0] || null
+	static find(node, name) {
+		return Xml.findAll(node, name)[0] || null
 	}
-
-	return { parseAls }
-})()
-
-export default Xml
+}
