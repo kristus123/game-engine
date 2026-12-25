@@ -2,7 +2,7 @@
 
 ## Watch and generation
 
-`npm run dev` and `npm start` run `watch.js`. The watcher generates `AllImports.js`, validates filenames, rebuilds `dist/`, exports Aseprite assets, prepares the external bundle, and generates/starts the backend. Source changes are polled and grouped before rebuilding. It calls `Swoo.killPorts()` first, which force-kills listeners on ports 3000 and 5050; account for that before starting it. Ctrl-C stops its children and servers.
+`npm run dev` and `npm start` run `watch.js`. The watcher generates `AllImports.js`, validates filenames, rebuilds `dist/`, exports Aseprite assets, prepares the external bundle, and generates/starts the backend. Source changes are polled and grouped before rebuilding. It calls `Swoo.KillPorts()` first, which force-kills listeners on ports 3000 and 5050; account for that before starting it. Ctrl-C stops its children and servers.
 
 `node dev/GenerateFrontend.js PRODUCTION` generates production browser output. `node start.js PRODUCTION` generates and starts the backend; `start.js` does not serve the frontend. Inspect deployment scripts before running them. They may publish externally, contact a host, or change a production machine.
 

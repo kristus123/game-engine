@@ -17,7 +17,7 @@ const {
 	ServeDist,
 } = await import("#root/AllImports.js")
 
-Swoo.killPorts()
+Swoo.KillPorts()
 
 AssertUniqueFileNames()
 AssertNoReservedKeywordsUsedInFileNames()

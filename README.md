@@ -82,3 +82,28 @@ If you have nginx on 80/443, though, use:
 sudo ufw allow ssh
 sudo ufw allow from 173.245.48.0/20 to any port 80 proto tcp
 sudo ufw allow from 173.245.48.0/20 to any port 443 proto tcp
+||
+
+
+
+save for later
+
+#!/bin/bash
+
+set -e
+
+ssh kristian@krispetter.duckdns.org "
+
+cd game-engine/
+
+git checkout master
+git pull
+
+npm install
+
+kill $(cat game_engine.pid) || true
+
+git pull
+npm install
+
+nohup node start.js > app.log 2>&1 & echo $! > game_engine.pid

@@ -48,5 +48,5 @@ netlify login
 When you want to deply, run:
 
 ```js
-./deploy_dist_to_netlify.sh
+node scripts/DeployToNetlify.js
 ```

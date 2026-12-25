@@ -84,7 +84,7 @@ Font.use("VT323")
 
 
 // CanvasGame()
-await Page.start("streamer-page")
+await Page.start("viewer-page")
 
 
 // switch Netlify.name {

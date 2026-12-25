@@ -1,5 +1,5 @@
 ```
-node test.js
+node capacitor/setup.js
 ```
 
 winget install EclipseAdoptium.Temurin.17.JDK
@@ -12,8 +12,8 @@ In android/app/src/main/AndroidManifest.xml:
 <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
 ```
 
-copy files to android dist:
+To copy a newly built `dist/` into the existing Android project, run from the repository root:
 
 ```
-xcopy /E /I /Y dist capacitor_setup\android\app\src\main\assets\public
+capacitor/scripts/copy_dist_to_android.bat
 ```
