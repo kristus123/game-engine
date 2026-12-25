@@ -12,8 +12,16 @@
 
 export class Ffmpeg {
 
-	static async start(mimeType, userId, revision) {
-		if this.p {
+	static get active() {
+		return this.p != null
+	}
+
+	static get running() {
+		return this.p?.running == true
+	}
+
+	static async start(mimeType, outputDirectory, onExit) {
+		if this.active {
 			throw new Error("already running")
 		}
 		if mimeType != "webm" {
@@ -82,15 +90,16 @@ export class Ffmpeg {
 			"-sc_threshold",
 			"0",
 			"-hls_flags",
-			"delete_segments+independent_segments+program_date_time",
+			"independent_segments+program_date_time",
 			"-hls_segment_type",
 			"mpegts",
 
 			"-hls_segment_filename",
-			`public_folder/hls/${userId}-${revision}-%d.ts`,
-			"public_folder/hls/output.m3u8"
+			`${outputDirectory}/segment-%d.ts`,
+			`${outputDirectory}/output.m3u8`
 		])
 
+		this.p.onExit(onExit)
 		await this.p.waitForSpawn()
 	}
 

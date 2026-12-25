@@ -18,6 +18,9 @@ export function GenerateFrontend(env) {
 	AssertUniqueFileNames()
 
 	Files.copyFolder("frontend/", "dist/") // todo use Paths.js
+	for (const guide of Files.at("dist/").filter(f => f.endsWith("/AGENTS.md"))) {
+		Files.deleteFile(guide)
+	}
 	if (env == "DEVELOPMENT") {
 		Files.copyFile("Secrets.js", "dist/Secrets.js")
 	}
@@ -28,7 +31,7 @@ export function GenerateFrontend(env) {
 	Transpiler(env, jsFiles)
 
 	const names = Files.at(Paths.frontendFolder)
-		.filter(f => f.endsWith(".html") || f.endsWith(".md"))
+		.filter(f => (f.endsWith(".html") || f.endsWith(".md")) && !f.endsWith("/AGENTS.md"))
 		.map(f => f.split("/").pop().replace(/\.html$/, "").replace(/\.md$/, ""))
 
 	const seen = new Set()

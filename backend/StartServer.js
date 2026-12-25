@@ -6,7 +6,7 @@ async function shutdownBackend(signal) {
 	console.log(`Shutting down backend (${signal})`)
 	const stopSteps = [
 		["FFmpeg", async function stopFfmpeg() {
-			if Ffmpeg.p {
+			if Ffmpeg.active {
 				await Ffmpeg.stop()
 			}
 		}],

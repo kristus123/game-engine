@@ -66,10 +66,12 @@ function broadcastFixture() {
 		Ffmpeg,
 		Files: { createFolder: () => {}, deleteFolder: () => {} },
 		HlsOutput: {
+			createArchive: () => ({ archiveDirectory: "public_folder/streams/test", archivePath: "public_folder/streams/test/archive.mp4" }),
+			archive: async () => "/public_folder/streams/test/archive.mp4",
 			create: () => ({ outputDirectory: "public_folder/hls/test", playlistPath: "/public_folder/hls/test/output.m3u8" }),
 			hasAvailableSegment: () => true,
 		},
-		Config: { streamStallMs: 8_000, streamReconnectMs: 52_000 },
+		Config: { streamStallMs: 8_000, streamReconnectMs: 3_600_000 },
 		Date: FakeDate,
 	})
 	const identity = { revision: 1, userId: "22222222-2222-2222-2222-222222222222", mimeType: "webm" }
@@ -79,15 +81,15 @@ function broadcastFixture() {
 	}, counts: () => ({ starts, stops, writes }) }
 }
 
-test("missing media shows reconnecting after detection, then expires at 52 seconds without a viewer", async () => {
+test("missing media shows reconnecting after detection, then expires after the one-hour reconnect window without a viewer", async () => {
 	const f = broadcastFixture()
 	await f.Broadcast.start(f.identity)
 	await f.write()
 	assert.equal(f.Broadcast.status().state, "live")
 	f.advance(8_000)
 	assert.equal(f.Broadcast.status().state, "reconnecting")
-	assert.equal(f.Broadcast.status().remainingMs, 52_000)
-	f.advance(51_999)
+	assert.equal(f.Broadcast.status().remainingMs, 3_600_000)
+	f.advance(3_599_999)
 	await f.Broadcast.expire()
 	assert.equal(f.Broadcast.status().state, "reconnecting")
 	f.advance(1)
@@ -104,12 +106,12 @@ test("media recovery renews the deadline; repeated start requests and duplicate 
 	f.advance(20_000)
 	await f.Broadcast.start(f.identity)
 	await f.write()
-	assert.equal(f.Broadcast.status().remainingMs, 40_000)
+	assert.equal(f.Broadcast.status().remainingMs, 3_588_000)
 	assert.equal(f.counts().starts, 1)
 	assert.equal(f.counts().writes, 1)
 	await f.write(1)
 	assert.equal(f.Broadcast.status().state, "live")
-	assert.equal(f.Broadcast.status().remainingMs, 60_000)
+	assert.equal(f.Broadcast.status().remainingMs, 3_608_000)
 })
 
 test("resuming starts a new encoder and rejects stale uploads, gaps, and another broadcaster", async () => {
@@ -136,7 +138,7 @@ test("encoder death enters reconnecting and a late upload cannot revive an expir
 	f.Ffmpeg.p.p.exitCode = 1
 	f.Ffmpeg.p.p.emit("exit")
 	assert.equal(f.Broadcast.status().state, "reconnecting")
-	f.advance(52_000)
+	f.advance(3_600_000)
 	assert.equal((await f.write(1)).expired, true)
 	assert.equal(f.Broadcast.status().state, "offline")
 })

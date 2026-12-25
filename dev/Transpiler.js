@@ -5,7 +5,7 @@ export function Transpiler(ENVIRONMENT, jsFiles) {
 		throw new Error("you need to include environment when calling Transpiler.js")
 	}
 
-	const sharedFiles = Files.at(Paths.sharedFolder)
+	const sharedFiles = Files.at(Paths.sharedFolder).filter(f => !f.endsWith("/AGENTS.md"))
 
 	for (const jsFilePath of jsFiles) {
 		let fileContent = TranspileContent(jsFilePath, Files.read(jsFilePath), jsFiles)

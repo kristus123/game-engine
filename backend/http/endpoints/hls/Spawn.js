@@ -50,6 +50,14 @@ export class Spawn {
 		return this.p.pid
 	}
 
+	get running() {
+		return this.p.exitCode == null && this.p.signalCode == null
+	}
+
+	onExit(callback) {
+		this.p.once("exit", callback)
+	}
+
 	waitForSpawn() {
 		return new Promise((resolve, reject) => {
 			this.p.once("spawn", () => {

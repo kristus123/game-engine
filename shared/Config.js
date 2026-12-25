@@ -52,7 +52,7 @@ export class Config {
 	}
 
 	static streamStallMs = 8_000
-	static streamReconnectMs = 52_000
+	static streamReconnectMs = 3_600_000
 
 	static get hlsTime() {
 		return 2
@@ -61,4 +61,5 @@ export class Config {
 	static get hlsListSize() {
 		return 60
 	}
+
 }

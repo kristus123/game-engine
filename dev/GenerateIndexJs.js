@@ -28,6 +28,7 @@ export function GenerateIndexJs() {
 		})
 
 	const htmlContents = Files.at(Paths.frontendFolder) // rename to htmlTemplates
+		.filter(f => !f.endsWith("/AGENTS.md"))
 		.filter(f => !f.includes("index.html"))
 		.filter(f => !f.includes("-"))
 		.filter(f => f.endsWith(".html") || f.endsWith(".md"))

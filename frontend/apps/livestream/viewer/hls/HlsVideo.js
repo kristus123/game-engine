@@ -1,7 +1,6 @@
 export class HlsVideo {
 	constructor(callbacks = {}) {
 		this.callbacks = callbacks
-		this.source = `${Config.httpUrl}/public_folder/hls/output.m3u8`
 
 		this.video = H.hlsVideo({
 			autoplay: true,
@@ -14,13 +13,13 @@ export class HlsVideo {
 		})
 	}
 
-	connect(playbackId) {
+	connect(playbackId, playlistPath) {
 		if this.connected && this.playbackId == playbackId {
 			return
 		}
 		this.disconnect()
 		this.playbackId = playbackId
-		const source = `${this.source}?broadcast=${playbackId}`
+		const source = `${Config.httpUrl}${playlistPath}?broadcast=${playbackId}`
 		this.callbacks.onConnecting?.()
 		const play = () => {
 			const generation = HlsJs.generation

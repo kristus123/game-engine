@@ -27,7 +27,7 @@ export function AssertUniqueFileNames() {
 		...Files.at(Paths.backendFolder),
 		...Files.at(Paths.frontendFolder),
 		...Files.at(Paths.sharedFolder),
-	].filter(f => !f.endsWith(".DS_Store")) // macOS creates this file in every opened folder.
+	].filter(f => !f.endsWith(".DS_Store") && !f.endsWith("/AGENTS.md")) // Ignore OS metadata and scoped agent guides.
 
 	// check JS files by base name (required by AllImports.js)
 	const jsBaseNames = allFiles
