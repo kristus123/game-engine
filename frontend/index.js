@@ -53,19 +53,14 @@ await Promise.all([
 	Retry(100, async i => {
 		loadingText.content = i + " attempts at setting up token and socket connection"
 
-		if Env.dev {
-			await Promise.all([
-				Network.httpCheck(),
-				Token.init(),
-			])
+		await Promise.all([
+			Network.httpCheck(),
+			Token.init(),
+		])
 
-			if Env.prod {
-				Log.sendConsoleToServer()
-			}
+		Log.sendConsoleToServer()
 
-
-			return SocketClient.connect()
-		}
+		return SocketClient.connect()
 	}),
 
 	// these are MainCanvas and CanvasGame assets

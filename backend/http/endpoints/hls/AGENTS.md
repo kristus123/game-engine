@@ -6,4 +6,6 @@ The browser uploads WebM chunks with revision and sequence values. Commit comple
 
 Live HLS playlists keep the rolling `Config.hlsListSize` (60) entries. Do not use FFmpeg's `delete_segments` flag: the playlist rolls while old segment files remain available for archive assembly. On explicit stop or lease expiry, concatenate the session's retained MPEG-TS parts into one MP4 at `public_folder/streams/YYYY/MM/DD/<userId>-<startedAt>.mp4`, then remove temporary HLS parts. Date folders use `LocalDate` and UTC. Do not clear the HLS or stream roots at backend startup; completed archives must survive restarts.
 
+Serve every live `.m3u8` response with `Cache-Control: no-store`, and give each viewer connection a unique playlist query parameter. The playlist changes in place; a cached copy strands viewers at its old final segment and causes low-buffer stalls. The unique query also bypasses a stale browser entry that was cached before the no-store header was added.
+
 `node dev/tests/HlsEncodingChecks.js` checks encoder output. `node dev/tests/HlsArchiveChecks.js` runs a two-part FFmpeg fixture through the actual archive helper and probes the resulting MP4. `node dev/tests/LivestreamChecks.js` covers stream lease/revision behavior alongside browser fixtures.

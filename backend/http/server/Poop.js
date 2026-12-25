@@ -118,6 +118,9 @@ export class Poop {
 				"Accept-Ranges": "bytes",
 				"Content-Type": ContentType.fromFile(routeName),
 			}
+			if (path.extname(routeName).toLowerCase() == ".m3u8") {
+				headers["Cache-Control"] = "no-store"
+			}
 			let statusCode = 200
 			let streamOptions = {}
 			const range = req.headers.range

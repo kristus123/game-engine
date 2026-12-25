@@ -19,7 +19,11 @@ export class HlsVideo {
 		}
 		this.disconnect()
 		this.playbackId = playbackId
-		const source = `${Config.httpUrl}${playlistPath}?broadcast=${playbackId}`
+		const sourceUrl = new URL(playlistPath, Config.httpUrl)
+		sourceUrl.searchParams.set("broadcast", playbackId)
+		// An old cached playlist can survive a new no-store response header.
+		sourceUrl.searchParams.set("viewer", `${Date.now()}-${Math.random().toString(36).slice(2)}`)
+		const source = sourceUrl.href
 		this.callbacks.onConnecting?.()
 		const play = () => {
 			const generation = HlsJs.generation

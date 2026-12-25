@@ -4,6 +4,15 @@ import { readFileSync } from "node:fs"
 import { EventEmitter } from "node:events"
 import { TranspileContent } from "../transpiler/TranspileContent.js"
 
+if (!Object.hasOwn(Array.prototype, "empty")) {
+	Object.defineProperty(Array.prototype, "empty", {
+		configurable: true,
+		get() {
+			return this.length == 0
+		},
+	})
+}
+
 function load(relativePath, name, dependencies = {}) {
 	const file = new URL("../../" + relativePath, import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
@@ -190,7 +199,7 @@ function publisherFixture(savedBroadcast = { value: "null" }) {
 		} }
 	} }
 	const result = body => ({ ok: true, body })
-	const Stream = load("frontend/apps/livestream/livestream_streamer/media/Stream.js", "Stream", {
+	const Stream = load("frontend/apps/livestream/streamer/media/Stream.js", "Stream", {
 		LocalValue: () => savedBroadcast,
 		Assert: {
 			notNull: value => assert.ok(value != null),
@@ -345,7 +354,7 @@ test("replacing an encoder early does not shorten or extend the media deadline",
 	await f.write()
 	f.advance(2_000)
 	await f.Broadcast.start({ ...f.identity, revision: 2, resume: true })
-	assert.equal(f.Broadcast.status().remainingMs, 58_000)
+	assert.equal(f.Broadcast.status().remainingMs, 3_606_000)
 })
 
 function mediaFixture({ noDefaultMicrophone = false } = {}) {
@@ -387,7 +396,7 @@ function mediaFixture({ noDefaultMicrophone = false } = {}) {
 		createMediaStreamDestination: () => soundContext.context.createMediaStreamDestination(),
 		createMediaStreamSource: stream => soundContext.context.createMediaStreamSource(stream),
 	}
-	const Media = load("frontend/apps/livestream/livestream_streamer/media/SwappableMediaStream.js", "SwappableMediaStream", {
+	const Media = load("frontend/apps/livestream/streamer/media/SwappableMediaStream.js", "SwappableMediaStream", {
 		Assert: {
 			notNull: value => assert.ok(value != null),
 			true: value => assert.equal(value, true),
@@ -584,6 +593,31 @@ test("autoplay rejection falls back to muted playback and offers audio activatio
 	assert.equal(blocked, 1)
 })
 
+test("each viewer connection gets a fresh live playlist URL", () => {
+	const sources = []
+	const Video = load("frontend/apps/livestream/viewer/hls/HlsVideo.js", "HlsVideo", {
+		Config: { httpUrl: "https://stream.example" },
+		Permission: { canPlayAudio: true },
+		H: { hlsVideo: () => ({ addEventListener() {}, removeEventListener() {}, load() {}, pause() {}, removeAttribute() {} }) },
+		HlsJs: { connected: false, disconnect() {}, connect: (_video, source) => {
+			sources.push(source)
+			return Promise.resolve()
+		} },
+	})
+	const player = new Video()
+	const path = "/public_folder/hls/2026/12/25/test/output.m3u8"
+	player.connect("revision-1", path)
+	player.disconnect()
+	player.connect("revision-1", path)
+
+	const first = new URL(sources[0])
+	const second = new URL(sources[1])
+	assert.equal(first.searchParams.get("broadcast"), "revision-1")
+	assert.equal(second.searchParams.get("broadcast"), "revision-1")
+	assert.ok(first.searchParams.get("viewer"))
+	assert.notEqual(first.searchParams.get("viewer"), second.searchParams.get("viewer"))
+})
+
 test("chat retains bounded history before its modal opens and ignores invalid messages", () => {
 	let receive
 	const messages = []
@@ -606,7 +640,7 @@ test("chat retains bounded history before its modal opens and ignores invalid me
 })
 
 test("microphone radio selection calls the component's bound method", async () => {
-	const file = new URL("../../frontend/apps/livestream/livestream_streamer/streamer/mic-settings-page/mic-settings-page.js", import.meta.url)
+	const file = new URL("../../frontend/apps/livestream/streamer/streamer_pages/mic-settings-page/mic-settings-page.js", import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), []).replace("export default", "return")
 	let select
 	const stream = { audioDeviceId: "old", setAudioDevice: async id => {

@@ -36,7 +36,7 @@ export class Stream {
 		}
 		try {
 			const saved = JSON.parse(this.savedBroadcast.value)
-			if saved?.userId == Token.userId && Number.isSafeInteger(saved.revision) && saved.revision >= 0 {
+			if saved && saved.userId == Token.userId && Number.isSafeInteger(saved.revision) && saved.revision >= 0 {
 				this.broadcast = saved
 			}
 		}
