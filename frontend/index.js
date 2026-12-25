@@ -79,23 +79,23 @@ Font.use("VT323")
 
 
 // CanvasGame()
-await Page.start("viewer-page")
+// await Page.start("viewer-page")
 
 
-// switch Netlify.name {
-// 	case "romskip-streamer" {
-// 		await Page.start("streamer-page")
-// 	}
-// 	case "romskip" {
-// 		await Page.start("viewer-page")
-// 	}
-// 	case "samisk-demo" {
-// 		await Page.start("start-page")
-// 	}
-// 	case "kristian-translate" {
-// 		await Page.start("translate-page")
-// 	}
-// 	default {
-// 		await Page.start("streamer-page")
-// 	}
-// }
+switch Netlify.name {
+	case "romskip-streamer" {
+		await Page.start("streamer-page")
+	}
+	case "romskip" {
+		await Page.start("viewer-page")
+	}
+	case "samisk-demo" {
+		await Page.start("start-page")
+	}
+	case "kristian-translate" {
+		await Page.start("translate-page")
+	}
+	default {
+		await Page.start("streamer-page")
+	}
+}
