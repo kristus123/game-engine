@@ -24,16 +24,32 @@ function load(relativePath, name, dependencies = {}) {
 
 function broadcastFixture() {
 	let now = 100_000
+	const FakeDate = class extends Date {
+		constructor(value = now) {
+			super(value)
+		}
+
+		static now() {
+			return now
+		}
+	}
 	let writes = 0
 	let starts = 0
 	let stops = 0
 	const Ffmpeg = {
 		p: null,
-		start: async () => {
+		get active() {
+			return this.p != null
+		},
+		get running() {
+			return this.p != null && this.p.p.exitCode == null && this.p.p.signalCode == null
+		},
+		start: async (_mimeType, _outputDirectory, onExit) => {
 			starts++
 			const p = new EventEmitter()
 			p.exitCode = null
 			p.signalCode = null
+			p.once("exit", onExit)
 			Ffmpeg.p = { p }
 		},
 		stop: async () => {
@@ -46,11 +62,15 @@ function broadcastFixture() {
 			writes++
 		},
 	}
-	const Broadcast = load("backend/http/endpoints/hls/HlsBroadcast.js", "HlsBroadcast", {
+	const Broadcast = load("backend/http/endpoints/hls/HlsStream.js", "HlsStream", {
 		Ffmpeg,
-		Files: { deleteFilesInFolder: () => {} },
+		Files: { createFolder: () => {}, deleteFolder: () => {} },
+		HlsOutput: {
+			create: () => ({ outputDirectory: "public_folder/hls/test", playlistPath: "/public_folder/hls/test/output.m3u8" }),
+			hasAvailableSegment: () => true,
+		},
 		Config: { streamStallMs: 8_000, streamReconnectMs: 52_000 },
-		Date: { now: () => now },
+		Date: FakeDate,
 	})
 	const identity = { revision: 1, userId: "22222222-2222-2222-2222-222222222222", mimeType: "webm" }
 	const write = (sequence = 0, ids = identity) => Broadcast.write({ ...ids, sequence }, Buffer.from("media"))
@@ -307,7 +327,7 @@ test("broadcast operations enforce the token user ID even with valid session ide
 })
 
 test("the viewer can be constructed when native HLS may be available", () => {
-	const Video = load("frontend/apps/livestream/livestream_viewer/HLS/HlsVideo.js", "HlsVideo", {
+	const Video = load("frontend/apps/livestream/viewer/hls/HlsVideo.js", "HlsVideo", {
 		HlsJs: { supported: false },
 		Assert: { notNull: value => assert.ok(value != null), true: value => assert.equal(value, true) },
 		Config: { httpUrl: "http://localhost:3000" },
@@ -546,7 +566,7 @@ test("autoplay rejection falls back to muted playback and offers audio activatio
 		},
 		pause() {}, load() {}, removeAttribute() {},
 	}
-	const Video = load("frontend/apps/livestream/livestream_viewer/HLS/HlsVideo.js", "HlsVideo", {
+	const Video = load("frontend/apps/livestream/viewer/hls/HlsVideo.js", "HlsVideo", {
 		Config: { httpUrl: "http://localhost:3000" },
 		Permission: { canPlayAudio: true },
 		H: { hlsVideo: () => video },
@@ -555,7 +575,7 @@ test("autoplay rejection falls back to muted playback and offers audio activatio
 		} },
 	})
 	const player = new Video({ onAudioBlocked: () => blocked++ })
-	player.connect("revision-1")
+	player.connect("revision-1", "/public_folder/hls/2026/12/24/test/output.m3u8")
 	await callbacks.onManifestParsed()
 	assert.equal(video.muted, true)
 	assert.equal(plays, 2)

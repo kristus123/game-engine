@@ -11,7 +11,8 @@ test("the HLS encoder produces 720p30 Baseline Level 3.1 with AAC and two-second
 	const folder = mkdtempSync(path.join(tmpdir(), "hls-encoding-"))
 	const root = fileURLToPath(new URL("../../", import.meta.url))
 	try {
-		mkdirSync(path.join(folder, "public_folder/hls"), { recursive: true })
+		const outputDirectory = "public_folder/hls/2026/12/24/test-user-1"
+		mkdirSync(path.join(folder, outputDirectory), { recursive: true })
 		mkdirSync(path.join(folder, "backend/http/endpoints/hls"), { recursive: true })
 		copyFileSync(path.join(root, "backend/http/endpoints/hls/std.rnnn"), path.join(folder, "backend/http/endpoints/hls/std.rnnn"))
 		const input = spawnSync("ffmpeg", [
@@ -53,23 +54,23 @@ test("the HLS encoder produces 720p30 Baseline Level 3.1 with AAC and two-second
 			(command, options) => {
 				assert.equal(command, "ffmpeg")
 				args = options
-				return { waitForSpawn: async () => {} }
+				return { waitForSpawn: async () => {}, onExit: () => {} }
 			}, { hlsTime: 2, hlsListSize: 60 },
 		)
-		await Encoder.start("webm", "test-user", 1)
+		await Encoder.start("webm", outputDirectory, () => {})
 		// Use a seekable fixture so the test can finish without live-pipe shutdown races.
 		writeFileSync(path.join(folder, "input.webm"), input.stdout)
 		args[args.indexOf("pipe:0")] = "input.webm"
 		const encoded = spawnSync("ffmpeg", args, { cwd: folder, timeout: 30_000, maxBuffer: 4 * 1024 * 1024 })
 		assert.equal(encoded.status, 0, encoded.stderr.toString())
 		assert.doesNotMatch(encoded.stderr.toString(), /level limit|VBV underflow/i)
-		const playlist = readFileSync(path.join(folder, "public_folder/hls/output.m3u8"), "utf8")
+		const playlist = readFileSync(path.join(folder, outputDirectory, "output.m3u8"), "utf8")
 		const durations = [...playlist.matchAll(/#EXTINF:([\d.]+)/g)].map(match => Number(match[1]))
 		assert.equal(durations.length, 3)
 		assert.ok(Math.abs(durations[0] - 2) < 0.05)
 		assert.ok(Math.abs(durations[1] - 2) < 0.05)
 		const firstSegment = playlist.split(/\r?\n/).find(line => line && !line.startsWith("#"))
-		const probe = spawnSync("ffprobe", ["-v", "error", "-show_streams", "-of", "json", path.join(folder, "public_folder/hls", firstSegment)], { timeout: 10_000 })
+		const probe = spawnSync("ffprobe", ["-v", "error", "-show_streams", "-of", "json", path.join(folder, outputDirectory, firstSegment)], { timeout: 10_000 })
 		assert.equal(probe.status, 0, probe.stderr.toString())
 		const streams = JSON.parse(probe.stdout).streams
 		const video = streams.find(stream => stream.codec_type == "video")
