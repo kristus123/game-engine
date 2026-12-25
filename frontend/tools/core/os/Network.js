@@ -19,21 +19,21 @@ export class Network {
 			this.markOnline()
 		}
 		catch (e) {
-			this.markOffline()
+			this.markOffline({ source: "http-check", name: e.name, message: e.message })
 			throw e
 		}
 	}
 
 	static {
 		SocketClient.onOnline(() => this.markOnline())
-		SocketClient.onOffline(() => this.markOffline())
+		SocketClient.onOffline(closeInfo => this.markOffline({ source: "websocket-close", ...closeInfo }))
 
 		window.addEventListener("online", () => {
 			this.httpCheck().catch(() => {})
 		})
 
 		window.addEventListener("offline", () => {
-			this.markOffline()
+			this.markOffline({ source: "browser-offline-event" })
 		})
 
 		setInterval(() => {
@@ -57,17 +57,16 @@ export class Network {
 		if this.offline {
 			console.log("online")
 			this.online = true
-			this._on.trigger({}) // maybe we should make it so that .trigger doesn't need any args
+			this._on.trigger()
 			this._change.trigger(true)
 		}
 	}
 
-	static markOffline() {
+	static markOffline(reason = {}) {
 		if this.online {
-			console.log("offline")
-			console.log(this._off)
+			console.warn("offline", reason)
 			this.online = false
-			this._off.trigger({}) // maybe we should make it so that .trigger doesn't need any args
+			this._off.trigger(reason)
 			this._change.trigger(false)
 		}
 	}

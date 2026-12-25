@@ -31,6 +31,17 @@ function load(relativePath, name, dependencies = {}) {
 	return new Function(...Object.keys(runtime), source.replace("export ", "") + `\nreturn ${name}`)(...Object.values(runtime))
 }
 
+const A = load("shared/assertions/A.js", "A")
+const Random = load("frontend/tools/utils/random/Random.js", "Random")
+const StrictIfCondition = {
+	validate(value) {
+		if (value != null && typeof value.then == "function") {
+			throw new Error("Don't put a promise in an if condition. use await!")
+		}
+		return Boolean(value)
+	},
+}
+
 function broadcastFixture() {
 	let now = 100_000
 	const FakeDate = class extends Date {
@@ -161,6 +172,17 @@ test("failed queued work rejects its caller while allowing later work", async ()
 	assert.equal(await queue.add(async () => 42), 42)
 })
 
+test("listeners provide an empty payload when triggered without arguments", () => {
+	const Listener = load("frontend/tools/network/multiplayer/socket/socket_client/Listener.js", "Listener")
+	const listener = new Listener()
+	let payload
+	listener.listen(value => payload = value)
+	listener.trigger()
+	assert.deepEqual(payload, {})
+	listener.trigger(null)
+	assert.equal(payload, null)
+})
+
 test("timeout loop starts automatically, supports initial stop and stops after an in-flight callback", async () => {
 	const loop = load("frontend/tools/utils/helpers/SetTimeoutLoop.js", "SetTimeoutLoop")
 	let calls = 0
@@ -200,6 +222,7 @@ function publisherFixture(savedBroadcast = { value: "null" }) {
 	} }
 	const result = body => ({ ok: true, body })
 	const Stream = load("frontend/apps/livestream/streamer/media/Stream.js", "Stream", {
+		IfCondition: StrictIfCondition,
 		LocalValue: () => savedBroadcast,
 		Assert: {
 			notNull: value => assert.ok(value != null),
@@ -295,6 +318,20 @@ test("stopping a rejected current session retains it for retry", async () => {
 	assert.equal(f.Stream.state, "stopping")
 })
 
+test("maintenance awaits a stop request already in flight", async () => {
+	const f = publisherFixture()
+	await f.Stream.start()
+	let resolveStop
+	f.stopReply(() => new Promise(resolve => resolveStop = resolve))
+	const stopping = f.Stream.stop()
+	await Promise.resolve()
+	assert.equal(typeof resolveStop, "function")
+	const maintaining = assert.doesNotReject(f.Stream.maintain())
+	resolveStop({ accepted: true })
+	await Promise.all([stopping, maintaining])
+	assert.equal(f.Stream.broadcast, null)
+})
+
 test("livestream uses the standard recorder bitrate", async () => {
 	const f = publisherFixture()
 	await f.Stream.start()
@@ -339,9 +376,13 @@ test("broadcast operations enforce the token user ID even with valid session ide
 
 test("the viewer can be constructed when native HLS may be available", () => {
 	const Video = load("frontend/apps/livestream/viewer/hls/HlsVideo.js", "HlsVideo", {
+		A,
+		Random,
 		HlsJs: { supported: false },
 		Assert: { notNull: value => assert.ok(value != null), true: value => assert.equal(value, true) },
 		Config: { httpUrl: "http://localhost:3000" },
+		LocalDate: { now: () => "2026-12-25" },
+		performance: { now: () => 0 },
 		Permission: { canPlayAudio: true },
 		H: { hlsVideo: () => ({ addEventListener() {}, removeAttribute() {}, load() {}, pause() {} }) },
 	})
@@ -578,7 +619,11 @@ test("autoplay rejection falls back to muted playback and offers audio activatio
 		pause() {}, load() {}, removeAttribute() {},
 	}
 	const Video = load("frontend/apps/livestream/viewer/hls/HlsVideo.js", "HlsVideo", {
+		A,
+		Random,
 		Config: { httpUrl: "http://localhost:3000" },
+		LocalDate: { now: () => "2026-12-25" },
+		performance: { now: () => 0 },
 		Permission: { canPlayAudio: true },
 		H: { hlsVideo: () => video },
 		HlsJs: { connected: false, disconnect() {}, connect: async (_video, _source, options) => {
@@ -596,7 +641,11 @@ test("autoplay rejection falls back to muted playback and offers audio activatio
 test("each viewer connection gets a fresh live playlist URL", () => {
 	const sources = []
 	const Video = load("frontend/apps/livestream/viewer/hls/HlsVideo.js", "HlsVideo", {
+		A,
+		Random,
 		Config: { httpUrl: "https://stream.example" },
+		LocalDate: { now: () => "2026-12-25" },
+		performance: { now: () => 0 },
 		Permission: { canPlayAudio: true },
 		H: { hlsVideo: () => ({ addEventListener() {}, removeEventListener() {}, load() {}, pause() {}, removeAttribute() {} }) },
 		HlsJs: { connected: false, disconnect() {}, connect: (_video, source) => {
@@ -616,6 +665,74 @@ test("each viewer connection gets a fresh live playlist URL", () => {
 	assert.equal(second.searchParams.get("broadcast"), "revision-1")
 	assert.ok(first.searchParams.get("viewer"))
 	assert.notEqual(first.searchParams.get("viewer"), second.searchParams.get("viewer"))
+})
+
+test("a stalled viewer reconnects to the same live playlist after ten seconds", () => {
+	let now = 1_000
+	let connected = false
+	let connectionCount = 0
+	const sources = []
+	const video = {
+		currentTime: 0,
+		paused: false,
+		muted: true,
+		addEventListener() {},
+		removeEventListener() {},
+		removeAttribute() {},
+		load() {},
+		pause() {},
+	}
+	const HlsJs = {
+		get connected() {
+			return connected
+		},
+		disconnect: () => {
+			connected = false
+		},
+		connect: (_video, source) => {
+			connected = true
+			connectionCount++
+			sources.push(source)
+			return Promise.resolve()
+		},
+	}
+	const Video = load("frontend/apps/livestream/viewer/hls/HlsVideo.js", "HlsVideo", {
+		A,
+		Random,
+		Config: { httpUrl: "https://stream.example" },
+		LocalDate: { now: () => "2026-12-25" },
+		performance: { now: () => now },
+		Permission: { canPlayAudio: true },
+		H: { hlsVideo: () => video },
+		HlsJs,
+	})
+	const player = new Video()
+	const path = "/public_folder/hls/2026/12/25/test/output.m3u8"
+	player.connect("broadcast-1", path)
+	assert.match(new URL(sources[0]).searchParams.get("viewer"), /^2026-12-25-/)
+
+	now += 5_000
+	video.currentTime = 1
+	assert.equal(player.checkPlayback({ online: true }), false)
+	now += 9_999
+	assert.equal(player.checkPlayback({ online: true }), false)
+	now++
+	assert.equal(player.checkPlayback({ online: true }), true)
+	assert.equal(connectionCount, 2)
+	assert.equal(player.playbackId, "broadcast-1")
+	assert.notEqual(new URL(sources[0]).searchParams.get("viewer"), new URL(sources[1]).searchParams.get("viewer"))
+
+	now += 20_000
+	assert.equal(player.checkPlayback({ online: false }), false)
+	assert.equal(connectionCount, 2)
+})
+
+test("A.finiteNumber accepts finite numbers only", () => {
+	assert.equal(A.finiteNumber(1), true)
+	assert.equal(A.finiteNumber(-1.5), true)
+	assert.equal(A.finiteNumber(Infinity), false)
+	assert.equal(A.finiteNumber(NaN), false)
+	assert.equal(A.finiteNumber("1"), false)
 })
 
 test("chat retains bounded history before its modal opens and ignores invalid messages", () => {

@@ -98,7 +98,7 @@ export class SocketClient {
 				this.onEveryConnect?.()
 				if !this._socketConnected {
 					this._socketConnected = true
-					this._onlineListeners.trigger({})
+					this._onlineListeners.trigger()
 				}
 
 				this.sendToServer("HOT_RELOAD_BACKEND_ID", {})
@@ -106,7 +106,7 @@ export class SocketClient {
 				resolve()
 			}
 
-			nextSocket.onclose = () => {
+			nextSocket.onclose = event => {
 				if this.webSocket != nextSocket {
 					return
 				}
@@ -115,7 +115,11 @@ export class SocketClient {
 				this._connectionPromise = null
 				if this._socketConnected {
 					this._socketConnected = false
-					this._offlineListeners.trigger({})
+					this._offlineListeners.trigger({
+						code: event.code,
+						reason: event.reason,
+						wasClean: event.wasClean,
+					})
 				}
 				reject(new Error("Failed to connect to socket server"))
 
@@ -132,7 +136,11 @@ export class SocketClient {
 					}
 				}, 1000)
 
-				console.error("Socket connection lost")
+				console.warn("Socket connection lost", {
+					code: event.code,
+					reason: event.reason,
+					wasClean: event.wasClean,
+				})
 			}
 
 			nextSocket.onmessage = e => {

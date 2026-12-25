@@ -44,7 +44,8 @@ export class HlsOutput {
 		const list = segments.map(segment => `file '${path.resolve(segment).replaceAll("'", "'\\''")}'`).join("\n")
 		fs.writeFileSync(listPath, list)
 		const process = Spawn("ffmpeg", [
-			"-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", listPath,
+			// Restore archive diagnostics by changing "quiet" to "verbose", "-nostats" to "-stats", and passing a stderr callback in Spawn's options.
+			"-y", "-loglevel", "quiet", "-nostats", "-f", "concat", "-safe", "0", "-i", listPath,
 			"-c", "copy", "-movflags", "+faststart", path.resolve(session.archivePath),
 		])
 		await process.waitForSpawn()

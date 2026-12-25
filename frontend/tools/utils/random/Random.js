@@ -57,4 +57,8 @@ export class Random {
 	static uuid() {
 	  return crypto.randomUUID().toString()
 	}
+
+	static string() {
+		return Math.random().toString(36).slice(2)
+	}
 }

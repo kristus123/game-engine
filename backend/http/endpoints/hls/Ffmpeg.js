@@ -30,8 +30,9 @@ export class Ffmpeg {
 
 		this.p = Spawn("ffmpeg", [
 			"-loglevel",
-			"verbose",
-			"-stats",
+			// Restore diagnostics by changing "quiet" to "verbose", "-nostats" to "-stats", and passing a stderr callback in Spawn's options.
+			"quiet",
+			"-nostats",
 
 			"-f",
 			"webm",

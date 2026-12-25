@@ -39,6 +39,7 @@ export default {
 				html.fields.status = status
 				if status.online {
 					html.fields.hlsVideo.connect(status.playbackId, status.playlistPath)
+					html.fields.hlsVideo.checkPlayback(status)
 					if html.fields.hlsVideo.ready {
 						html.statusMessage.content = ""
 					}

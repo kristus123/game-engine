@@ -2,27 +2,19 @@ import { spawn } from "child_process"
 
 export class Spawn {
 
-	constructor(command, args = []) {
-		console.log("Starting:", command, args.join(" "))
-
+	constructor(command, args = [], options = {}) {
 		this.p = spawn(command, args)
 
-		console.log("PID:", this.p.pid)
-
 		this.p.stdout.on("data", data => {
-			console.log(`[${command} stdout]`, data.toString().trim())
+			options.stdout?.(data)
 		})
 
 		this.p.stderr.on("data", data => {
-			console.log(`[${command} stderr]`, data.toString().trim())
+			options.stderr?.(data)
 		})
 
 		this.p.stdin.on("error", error => {
 			console.error(`[${command} stdin error]`, error)
-		})
-
-		this.p.stdin.on("close", () => {
-			console.log(`[${command}] stdin closed`)
 		})
 
 		this.p.on("error", error => {
@@ -30,7 +22,9 @@ export class Spawn {
 		})
 
 		this.p.on("close", (code, signal) => {
-			console.log(`[${command}] exited:`, { code, signal })
+			if (code != 0 || signal != null) {
+				console.error(`[${command}] exited unsuccessfully:`, { code, signal })
+			}
 		})
 	}
 
@@ -61,7 +55,6 @@ export class Spawn {
 	waitForSpawn() {
 		return new Promise((resolve, reject) => {
 			this.p.once("spawn", () => {
-				console.log("Spawned")
 				resolve()
 			})
 

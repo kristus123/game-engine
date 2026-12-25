@@ -15,7 +15,16 @@ function load(relativePath, name, dependencies) {
 	return new Function(...Object.keys(dependencies), `${source}\nreturn ${name}`)(...Object.values(dependencies))
 }
 
+const A = load("shared/assertions/A.js", "A", {
+	SuperClass: class {},
+	IfCondition: { validate: Boolean },
+	Assert: { notNull: value => assert.ok(value != null) },
+})
+
 function run(command, args, cwd) {
+	if (!A.string(cwd)) {
+		cwd = process.cwd()
+	}
 	const child = spawn(command, args, { cwd, stdio: "ignore" })
 	return {
 		waitForSpawn: () => new Promise((resolve, reject) => {

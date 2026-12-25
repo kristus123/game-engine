@@ -55,7 +55,7 @@ export async function StartServer(backendId) {
 
 	await SfuServer.start()
 
-	SocketServer.start(HttpServer.activeServer)
+	await SocketServer.start(HttpServer.activeServer)
 
 	SocketServer.on("HOT_RELOAD_BACKEND_ID", ({ client }) => {
 		SocketServer.sendToClient(client, {

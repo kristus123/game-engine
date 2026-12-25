@@ -4,7 +4,7 @@ export class Listener {
 		this.oneTimeListeners = []
 	}
 
-	trigger(args) {
+	trigger(args = {}) { // allow-null
 		this.listeners.forEach(l => l(args))
 
 		this.oneTimeListeners.forEach(l => {

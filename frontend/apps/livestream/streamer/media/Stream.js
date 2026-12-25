@@ -75,7 +75,7 @@ export class Stream {
 
 	static async start() {
 		this.init()
-		if this.recovering {
+		if this.recovering != null {
 			await this.recovering
 		}
 		if this.broadcast {
@@ -99,7 +99,7 @@ export class Stream {
 	}
 
 	static recover(resume) {
-		if this.recovering {
+		if this.recovering != null {
 			return this.recovering
 		}
 		this.recovering = this.startRecording(resume).finally(() => {
@@ -202,7 +202,7 @@ export class Stream {
 	}
 
 	static async finishStop() {
-		if this.finishingStop {
+		if this.finishingStop != null {
 			return this.finishingStop
 		}
 		this.finishingStop = this.finishStopRequest().finally(() => {
@@ -212,7 +212,7 @@ export class Stream {
 	}
 
 	static async finishStopRequest() {
-		if this.recovering {
+		if this.recovering != null {
 			await this.recovering
 		}
 		const broadcast = this.broadcast

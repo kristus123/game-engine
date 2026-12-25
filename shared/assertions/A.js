@@ -21,6 +21,10 @@ export class A {
 		}
 	}
 
+	static finiteNumber(arg) { // allow-null
+		return Number.isFinite(arg)
+	}
+
 	static method(arg) { // allow-null
 		return typeof arg == "function"
 	}

@@ -5,6 +5,7 @@ export class SocketServer {
 	static {
 		this.actions = {}
 		this.server = null
+		this.heartbeatTimer = null
 
 		this.on("USER_TO_USER", ({ userId, data, metaHeaders }) => {
 
@@ -28,9 +29,33 @@ export class SocketServer {
 		})
 	}
 
-	static start(server, { onJoin, onLeave } = {}) { // allow-null // todo add async await for this one
+	static async start(server, { onJoin, onLeave } = {}) { // allow-null
 		this.server = new WebSocketServer({ server: server })
+		// Most sockets are idle; ping/pong prevents tunnel idle timeouts and detects dead links for client reconnect.
+		this.heartbeatTimer = setInterval(() => {
+			const activeServer = this.server
+			if !activeServer {
+				return
+			}
+			for const client of activeServer.clients {
+				if client.readyState != WebSocket.OPEN {
+					continue
+				}
+				if client.isAlive == false {
+					client.terminate()
+					continue
+				}
+				client.isAlive = false
+				client.ping()
+			}
+		}, 30_000)
+		this.heartbeatTimer.unref()
+
 		this.server.on("connection", async (client, request) => {
+			client.isAlive = true
+			client.on("pong", () => {
+				client.isAlive = true
+			})
 			const params = new URLSearchParams(request.url.split("?")[1])
 			let userId
 			let closed = false
@@ -62,7 +87,7 @@ export class SocketServer {
 				}
 			})
 
-			client.on("close", () => {
+			client.on("close", (code, reason) => {
 				closed = true
 				if userId == null {
 					return
@@ -71,7 +96,7 @@ export class SocketServer {
 				const lastConnection = SocketClients.remove(client)
 				onLeave?.({ userId: userId, lastConnection: lastConnection })
 
-				console.log(`${userId} has disconnected`)
+				console.log(`${userId} has disconnected`, { code, reason: reason.toString() })
 
 				if lastConnection {
 					SfuServer.closeConnectionWithUser(userId)
@@ -115,6 +140,24 @@ export class SocketServer {
 			}
 			pendingMessages.length = 0
 		})
+
+		await new Promise((resolve, reject) => {
+			if server.listening {
+				resolve()
+				return
+			}
+
+			const onListening = () => {
+				server.off("error", onError)
+				resolve()
+			}
+			const onError = error => {
+				server.off("listening", onListening)
+				reject(error)
+			}
+			server.once("listening", onListening)
+			server.once("error", onError)
+		})
 	}
 
 	static sendUsersList(originUserId) {
@@ -136,6 +179,8 @@ export class SocketServer {
 		}
 
 		this.server = null
+		clearInterval(this.heartbeatTimer)
+		this.heartbeatTimer = null
 		for const client of server.clients {
 			client.terminate()
 		}
