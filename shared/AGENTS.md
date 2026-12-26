@@ -7,3 +7,7 @@ Avoid runtime-specific APIs and verify inferred imports in both generated output
 Prototype enhancers extend `shared/enhance/NativeEnhancer.js` and are instantiated with `new`. Declare explicit `{ allowOverride, excludedMembers }` when needed. Enhancer methods run with the native target as `this`; do not use private fields or `super` in copied members. Node's Object enhancer excludes `path` and `all` for URL resolution and connection setup compatibility.
 
 `LocalDate` is shared so frontend and backend date paths use the same UTC calendar conventions. Avoid ad hoc date formatting in either runtime.
+
+`ProxyObject` accepts `target`, `onPropertySet`, and `__onGetMissing` hook options; any other properties in its options object are copied onto the target. Use those top-level properties for proxy methods and fields.
+
+`Getter(target, name, fn)` adds a non-enumerable, non-configurable accessor and rejects names that already exist on the target.

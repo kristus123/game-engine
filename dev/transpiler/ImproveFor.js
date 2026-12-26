@@ -4,6 +4,9 @@ export function ImproveFor(lines, i) {
 	if (!/^\s*for\b/.test(lines[i])) {
 		return
 	}
+	if (/^\s*for(?:\s+await)?\s*\(/.test(lines[i])) {
+		return
+	}
 
 	const source = ConvertControlFlowSyntax.line(lines[i])
 	const header = source.match(/^(\s*)(for(?:\s+await)?)\s+(.+?)\s*\{(\s*(?:\/\/.*)?)$/)

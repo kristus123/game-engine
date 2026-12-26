@@ -1,5 +1,5 @@
 export const NullHttpClient = ProxyObject({
-	onGetMissing: routeName => async ({ body, contentType, ok, error } = {}) => { // allow-null
+	__onGetMissing: routeName => async ({ body, contentType, ok, error } = {}) => { // allow-null
 
 		return await LowLevelHttpClient.post({
 			routeName: routeName,

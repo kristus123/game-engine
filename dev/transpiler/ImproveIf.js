@@ -1,10 +1,15 @@
 import { Regex } from "../Regex.js"
+import { ConvertControlFlowSyntax } from "../ConvertControlFlowSyntax.js"
 
 function tabCount(str) {
 	return (str.match(/\t/g) || []).length
 }
 
 export function ImproveIf(lines, i) {
+	if (ConvertControlFlowSyntax.line(lines[i]) != lines[i]) {
+		return
+	}
+
 	if (Regex.simple(lines[i], "else if * {")) {
 		const s = Regex.editIfMatch(lines[i],
 			"else if * {",

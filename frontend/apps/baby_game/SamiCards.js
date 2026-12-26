@@ -71,7 +71,7 @@ const words = ProxyObject({
 			number: 10,
 		},
 	},
-	onGetMissing: w => {
+	__onGetMissing: w => {
 		return {
 			norwegian: w + " - NO",
 			nordSami: w + " - nord",
@@ -82,26 +82,34 @@ const words = ProxyObject({
 	},
 })
 
-// slightly hacky solution
-function _init() {
-	const entries = {}
-
-	for const name of Ableton.projects.voices._locators {
-		const text = words[name]
-		text.assertAllKeysPresent(["norwegian", "nordSami", "luleSami", "sorSami"])
-		const audio = {}
-		for const language of ["norwegian", "nordSami", "luleSami", "sorSami"] {
-			audio[language] = Ableton.projects.voices[language][name]
-		}
-		entries[name] = { name: name, text, audio, src: Sprite.temporary(WorldPosition(0, 0)).src }
-	}
-
-	Object.assign(SamiCards, entries)
-}
+const languages = ["norwegian", "nordSami", "luleSami", "sorSami"]
+let activeLanguage = "norwegian"
+const samiCardsTarget = {}
 
 export const SamiCards = ProxyObject({
-	target: { _init },
-	onGetMissing: word => {
+	target: samiCardsTarget,
+	_init: () => { // ran in index.js
+		for const name of Ableton.voices._locators {
+			const text = words[name]
+			text.assertAllKeysPresent(languages)
+
+			const audio = {}
+
+			for const language of languages {
+				audio[language] = Ableton.voices[language][name]
+			}
+
+			samiCardsTarget[name] = {
+				name: name,
+				text: text,
+				audio: audio,
+				src: Sprite.temporary(WorldPosition(0, 0)).src,
+				play: () => Mix.fx.play(audio[activeLanguage]),
+				forcePlay: () => Mix.fx.forcePlay(audio[activeLanguage]),
+			}
+		}
+	},
+	__onGetMissing: word => {
 		throw new Error(`Sami card not found: ${word}`)
 	},
 })

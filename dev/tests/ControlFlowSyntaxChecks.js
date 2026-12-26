@@ -37,11 +37,7 @@ export function ControlFlowSyntaxChecks() {
 	test("loop headers require an opening brace on the same line", () => {
 		for (const header of [
 			"for const item of items",
-			"for (const item of items)",
-			"for (let i = 0;",
-			"for (const c of make(10, () => ({",
 			"for await const chunk of stream",
-			"for (const item of items) run(item)",
 			"for const item of items { run(item) }",
 		]) {
 			assert.throws(() => ImproveFor([header], 0), /Expected '\{' Here\. Only Single Line For Headers Are Allowed!/)
@@ -50,6 +46,11 @@ export function ControlFlowSyntaxChecks() {
 			const lines = [line]
 			ImproveFor(lines, 0)
 			assert.equal(lines[0], line)
+		}
+		for (const header of ["for (const item of items) run(item)", "for (let i = 0; i < 3; i++) {"]) {
+			const lines = [header]
+			ImproveFor(lines, 0)
+			assert.equal(lines[0], header)
 		}
 	})
 
@@ -63,6 +64,41 @@ export function ControlFlowSyntaxChecks() {
 			assert.equal(Parameters.extractIfPresent(header), null)
 		}
 		assert.deepEqual(Parameters.extractIfPresent("run(value) {"), { methodName: "run", parameters: ["value"] })
+	})
+
+	test("standard parenthesized control flow passes through while grouped custom conditions transpile", () => {
+		const standard = [
+			"if (value) {",
+			"\tuse(value)",
+			"}",
+			"switch (value) {",
+			"\tcase 1:",
+			"\t\tuse(value)",
+			"\t\tbreak",
+			"\tdefault:",
+			"\t\tuse(value)",
+			"}",
+			"for (const item of items) {",
+			"\tuse(item)",
+			"}",
+		].join("\n")
+		assert.equal(TranspileContent("StandardControlFlow.js", standard, []), standard)
+
+		const custom = TranspileContent("CustomControlFlow.js", [
+			"if (value).ready == true {",
+			"\tuse(value)",
+			"}",
+			"switch (value).status {",
+			"\tcase \"ready\" {",
+			"\t\tuse(value)",
+			"\t}",
+			"\tdefault {",
+			"\t\tuse(value)",
+			"\t}",
+			"}",
+		].join("\n"), [])
+		assert.match(custom, /if \(IfCondition\.validate\(\(value\)\.ready == true\)\) \{/)
+		assert.match(custom, /switch \(\(value\)\.status\) \{/)
 	})
 
 	test("custom loops execute through the full transpiler alongside if and switch blocks", async () => {

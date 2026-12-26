@@ -10,9 +10,9 @@ export default {
 		quiz = {
 			text: "Can you find the reindeer?",
 			choices: {
-				reindeer: Ableton.projects.voices.norwegian.reindeer,
-				fish: Ableton.projects.voices.norwegian.fish,
-				mouse: Ableton.projects.voices.norwegian.mouse,
+				reindeer: Ableton.voices.norwegian.reindeer,
+				fish: Ableton.voices.norwegian.fish,
+				mouse: Ableton.voices.norwegian.mouse,
 			},
 			answer: "reindeer",
 		}
@@ -23,7 +23,7 @@ export default {
 			html.answers.append(H.button(choice, async () => {
 				if choice == quiz.answer {
 					await Promise.all([
-						Mix.master.play(Ableton.projects.voices.norwegian.veryGood),
+						Mix.master.play(Ableton.voices.norwegian.veryGood),
 						...html.walk(e => {
 							return e.play("flyAway", {
 								variables: {
@@ -38,7 +38,7 @@ export default {
 
 				}
 				else {
-					await Mix.master.play(Random.choice(Ableton.projects.voices.norwegian.UhOh))
+					await Mix.master.play(Random.choice(Ableton.voices.norwegian.UhOh))
 				}
 			}).onHover(() => {
 				Mix.master.play(audio)

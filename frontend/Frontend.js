@@ -35,7 +35,7 @@ function folderProxy(folders, path = "Frontend", searchFolders = false) {
 
 	return ProxyObject({
 		target: folders,
-		onGetMissing: name => {
+		__onGetMissing: name => {
 			Assert.string(name)
 			if searchFolders && foldersByName.has(name) {
 				return folderProxy(foldersByName.get(name), `Frontend.${name}`)

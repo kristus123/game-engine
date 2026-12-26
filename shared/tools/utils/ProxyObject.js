@@ -1,9 +1,13 @@
-export function ProxyObject({ onPropertySet = () => {}, target = {}, onGetMissing = null } = {}) {
+export function ProxyObject({ onPropertySet = () => {}, target = {}, __onGetMissing = null, ...properties } = {}) {
+	for (const [property, value] of Object.entries(properties)) {
+		target[property] = value
+	}
+
 	return new Proxy(target, {
 		get: (obj, prop) => {
 			if (!(prop in obj)) {
-				if (onGetMissing != null) {
-					return onGetMissing(prop)
+				if (__onGetMissing != null) {
+					return __onGetMissing(prop)
 				}
 				return undefined
 			}

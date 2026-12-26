@@ -29,7 +29,7 @@ function newChallenge(html) {
 		card.samiCard = samiCard
 
 		card.onMouseDown(() => {
-			Mix.master.play(samiCard.audio.norwegian)
+			samiCard.play()
 		})
 
 		card.invisible()
@@ -38,7 +38,7 @@ function newChallenge(html) {
 		queue.addAndStart(next => {
 			card.visible()
 			card.play("moveIn", { onEnd: next })
-			Mix.master.play(samiCard.audio.norwegian)
+			samiCard.play()
 		})
 	}
 }
@@ -56,7 +56,7 @@ export default {
 					Promise.all(html.list.children.map((card, index) => card.play("jump", {
 						variables: { delay: `${index * 100}ms` },
 					}))),
-					Mix.master.play(Ableton.projects.voices.norwegian.veryGood),
+					Mix.master.play(Ableton.voices.norwegian.veryGood),
 				])
 
 				const queue = Queue()
@@ -65,7 +65,7 @@ export default {
 					queue.add(async next => {
 						await Promise.all([
 							card.play("jump"),
-							Mix.master.play(card.samiCard.audio.norwegian),
+							card.samiCard.play(),
 						])
 
 						await card.play("moveOut", {

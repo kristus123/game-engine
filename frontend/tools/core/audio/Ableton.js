@@ -36,6 +36,7 @@ export class Ableton {
 				}
 			}
 
+			Getter(this, info.name, () => this.projects[info.name])
 		}
 	}
 

@@ -1,5 +1,5 @@
 export const JsonHttpClient = ProxyObject({
-	onGetMissing: routeName => async ({ body, contentType, ok, error, timeoutMs } = {}) => { // allow-null
+	__onGetMissing: routeName => async ({ body, contentType, ok, error, timeoutMs } = {}) => { // allow-null
 
 		return await LowLevelHttpClient.post({
 			routeName: routeName,

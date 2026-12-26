@@ -1,3 +1,3 @@
 export const Not = ProxyObject({
-	onGetMissing: method => (...args) => !A[method](...args),
+	__onGetMissing: method => (...args) => !A[method](...args),
 })
