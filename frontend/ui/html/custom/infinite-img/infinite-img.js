@@ -70,9 +70,9 @@ export default {
 		html.fields.resizeObserver.observe(html)
 		const updateParallaxOffset = () => {
 			const loopWidth = Number.parseFloat(html.style.getPropertyValue("--infinite-img-loop-width")) || html.clientWidth || window.innerWidth
-			const offset = Number.parseFloat(html.style.getPropertyValue("--infinite-img-parallax-offset")) || 0
+			const offset = Number.parseFloat(html.style.getPropertyValue("--parallax-offset")) || 0
 			const normalizedOffset = -(((-offset % loopWidth) + loopWidth) % loopWidth)
-			track.style.setProperty("--infinite-img-parallax-offset", `${normalizedOffset}px`)
+			track.style.setProperty("--parallax-offset", `${normalizedOffset}px`)
 		}
 		html.fields.styleObserver?.disconnect()
 		html.fields.styleObserver = new MutationObserver(updateParallaxOffset)

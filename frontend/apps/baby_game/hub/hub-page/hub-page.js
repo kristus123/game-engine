@@ -4,50 +4,36 @@ export default {
 	},
 	fields: () => ({
 		dragScroll: null,
-		x: 0,
+		scrollPosition: 0,
 	}),
 	onFirstDomAdd: ({ html, fields }) => {
 		document.addEventListener("pointerdown", () => {
 			setTimeout(() => {
 				Mix.fx.play(Mp3.sami_chill)
-				Mix.fx.gain = 0.5
+				Mix.fx.gain = 1.0
 			}, 100)
 		}, { once: true })
 
-		fields.dragScroll = MouseDragScroll.horizontal(html.area, (x) => {
-			if html.isConnected {
-				fields.x = x
-				const parallaxOffset = Math.round(-x * 0.2)
-				html.grass.style.setProperty("--infinite-img-parallax-offset", `${parallaxOffset}px`)
-				html.sun.style.setProperty("--infinite-img-parallax-offset", `${Math.round(-x * 0.1)}px`)
-			}
+		fields.dragScroll = MouseDragScroll.horizontal(html.area, scrollPosition => {
+			fields.scrollPosition = scrollPosition
+			html.sun.style.setProperty("--parallax-offset", `${Math.round(-scrollPosition * 0.1)}px`)
 		})
 
-		for const [name, game] of Frontend.mini_games.all {
-			if game == null || typeof game != "object" {
-				continue
-			}
-
-			const pageFile = Object.keys(game).find(name => name.endsWith("-page.html"))
+		for const folder of Object.keys(Folders.mini_games) {
 			html.list.add(H.create("hub-card", {
 				data: {
-					name: name,
-					page: pageFile ? pageFile.replace(".html", "") : "",
-				},
-				slots: {
-					name: name,
-					title: `gameTitle_${name}`,
+					name: folder,
+					page: folder,
 				},
 			}))
 		}
 	},
 	onDomAdd: ({ fields }) => {
-		fields.dragScroll.scroll = fields.x
+		fields.dragScroll.scroll = fields.scrollPosition
 	},
 	onDomRemove: ({ fields }) => {
 		fields.dragScroll.stop()
 	},
 	methods: {
-		openModalTest: () => Page.openAsModalFixed("modal-test-page"),
 	},
 }

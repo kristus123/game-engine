@@ -4,15 +4,11 @@
 	</overlay-relative>
 </overlay-fixed>
 
-<overlay-fixed cq-parent>
+<overlay-fixed cq-parent allow-click-through>
 	<horizontal-scroll id="area" style="padding: 200px">
 		<flex-h id="list" style="gap: 80px"></flex-h>
 	</horizontal-scroll>
 
-	<overlay-relative float-bot max-width allow-click-through-all>
-		<infinite-img id="grass" src="Png.infiniteGrass" scale="5" max-width></infinite-img>
-	</overlay-relative>
-
-	<button float-top-right on-click="openModalTest" style="margin: 20px">Test custom modal</button>
 	<push-notification float-top-left style="margin: 20px"></push-notification>
+	<button float-top-right on-click-open-page-as-modal-fixed="modal-test-page" style="margin: 20px">Test custom modal</button>
 </overlay-fixed>

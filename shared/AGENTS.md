@@ -8,6 +8,8 @@ Prototype enhancers extend `shared/enhance/NativeEnhancer.js` and are instantiat
 
 `LocalDate` is shared so frontend and backend date paths use the same UTC calendar conventions. Avoid ad hoc date formatting in either runtime.
 
+`Folders` is a generated frontend-only directory index. `Folders.frontend` exposes the full nested frontend tree, and unique folder names can be accessed directly from `Folders` (for example, `Folders.mini_games`). `dev/GenerateIndexJs.js` fills the tree from the frontend source during generation. Backend folder indexing is not supported yet, so the backend copy keeps an empty frontend map.
+
 `ProxyObject` accepts `target`, `onPropertySet`, and `__onGetMissing` hook options; any other properties in its options object are copied onto the target. Use those top-level properties for proxy methods and fields.
 
 `Getter(target, name, fn)` adds a non-enumerable, non-configurable accessor and rejects names that already exist on the target.

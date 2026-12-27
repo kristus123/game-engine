@@ -81,6 +81,6 @@ export function GenerateIndexJs() {
 
 	Files.write(Paths.dist.assetPaths, fileContent)
 
-	const frontendPath = Paths.toDistPath(`${Paths.frontendFolder}/Frontend.js`)
-	Files.replace(frontendPath, "REPLACE_WITH_FRONTEND_JSON", JSON.stringify(Files.tree(Paths.frontendFolder)))
+	const frontendFolders = JSON.stringify(Files.tree(Paths.frontendFolder))
+	Files.replace("dist/shared/Folders.js", "const FRONTEND_FOLDERS = {}", `const FRONTEND_FOLDERS = ${frontendFolders}`)
 }

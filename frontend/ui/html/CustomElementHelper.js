@@ -15,7 +15,9 @@ export class CustomElementHelper {
 
 	static exposeFields(element) {
 		element.walk(child => {
-			element[child.tag] = child // this one currently not removed by removeFields
+			// HTMLElement.slot is a string attribute, so expose slot nodes as slotElement.
+			const fieldName = child.tag == "slot" ? "slotElement" : child.tag
+			element[fieldName] = child
 			if child.hasAttribute("id") {
 				const id = child.getAttribute("id")
 				if id in element && element[id] != child {

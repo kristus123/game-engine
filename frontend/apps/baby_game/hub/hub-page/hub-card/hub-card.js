@@ -1,6 +1,6 @@
 export default {
 	onFirstDomAdd: async ({ html }) => {
-		const pic = Random.choice([
+		html.img.src = Random.choice([
 			Png.lavvo,
 			Png.gakti,
 			Png.r2,
@@ -8,27 +8,21 @@ export default {
 			Png.reindeer,
 		])
 
-		html.img.src = pic
-		const title = html.getId(`gameTitle_${html.data.name}`)
-		title.textContent = html.data.name.replaceAll("_", " ")
+		html.h1.textContent = html.data.name
+		html.h2.textContent = html.data.name
 
-		if html.data.page != "" {
-			html.button.onHover(() => {
-				Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voices.norwegian.hello))
-			})
-			html.button.onClick(async () => {
-				await Promise.all([
-					Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voices.norwegian.hello)),
-					html.play("jump"),
-				])
-				Page.open(html.data.page)
-			})
-		}
-		else {
-			html.button.disabled = true
-		}
+		html.button.onHover(() => {
+			Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voices.norwegian.hello))
+		})
 
-		const pos = Random.integerBetween(-30, 10)
-		html.style.top = To.string(pos) + "%"
+		html.button.onClick(async () => {
+			await Promise.all([
+				Mix.master.forcePlay(Random.choice(Ableton.voices.norwegian.hello)),
+				html.play("jump"),
+			])
+			Page.open(html.data.page)
+		})
+
+		html.style.top = To.string(Random.integerBetween(-30, 10)) + "%"
 	},
 }

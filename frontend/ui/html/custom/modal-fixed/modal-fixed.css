@@ -11,13 +11,12 @@ modal-fixed {
 	place-items: center;
 }
 
-modal-fixed .modal-fixed-backdrop {
+modal-fixed .backdrop {
 	background: rgb(20 25 37 / 68%);
 	backdrop-filter: blur(5px);
 }
 
-modal-fixed .modal-fixed-panel {
-	position: relative;
+modal-fixed .panel {
 	z-index: 1;
 	width: min(620px, 100%);
 	max-height: calc(100vh - 48px);
@@ -35,7 +34,7 @@ modal-fixed .modal-fixed-panel {
 	animation: modal-fixed-enter 180ms ease-out;
 }
 
-modal-fixed .modal-fixed-content {
+modal-fixed .content {
 	min-height: 0;
 	overflow-y: auto;
 	scrollbar-gutter: stable;

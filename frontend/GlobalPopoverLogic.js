@@ -17,16 +17,18 @@ export class GlobalPopoverLogic {
 		return { id, alwaysShow: options.includes("alwaysShow") }
 	}
 
-	getTarget(id, origin=null) { // allow-null
+	getTarget(name, origin=null) { // allow-null
 		let scope = origin?.parentElement
 		while (scope && scope != document.body) {
-			const target = [...scope.querySelectorAll("[id]")].find(element => element.id == id)
+			const descendants = [...scope.querySelectorAll("*")]
+			const target = descendants.find(element => element.id == name)
+				?? descendants.find(element => element.localName == name.toLowerCase())
 			if target {
 				return target
 			}
 			scope = scope.parentElement
 		}
-		return Assert.value(document.getElementById(id), `target not found: ${id}`)
+		return Assert.value(document.getElementById(name), `target not found: ${name}`)
 	}
 
 	getPopover(id, origin=null) { // allow-null

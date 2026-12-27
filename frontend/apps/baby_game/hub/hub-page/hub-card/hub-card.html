@@ -3,15 +3,13 @@
 		<img src="Png.lavvo" cover />
 	</overlay-absolute>
 
-	<h1 id="slot-title" position-absolute style="top: 20px; left: 20px">Title</h1>
+	<h1 position-absolute style="top: 20px; left: 20px">Title</h1>
 
-	<pop-over id="slot-popover">
-		<h2>
-			<slot name="name"></slot>
-		</h2>
+	<pop-over>
+		<h2></h2>
 	</pop-over>
+
 	<flex-h float-bot>
-		<p>5/20</p>
-		<button on-hover-show="slot-popover">Play</button>
+		<button on-hover-show="pop-over">Play</button>
 	</flex-h>
 </div>

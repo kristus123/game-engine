@@ -404,11 +404,11 @@ test("closing during modal opening waits and restores the underlying page", asyn
 })
 
 test("page URLs support direct paths and native Back and Forward", async () => {
-	const { Page, browser } = fixture({}, "http://localhost:5050/game?keep=yes")
+	const { Page, browser } = fixture({}, "http://localhost:5050/game-page?keep=yes")
 	await Page.start("hub-page")
 	assert.equal(Page.activeTag, "game-page")
 	await Page.open("hub-page")
-	assert.equal(new URL(browser.location.href).pathname, "/hub")
+	assert.equal(new URL(browser.location.href).pathname, "/hub-page")
 	assert.equal(new URL(browser.location.href).searchParams.get("keep"), "yes")
 	browser.history.back()
 	await new Promise(resolve => setImmediate(resolve))
@@ -426,7 +426,7 @@ test("modal Back, Forward, and Close preserve the underlying page", async () => 
 	await Page.start("hub-page")
 	const background = Page.active.page
 	await Page.openAsModalFixed("chat-page")
-	assert.equal(new URL(browser.location.href).searchParams.get("modal"), "chat")
+	assert.equal(new URL(browser.location.href).searchParams.get("modal"), "chat-page")
 	browser.history.back()
 	await new Promise(resolve => setImmediate(resolve))
 	await Page.navigation
@@ -442,7 +442,7 @@ test("modal Back, Forward, and Close preserve the underlying page", async () => 
 })
 
 test("direct modal links create a base history entry and stacked modals restore", async () => {
-	const { Page, browser } = fixture({}, "http://localhost:5050/hub?modal=chat&modal=confirm")
+	const { Page, browser } = fixture({}, "http://localhost:5050/hub-page?modal=chat-page&modal=confirm-page")
 	Page.init("chat-page", { persistOnClose: true, assertKeyPresent() {} })
 	Page.init("confirm-page", { persistOnClose: false, assertKeyPresent() {} })
 	await Page.start("game-page")
@@ -455,7 +455,7 @@ test("direct modal links create a base history entry and stacked modals restore"
 })
 
 test("reload restores a modal URL without adding history entries", async () => {
-	const { Page, browser } = fixture({}, "http://localhost:5050/hub?modal=chat")
+	const { Page, browser } = fixture({}, "http://localhost:5050/hub-page?modal=chat-page")
 	Page.init("chat-page", { persistOnClose: true, assertKeyPresent() {} })
 	browser.history.replaceState({ pageNavigation: { stack: [{ tag: "hub-page", isOverlay: false }], previous: null } }, "", browser.location.href)
 	await Page.start("hub-page")
@@ -466,7 +466,7 @@ test("reload restores a modal URL without adding history entries", async () => {
 test("unknown page paths and duplicate modal paths are rejected before navigation", async () => {
 	const unknown = fixture({}, "http://localhost:5050/missing")
 	assert.throws(() => unknown.Page.start("hub-page"), /Unknown page/)
-	const duplicate = fixture({}, "http://localhost:5050/hub?modal=hub")
+	const duplicate = fixture({}, "http://localhost:5050/hub-page?modal=hub-page")
 	assert.throws(() => duplicate.Page.start("hub-page"), /already visible/)
 })
 
@@ -474,11 +474,11 @@ test("malformed history URLs recover without blocking later navigation", async (
 	const { Page, browser } = fixture()
 	await Page.start("hub-page")
 	browser.history.pushState({}, "", "http://localhost:5050/%ZZ")
-	browser.history.pushState({}, "", "http://localhost:5050/hub")
+	browser.history.pushState({}, "", "http://localhost:5050/hub-page")
 	browser.history.back()
 	await new Promise(resolve => setImmediate(resolve))
 	await Page.navigation
-	assert.equal(new URL(browser.location.href).pathname, "/hub")
+	assert.equal(new URL(browser.location.href).pathname, "/hub-page")
 	await Page.open("game-page")
 	assert.equal(Page.activeTag, "game-page")
 })

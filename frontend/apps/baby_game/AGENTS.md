@@ -1,6 +1,6 @@
 # Baby-game guide
 
-The persistent hub discovers every direct folder under `mini_games/`. A folder with `*-page.html` gets an enabled card; a folder without one gets a disabled card. Use unique snake_case game folders with paired hyphenated `*-page.html` and `*-page.js` files.
+The persistent hub lists every direct folder under `mini_games/` from the shared `Folders` configuration. It trusts folder names as page names: a folder ending in `-page` is used directly, and a snake_case folder maps to a hyphenated `-page` tag. Keep those page tags in sync when adding a game folder. Use unique snake_case game folders with paired hyphenated `*-page.html` and `*-page.js` files.
 
 Mini-game pages should declare `persistOnClose: false` and `layout: "mini-game-layout"` to start fresh while reusing the Back button. Hub cards use `Page.open()`; the game Back button returns to `hub-page`.
 

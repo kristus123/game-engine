@@ -22,7 +22,7 @@ Page metadata is declared as `page: { persistOnClose: true|false }`. `Page.open(
 
 Pages may name a shared `layout`. `Layout.init(name)` reuses one layout element per layout; pages with a shared layout cannot be custom modals. `Layout.attach()` inserts page elements before the layout's retained slot marker. Wait for a new layout's `whenReady()` before attaching a page. Navigation between pages with the same layout should keep the layout connected.
 
-The generic `on-click-show`, `on-click-hide`, `on-hover-show`, and `on-hover-hide` bindings are handled by the global injection helpers. Popover targets must be `<pop-over>` components or native popover elements. See the components/helpers beside `frontend/ui/` for callback and `alwaysShow` behavior.
+The generic `on-click-show`, `on-click-hide`, `on-hover-show`, and `on-hover-hide` bindings are handled by the global injection helpers. Their target may be a nearby element ID or tag name; ID targets can also resolve globally. `on-click-open-page` switches pages, `on-click-open-page-as-modal-fixed` opens a page as a modal, and `on-click-close-page` closes the active page. Popover targets must be `<pop-over>` components or native popover elements. See the components/helpers beside `frontend/ui/` for callback and `alwaysShow` behavior.
 
 ## Canvas and layout
 

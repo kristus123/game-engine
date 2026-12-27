@@ -57,7 +57,7 @@ export function CompressAudio() {
 			tempPath,
 		], { encoding: "utf8" })
 
-		if (result.error || result.status != 0) {
+		if (result.status != 0) {
 			fs.rmSync(tempPath, { force: true })
 			if (result.error?.code == "ENOENT") {
 				throw new Error("ffmpeg is required to compress WAV files in dist, but it was not found on PATH.")
