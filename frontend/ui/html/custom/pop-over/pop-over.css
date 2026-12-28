@@ -1,5 +1,5 @@
 pop-over {
-	position-area: top;
+	position-area: var(--pop-over-position-area, top);
 	position-try-fallbacks: flip-block;
 	margin: 0 0 12px;
 	padding: 20px 28px;

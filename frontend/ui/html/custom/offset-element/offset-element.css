@@ -2,17 +2,13 @@ offset-element {
 	display: grid;
 	position: relative;
 	align-self: flex-end;
-	width: var(--offset-width, fit-content);
-	max-width: var(--offset-width, 100%);
+	width: fit-content;
+	max-width: 100%;
 	min-width: 0;
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: 0;
 	flex: 1 1 0;
 	height: 0;
-}
-
-offset-element[width] {
-	flex: 0 0 var(--offset-width);
 }
 
 offset-element[offset-x],
@@ -29,5 +25,5 @@ offset-element > .content {
 	border-radius: 10px;
 	background: #e6d4a2;
 	overflow: hidden;
-	transform: translate(var(--offset-x, 0), var(--offset-y, 0));
+	transform: translate(var(--x, 0), var(--y, 0));
 }

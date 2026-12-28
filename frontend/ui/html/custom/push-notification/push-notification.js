@@ -1,26 +1,24 @@
 export default () => {
 
 	function update(html, subscribed) {
-		html.toggleButton.textContent = subscribed ? "Disable notifications" : "Enable notifications"
-		html.status.textContent = subscribed ? "Notifications are enabled" : "Notifications are disabled"
-		html.toggleButton.disabled = !PushNotification.supported || !ServiceWorker.ready
+		html.toggle.content = subscribed ? "Disable notifications" : "Enable notifications"
+		html.span.content = subscribed ? "Notifications are enabled" : "Notifications are disabled"
+		html.toggle.disabled = !PushNotification.supported || !ServiceWorker.ready
 	}
-
-	function showError(html, error) {
-		html.status.textContent = error?.message || "Could not update push notification settings"
-	}
-
 
 	return {
-		fields: () => ({ subscribed: false, busy: false }),
+		fields: {
+			subscribed: false,
+			busy: false,
+		},
 		onFirstDomAdd: ({ html }) => {
-			html.toggleButton.onClick(async () => {
+			html.toggle.onClick(async () => {
 				if html.fields.busy {
 					return
 				}
 
 				html.fields.busy = true
-				html.toggleButton.disabled = true
+				html.toggle.disabled = true
 				let error = null
 				try {
 					if html.fields.subscribed {
@@ -44,22 +42,22 @@ export default () => {
 					}
 					update(html, html.fields.subscribed)
 					if error {
-						showError(html, error)
+						html.span.content = error?.message || "Could not update push notification settings"
 					}
 					html.fields.busy = false
-					html.toggleButton.disabled = !PushNotification.supported || !ServiceWorker.ready
+					html.toggle.disabled = !PushNotification.supported || !ServiceWorker.ready
 				}
 			})
 		},
 		onDomAdd: async ({ html }) => {
 			if !PushNotification.supported {
-				html.status.textContent = "Push notifications are not supported"
-				html.toggleButton.disabled = true
+				html.span.content = "Push notifications are not supported"
+				html.toggle.disabled = true
 				return
 			}
 			if !ServiceWorker.ready {
-				html.status.textContent = "Push notifications are not ready"
-				html.toggleButton.disabled = true
+				html.span.content = "Push notifications are not ready"
+				html.toggle.disabled = true
 				return
 			}
 
@@ -68,7 +66,7 @@ export default () => {
 				update(html, html.fields.subscribed)
 			}
 			catch (error) {
-				showError(html, error)
+				html.span.content = error?.message || "Could not update push notification settings"
 			}
 		},
 	}

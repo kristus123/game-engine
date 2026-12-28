@@ -729,7 +729,17 @@ export class Enhance_html extends NativeEnhancer {
 		return this
 	}
 
-	play(className, { variables={}, onStart, onHalf, onEnd } = {}) {
+	playAndPersist(className, options={}) {
+		if (this.classList.contains(className) && !this._activeAnimations?.has(className)) {
+			this.removeClass(className)
+			this.offsetWidth
+		}
+
+		this.style.animationFillMode = "forwards"
+		return this.play(className, { ...options, persist: true })
+	}
+
+	play(className, { variables={}, onStart, onHalf, onEnd, persist=false } = {}) { // allow-null
 		this._activeAnimations ??= new Map()
 
 		if (this._activeAnimations.has(className)) {
@@ -758,7 +768,9 @@ export class Enhance_html extends NativeEnhancer {
 				}
 
 				finished = true
-				this.removeClass(className)
+				if !persist {
+					this.removeClass(className)
+				}
 				cleanup()
 				onEnd?.(e)
 				resolve(this)

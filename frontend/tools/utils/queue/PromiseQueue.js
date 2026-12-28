@@ -1,9 +1,20 @@
 export class PromiseQueue {
 
-	constructor() {
+	constructor(tasks=[]) {
 		this.tasks = []
+		this.startTasks = tasks
 		this.running = false
 		this.count = 0
+	}
+
+	async start() {
+		const results = await Promise.allSettled(this.startTasks)
+		const failedTask = results.find(result => result.status == "rejected")
+		if failedTask {
+			throw failedTask.reason
+		}
+
+		return results.map(result => result.value)
 	}
 
 	get empty() {
@@ -70,6 +81,7 @@ export class PromiseQueue {
 		}
 
 		this._runNext()
+
 		return result
 	}
 

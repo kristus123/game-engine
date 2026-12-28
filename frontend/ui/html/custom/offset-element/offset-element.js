@@ -1,9 +1,8 @@
 export default {
 	onFirstDomAdd: ({ html }) => {
 		const attributes = [
-			["offset-x", "--offset-x"],
-			["offset-y", "--offset-y"],
-			["width", "--offset-width"],
+			["x", "--x"],
+			["y", "--y"],
 		]
 
 		for const [attribute, property] of attributes {

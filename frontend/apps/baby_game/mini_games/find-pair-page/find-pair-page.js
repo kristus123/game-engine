@@ -8,13 +8,8 @@ export default {
 
 		for (const info of [
 			SamiCards.reindeer,
-			SamiCards.mouse,
-			// SamiCards.one,
-			// SamiCards.blue,
-			// SamiCards.dog,
+			// SamiCards.mouse,
 			// SamiCards.fish,
-			// SamiCards.cat,
-			// SamiCards.cold,
 		]) {
 			Iterate(2, () => {
 				html.cards.add(H.create("flip-card", {
@@ -55,7 +50,18 @@ export default {
 							clickedCards.forEach(c => c.data.clicked = "false")
 
 							if html.cards.every(c => c.data.found == "true") {
-								await SamiCards.veryGood.forcePlay()
+								console.log("success")
+
+								html.cards.forEach(c => {
+									c.data.clicked = "false"
+									c.data.found = "false"
+								})
+
+								await Promise.all([
+									SamiCards.veryGood.forcePlay(),
+									PromiseQueue(html.cards.map(c => c.playAndPersist("fadeOut"))).start(),
+								])
+
 								await Page.open("test-page")
 							}
 						})

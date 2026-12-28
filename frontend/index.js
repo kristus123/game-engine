@@ -75,7 +75,13 @@ Font.use("VT323")
 
 
 // CanvasGame()
-await Page.go(Url.pageTag || "hub-page")
+
+if Url.pageTag != "" {
+	await Page.go(Url.pageTag)
+}
+else {
+	BabyGame()
+}
 
 
 // switch Netlify.name {
