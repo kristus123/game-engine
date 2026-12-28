@@ -2,23 +2,19 @@
 	<img src="Png.sun" max-size />
 </overlay-fixed>
 
-
 <overlay-fixed center-content>
 
-		<h1 loop-bouncy loop-spin>Bra jobbet!</h1>
+	<h1 loop-bouncy loop-spin>Bra jobbet!</h1>
 
 	<flex-h space-evenly max-size tint-green>
-
 		<div center-content loop-spin>
-			<h2 loop-jump>+5 words</h2>
+			<h2 id="newWords" loop-jump>newWords</h2>
 		</div>
-
-		<div center-content loop-wiggle>
-			<h2 loop-bouncy>+5 words</h2>
+		<div center-content loop-spin>
+			<h2 id="xpGained" loop-jump>xpGained</h2>
 		</div>
-
 	</flex-h>
 
-	<button loop-flip on-click="closePage">Close</button>
+	<button on-click="closePage">Close</button>
 
 </overlay-fixed>

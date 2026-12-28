@@ -4,3 +4,7 @@ test-page div {
 	min-height: 400px;
 	margin: 20px;
 }
+
+test-page button {
+	font-size: 20px;
+}

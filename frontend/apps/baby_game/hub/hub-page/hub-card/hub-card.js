@@ -8,8 +8,10 @@ export default {
 			Png.reindeer,
 		])
 
-		html.h1.textContent = html.data.name
-		html.h2.textContent = html.data.name
+		html.h1.content = html.data.name
+		html.h2.content = html.data.name
+
+		html.style.top = To.string(Random.integerBetween(-30, 10)) + "%"
 
 		html.button.onHover(() => {
 			Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voices.norwegian.hello))
@@ -20,9 +22,8 @@ export default {
 				Mix.master.forcePlay(Random.choice(Ableton.voices.norwegian.hello)),
 				html.play("jump"),
 			])
-			Page.open(html.data.page)
+			PlayMiniGame.start(html.data.page)
 		})
 
-		html.style.top = To.string(Random.integerBetween(-30, 10)) + "%"
 	},
 }

@@ -1,5 +1,3 @@
-const asyncLock = AsyncLock()
-
 function newChallenge(html) {
 
 	html.list.removeChildren()
@@ -53,9 +51,9 @@ export default {
 			if html.list.map(card => To.integer(card.data.number)).isAscending() {
 
 				await Promise.all([
-					Promise.all(html.list.children.map((card, index) => card.play("jump", {
+					...html.list.children.map((card, index) => card.play("jump", {
 						variables: { delay: `${index * 100}ms` },
-					}))),
+					})),
 					Mix.master.play(Ableton.voices.norwegian.veryGood),
 				])
 

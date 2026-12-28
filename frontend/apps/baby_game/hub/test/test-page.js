@@ -2,7 +2,10 @@ export default {
 	page: {
 		persistOnClose: false,
 	},
-	onDomAdd: ({ html }) => {
+	onDomAdd: ({ html, args }) => {
+		html.newWords.content = args.newWords
+		html.xpGained.content = args.xpGained
+
 		Mix.master.play(Ableton.voices.norwegian.veryGood)
 	},
 	onDomRemove: ({ html }) => {
