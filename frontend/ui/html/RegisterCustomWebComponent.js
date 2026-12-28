@@ -192,7 +192,7 @@ export async function RegisterCustomWebComponent(name, html, js = null) { // all
 				if this.isConnected {
 					if !this._didFirstDomAdd {
 						this._didFirstDomAdd = true
-						await this._onFirstDomAdd?.({ html: this, fields: this.fields })
+						await this._onFirstDomAdd?.({ html: this, fields: this.fields, args: this.args ?? null })
 					}
 					if !this.isConnected {
 						return
@@ -200,6 +200,7 @@ export async function RegisterCustomWebComponent(name, html, js = null) { // all
 					await this._onDomAdd?.({
 						html: this,
 						fields: this.fields,
+						args: this.args ?? null,
 						onDomRemove: callback => {
 							if !A.method(callback) {
 								throw new Error("onDomRemove callback must be a function")
@@ -215,7 +216,7 @@ export async function RegisterCustomWebComponent(name, html, js = null) { // all
 			await this._lifecyclePromise.add(async () => {
 				await this._setupPromise
 				try {
-					await this._onDomRemove?.({ html: this, fields: this.fields })
+					await this._onDomRemove?.({ html: this, fields: this.fields, args: this.args ?? null })
 				}
 				finally {
 					const callbacks = this._domRemoveCallbacks.reverse()

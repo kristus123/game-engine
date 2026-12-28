@@ -36,5 +36,13 @@ export default {
 		fields.dragScroll.stop()
 	},
 	methods: {
+		openTextPage: async () => {
+			const x = await Page.openAndAwaitClose("text-page", { thing: "from hub" })
+			console.log(x)
+		},
+		openTextPageAsModal: async () => {
+			const x = await Page.openAsModalFixedAndAwaitClose("text-page", { thing: "from hub" })
+			console.log(x)
+		},
 	},
 }

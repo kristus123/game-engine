@@ -27,8 +27,159 @@ export class Page {
 		}
 	}
 
-	static async open(tag) {
+	static async open(tag, args=null) { // allow-null
 		const pageTag = PageUrlHistory.pageTagForOpen(tag, this.pages)
+		return this._openPage(pageTag, args)
+	}
+
+	static async openAndAwaitClose(tag, args=null) { // allow-null
+		const pageTag = PageUrlHistory.pageTagForOpen(tag, this.pages)
+		PageAsserts.getPage(this.pages, pageTag)
+		Assert.false(this.visiblePages.some(visiblePage => visiblePage.tag == pageTag), "page is already visible")
+
+		const suspendedPages = await this.navigation.add(async () => {
+			UserInput.disable()
+			try {
+				return await this._suspendVisiblePages()
+			}
+			finally {
+				UserInput.enable()
+			}
+		})
+		const closeWaiter = this._createCloseWaiter()
+		let closeResult = null
+
+		try {
+			await this._openPage(pageTag, args, closeWaiter)
+			closeResult = await closeWaiter.promise
+		}
+		catch (error) {
+			await this._finishAwaitedOpen(suspendedPages, this.visiblePages.empty)
+			throw error
+		}
+
+		await this._finishAwaitedOpen(suspendedPages, closeResult.closeReason == "close")
+		return closeResult.result
+	}
+
+	static _createCloseWaiter() {
+		let resolve
+		let reject
+		const promise = new Promise((resolvePromise, rejectPromise) => {
+			resolve = (result, closeReason) => resolvePromise({ result, closeReason })
+			reject = rejectPromise
+		})
+		promise.catch(() => {})
+		return { promise, resolve, reject }
+	}
+
+	static async _suspendVisiblePages() {
+		const suspendedPages = this.visiblePages.map(visiblePage => {
+			const page = this.pages[visiblePage.tag]
+			return {
+				visiblePage,
+				page,
+				element: page.page,
+				options: page.options,
+				layoutElement: page.layoutElement,
+				args: page.page.args,
+				openArgs: page.page.openArgs,
+			}
+		})
+		const layouts = new Set()
+
+		for const suspendedPage of [...suspendedPages].reverse() {
+			const { visiblePage, element } = suspendedPage
+			if visiblePage.isOverlay {
+				await visiblePage.overlay.remove()
+			}
+			else {
+				await element.remove()
+				if suspendedPage.layoutElement {
+					layouts.add(suspendedPage.layoutElement)
+				}
+			}
+			await element.whenLifecycleReady()
+		}
+
+		for const layoutElement of layouts {
+			if layoutElement.isConnected {
+				await layoutElement.remove()
+				await layoutElement.whenLifecycleReady()
+			}
+		}
+
+		this.visiblePages.length = 0
+		return suspendedPages
+	}
+
+	static async _finishAwaitedOpen(suspendedPages, shouldRestore) {
+		return this.navigation.add(async () => {
+			UserInput.disable()
+			try {
+				if shouldRestore && this.visiblePages.empty {
+					await this._restoreVisiblePages(suspendedPages)
+				}
+				else {
+					await this._discardSuspendedPages(suspendedPages)
+				}
+			}
+			finally {
+				UserInput.enable()
+			}
+		})
+	}
+
+	static async _restoreVisiblePages(suspendedPages) {
+		for const suspendedPage of suspendedPages {
+			const { visiblePage, page, element, options, layoutElement } = suspendedPage
+			page.page = element
+			page.options = options
+			page.layoutElement = layoutElement
+			element.args = suspendedPage.args
+			element.openArgs = suspendedPage.openArgs
+
+			if visiblePage.isOverlay {
+				Dom.add(visiblePage.overlay)
+			}
+			else if page.layoutElement {
+				if !page.layoutElement.isConnected {
+					Dom.add(page.layoutElement)
+				}
+				await page.layoutElement.whenReady()
+				Layout.attach(page.layout, page.page)
+				await page.layoutElement.whenLifecycleReady()
+			}
+			else {
+				Dom.add(page.page)
+			}
+			await page.page.whenReady()
+			await page.page.whenLifecycleReady()
+			this.visiblePages.push(visiblePage)
+		}
+	}
+
+	static async _discardSuspendedPages(suspendedPages) {
+		for const suspendedPage of [...suspendedPages].reverse() {
+			const { visiblePage, page, element, options } = suspendedPage
+			visiblePage.closeWaiter?.resolve(undefined, "switch")
+			const isVisible = this.visiblePages.some(currentPage =>
+				currentPage.tag == visiblePage.tag && this.pages[currentPage.tag].page == element
+			)
+			if isVisible {
+				continue
+			}
+
+			await options.onToggle?.("close")
+			if !page.persistOnClose && page.page == element {
+				page.page = null
+				page.layoutElement = null
+				page.options = null
+			}
+		}
+	}
+
+	static async _openPage(pageTag, args=null, closeWaiter=null) { // allow-null
 
 		await this.navigation.add(async () => {
 			UserInput.disable()
@@ -38,7 +189,7 @@ export class Page {
 
 				// Close overlays and the active page before switching.
 				while (this.visiblePages.notEmpty) {
-					await this._close()
+					await this._close(undefined, "switch")
 				}
 
 				await Layout.removeOtherLayouts(layoutElement)
@@ -48,6 +199,8 @@ export class Page {
 					page.page = H.create(pageTag)
 					page.layoutElement = layoutElement
 				}
+				page.page.args = args
+				page.page.openArgs = args
 
 				if page.layoutElement {
 					if !page.layoutElement.isConnected {
@@ -62,9 +215,9 @@ export class Page {
 				}
 
 				page.options = await page.page.whenReady()
-				this.visiblePages.push({ tag: pageTag, isOverlay: false, layoutElement: page.layoutElement })
+				this.visiblePages.push({ tag: pageTag, isOverlay: false, layoutElement: page.layoutElement, closeWaiter })
 				await page.page.whenLifecycleReady()
-				await page.options.onToggle?.("open")
+				await page.options.onToggle?.("open", args)
 			}
 			finally {
 				UserInput.enable()
@@ -72,7 +225,17 @@ export class Page {
 		})
 	}
 
-	static async openAsModalFixed(tag) {
+	static async openAsModalFixedAndAwaitClose(tag, args=null) { // allow-null
+		const closeWaiter = this._createCloseWaiter()
+		await this._openAsModalFixed(tag, args, closeWaiter)
+		return (await closeWaiter.promise).result
+	}
+
+	static async openAsModalFixed(tag, args=null) { // allow-null
+		return this._openAsModalFixed(tag, args)
+	}
+
+	static async _openAsModalFixed(tag, args=null, closeWaiter=null) { // allow-null
 		return this.navigation.add(async () => {
 			UserInput.disable()
 			try {
@@ -83,17 +246,19 @@ export class Page {
 				if !page.persistOnClose {
 					page.page = H.create(tag)
 				}
+				page.page.args = args
+				page.page.openArgs = args
 
 				const overlay = document.createElement("overlay-fixed")
 				overlay.append(page.page)
 				const layoutElement = this.visiblePages.empty ? null : this.visiblePages.last.layoutElement
-				this.visiblePages.push({ tag, isOverlay: true, overlay, layoutElement })
+				this.visiblePages.push({ tag, isOverlay: true, overlay, layoutElement, closeWaiter })
 
 				try {
 					Dom.add(overlay)
 					page.options = await page.page.whenReady()
 					await page.page.whenLifecycleReady()
-					await page.options.onToggle?.("open")
+					await page.options.onToggle?.("open", args)
 				}
 				catch (error) {
 					await TryOrNull(async () => await page.page.remove())
@@ -104,6 +269,7 @@ export class Page {
 						page.page = null
 						page.options = null
 					}
+					closeWaiter?.reject(error)
 					throw error
 				}
 			}
@@ -113,11 +279,11 @@ export class Page {
 		})
 	}
 
-	static async close() {
+	static async close(result=undefined) { // allow-null
 		return this.navigation.add(async () => {
 			UserInput.disable()
 			try {
-				await this._close()
+				await this._close(result, "close")
 			}
 			finally {
 				UserInput.enable()
@@ -125,30 +291,37 @@ export class Page {
 		})
 	}
 
-	static async _close() {
+	static async _close(result=undefined, closeReason="switch") { // allow-null
 		Assert.false(this.visiblePages.empty, "no page is active")
 
 		const visiblePage = this.visiblePages.last
 
 		const page = this.pages[visiblePage.tag]
 
-		await page.options.onToggle?.("close")
-		await page.page.remove()
-		await page.page.whenLifecycleReady()
+		try {
+			await page.options.onToggle?.("close", result)
+			await page.page.remove()
+			await page.page.whenLifecycleReady()
 
-		if visiblePage.isOverlay {
-			await visiblePage.overlay.remove()
+			if visiblePage.isOverlay {
+				await visiblePage.overlay.remove()
+			}
+			if page.layoutElement {
+				await page.layoutElement.remove()
+				await page.layoutElement.whenLifecycleReady()
+			}
+			if !page.persistOnClose {
+				page.page = null
+				page.layoutElement = null
+				page.options = null
+			}
+			this.visiblePages.pop()
+			visiblePage.closeWaiter?.resolve(result, closeReason)
 		}
-		if page.layoutElement {
-			await page.layoutElement.remove()
-			await page.layoutElement.whenLifecycleReady()
+		catch (error) {
+			visiblePage.closeWaiter?.reject(error)
+			throw error
 		}
-		if !page.persistOnClose {
-			page.page = null
-			page.layoutElement = null
-			page.options = null
-		}
-		this.visiblePages.pop()
 	}
 
 }
