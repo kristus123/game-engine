@@ -28,12 +28,11 @@ export class Page {
 	}
 
 	static async open(tag) {
-		const stack = PageUrlHistory.stackForOpen(tag, this.pages)
+		const pageTag = PageUrlHistory.pageTagForOpen(tag, this.pages)
 
-		const pageNavigation = this.navigation.add(async () => {
+		await this.navigation.add(async () => {
 			UserInput.disable()
 			try {
-				const pageTag = stack[0].tag
 				const page = PageAsserts.getPage(this.pages, pageTag)
 				const layoutElement = page.layout ? Layout.init(page.layout) : null
 
@@ -71,9 +70,6 @@ export class Page {
 				UserInput.enable()
 			}
 		})
-
-		const modalNavigations = stack.slice(1).map(page => this.openAsModalFixed(page.tag))
-		await Promise.all([pageNavigation, ...modalNavigations])
 	}
 
 	static async openAsModalFixed(tag) {

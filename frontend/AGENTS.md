@@ -18,7 +18,7 @@ Lifecycle hooks receive `{ html, fields }`. `onFirstDomAdd` runs once; `onDomAdd
 
 ## Pages and layouts
 
-Page metadata is declared as `page: { persistOnClose: true|false }`. `Page.open(tag)` switches pages; its first call reads the page tag from the URL path, falling back to `tag`, and repeated `modal` query parameters open initial overlays. `Page.openAsModalFixed(tag)` stacks a standalone page; `Page.close()` closes the active page. Navigation uses the full tag, including `-page`. Page navigation does not update browser history or listen for `popstate`.
+Page metadata is declared as `page: { persistOnClose: true|false }`. `Page.open(tag)` switches pages; its first call reads the page tag from the URL path, falling back to `tag`. `Page.openAsModalFixed(tag)` stacks a standalone page; `Page.close()` closes the active page. Navigation uses the full tag, including `-page`. Page navigation does not update browser history or listen for `popstate`.
 
 Pages may name a shared `layout`. `Layout.init(name)` reuses one layout element per layout; pages with a shared layout cannot be custom modals. `Layout.attach()` inserts page elements before the layout's retained slot marker. Wait for a new layout's `whenReady()` before attaching a page. Navigation between pages with the same layout should keep the layout connected.
 

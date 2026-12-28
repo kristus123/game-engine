@@ -2,32 +2,21 @@ export class PageUrlHistory {
 
 	static hasOpened = false
 
-	static stackForOpen(defaultTag, pages) {
+	static pageTagForOpen(defaultTag, pages) {
 		if this.hasOpened {
-			return [{ tag: defaultTag, isOverlay: false }]
+			return defaultTag
 		}
 
-		const stack = this.stackFromUrl(defaultTag)
-
-		const tags = new Set()
-		for const pageEntry of stack {
-			const page = PageAsserts.getPage(pages, pageEntry.tag)
-			Assert.false(tags.has(pageEntry.tag), "page is already visible")
-			Assert.false(pageEntry.isOverlay && page.layout != null, "pages with a shared layout cannot open as custom overlays")
-			tags.add(pageEntry.tag)
-		}
-
+		const pageTag = this.pageTagFromUrl(defaultTag)
+		PageAsserts.getPage(pages, pageTag)
 		this.hasOpened = true
-		return stack
+		return pageTag
 	}
 
-	static stackFromUrl(defaultTag) {
+	static pageTagFromUrl(defaultTag) {
 		const url = new URL(window.location.href)
 		const path = url.pathname == "/index.html" ? "" : decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, "")
-		return [
-			{ tag: path || defaultTag, isOverlay: false },
-			...url.searchParams.getAll("modal").map(name => ({ tag: name, isOverlay: true })),
-		]
+		return path || defaultTag
 	}
 
 }

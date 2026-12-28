@@ -405,23 +405,21 @@ test("closing a modal preserves the underlying page without changing the URL", a
 	assert.equal(connections.filter(([tag, connected]) => tag == "hub-page" && !connected).length, 0)
 })
 
-test("direct modal links open a page with stacked initial overlays", async () => {
+test("modal URL parameters do not open overlays", async () => {
 	const initialUrl = "http://localhost:5050/hub-page?modal=chat-page&modal=confirm-page"
 	const { Page, browser } = fixture({}, initialUrl)
 	Page.init("chat-page", { persistOnClose: true, assertKeyPresent() {} })
 	Page.init("confirm-page", { persistOnClose: false, assertKeyPresent() {} })
 	await Page.open("game-page")
-	assert.equal(Page.activeTag, "confirm-page")
-	await Page.close()
-	assert.equal(Page.activeTag, "chat-page")
-	await Page.close()
 	assert.equal(Page.activeTag, "hub-page")
+	assert.deepEqual(Array.from(Page.visiblePages, page => page.tag), ["hub-page"])
 	assert.equal(browser.location.href, initialUrl)
 })
 
-test("unknown page paths and duplicate modal paths are rejected before navigation", async () => {
+test("unknown page paths and opening an active page as a modal are rejected", async () => {
 	const unknown = fixture({}, "http://localhost:5050/missing")
 	await assert.rejects(unknown.Page.open("hub-page"), /Unknown page/)
 	const duplicate = fixture({}, "http://localhost:5050/hub-page?modal=hub-page")
-	await assert.rejects(duplicate.Page.open("hub-page"), /already visible/)
+	await duplicate.Page.open("hub-page")
+	await assert.rejects(duplicate.Page.openAsModalFixed("hub-page"), /page is already visible/)
 })
