@@ -11,11 +11,14 @@ export class Page {
 	}
 
 	static get active() {
-		return this.pages[PageAsserts.activeTag(this.activeTag)]
+		Assert.value(this.activeTag)
+
+		return this.pages[this.activeTag]
 	}
 
 	static init(tag, o) {
-		PageAsserts.registerPage(tag, o, this.pages)
+		PageAsserts.init(tag, o, this.pages)
+
 		this.pages[tag] = {
 			page: o.persistOnClose ? H.create(tag) : null,
 			persistOnClose: o.persistOnClose,
@@ -77,7 +80,10 @@ export class Page {
 		return this.navigation.add(async () => {
 			UserInput.disable()
 			try {
-				const page = PageAsserts.overlayPage(this.pages, this.visiblePages, tag)
+				const page = PageAsserts.getPage(this.pages, tag)
+				Assert.false(this.visiblePages.some(visiblePage => visiblePage.tag == tag), "page is already visible")
+				Assert.false(page.layoutElement != null || page.layout != null, "pages with a shared layout cannot open as custom overlays")
+
 				if !page.persistOnClose {
 					page.page = H.create(tag)
 				}
@@ -124,9 +130,13 @@ export class Page {
 	}
 
 	static async _close() {
-		const visiblePage = PageAsserts.activePage(this.visiblePages)
+		Assert.false(this.visiblePages.empty, "no page is active")
+
+		const visiblePage = this.visiblePages.last
+
 		const page = this.pages[visiblePage.tag]
 
+		await page.options.onToggle?.("close")
 		await page.page.remove()
 		await page.page.whenLifecycleReady()
 

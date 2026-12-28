@@ -8,7 +8,15 @@ export class PageUrlHistory {
 		}
 
 		const stack = this.stackFromUrl(defaultTag)
-		PageAsserts.validateStack(pages, stack)
+
+		const tags = new Set()
+		for const pageEntry of stack {
+			const page = PageAsserts.getPage(pages, pageEntry.tag)
+			Assert.false(tags.has(pageEntry.tag), "page is already visible")
+			Assert.false(pageEntry.isOverlay && page.layout != null, "pages with a shared layout cannot open as custom overlays")
+			tags.add(pageEntry.tag)
+		}
+
 		this.hasOpened = true
 		return stack
 	}
