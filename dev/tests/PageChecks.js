@@ -7,6 +7,10 @@ import { TranspileContent } from "../transpiler/TranspileContent.js"
 function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 	const file = new URL("../../frontend/ui/page/Page.js", import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
+	const assertsFile = new URL("../../frontend/ui/page/PageAsserts.js", import.meta.url)
+	const assertsSource = TranspileContent(assertsFile.pathname, readFileSync(assertsFile, "utf8"), [])
+	const historyFile = new URL("../../frontend/ui/page/PageUrlHistory.js", import.meta.url)
+	const historySource = TranspileContent(historyFile.pathname, readFileSync(historyFile, "utf8"), [])
 	const layoutFile = new URL("../../frontend/ui/layout/Layout.js", import.meta.url)
 	const layoutSource = TranspileContent(layoutFile.pathname, readFileSync(layoutFile, "utf8"), [])
 	const events = []
@@ -80,49 +84,14 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 		}
 		return node
 	}
-	const listeners = {}
-	const browser = { location: { href: initialUrl }, addEventListener: (name, callback) => {
-		listeners[name] = callback
-	} }
-	const entries = [{ state: null, url: initialUrl }]
-	let cursor = 0
-	const travel = delta => {
-		if (cursor + delta < 0 || cursor + delta >= entries.length) {
-			return
-		}
-		cursor += delta
-		browser.location.href = entries[cursor].url
-		queueMicrotask(() => listeners.popstate?.({ state: entries[cursor].state }))
-	}
-	browser.history = {
-		get state() {
-			return entries[cursor].state
-		},
-		get length() {
-			return entries.length
-		},
-		pushState: (state, _title, url) => {
-			entries.splice(cursor + 1)
-			entries.push({ state: structuredClone(state), url: String(url) })
-			cursor++
-			browser.location.href = String(url)
-		},
-		replaceState: (state, _title, url) => {
-			entries[cursor] = { state: structuredClone(state), url: String(url) }
-			browser.location.href = String(url)
-		},
-		back: () => travel(-1),
-		forward: () => travel(1),
-	}
+	const browser = { location: { href: initialUrl } }
 	const { Page, Layout } = runInNewContext(`
-		Object.defineProperties(Object.prototype, {
-			assertKeyPresent: { value(key) { Assert.true(Object.hasOwn(this, key)) } },
-			assertKeyMissing: { value(key) { Assert.true(!Object.hasOwn(this, key)) } },
-		})
 		Object.defineProperties(Array.prototype, {
 			empty: { get() { return this.length == 0 } },
 			last: { get() { Assert.true(this.length > 0); return this.at(-1) } },
 		})
+		${assertsSource.replace("export class", "class")}
+		${historySource.replace("export class", "class")}
 		${layoutSource.replace("export class", "class")}
 		${source.replace("export class", "class")}
 		({ Page, Layout })
@@ -147,6 +116,14 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 		} },
 		Dom: { add: element => setConnected(element, true) },
 		UserInput: { disable() {}, enable() {} },
+		PromiseQueue: () => {
+			let pending = Promise.resolve()
+			return { add: callback => {
+				const result = pending.then(callback)
+				pending = result.catch(() => {})
+				return result
+			} }
+		},
 	})
 	for (const tag of ["hub-page", "game-page"]) {
 		Page.init(tag, { persistOnClose: tag == "hub-page", assertKeyPresent() {} })
@@ -259,15 +236,15 @@ test("pages can be mounted inside a persistent layout", async () => {
 	assert.deepEqual(layout.children, [Page.active.page])
 })
 
-test("a retained layout is removed when a page uses another layout", async () => {
+test("a page close always removes its layout", async () => {
 	const { Page } = fixture()
 	Page.init("laid-page", { persistOnClose: true, layout: "pretty-layout", assertKeyPresent() {} })
 	await Page.open("laid-page")
 	const layout = Page.visiblePages.last.layoutElement
 
-	await Page.close({ keepLayout: true })
+	await Page.close()
 	assert.equal(Page.visiblePages.empty, true)
-	assert.equal(layout.isConnected, true)
+	assert.equal(layout.isConnected, false)
 
 	await Page.open("hub-page")
 	assert.equal(layout.isConnected, false)
@@ -403,82 +380,48 @@ test("closing during modal opening waits and restores the underlying page", asyn
 	assert.equal(Page.pages["overlay-page"].page, null)
 })
 
-test("page URLs support direct paths and native Back and Forward", async () => {
+test("page URLs select the initial page without tracking later page actions", async () => {
 	const { Page, browser } = fixture({}, "http://localhost:5050/game-page?keep=yes")
-	await Page.start("hub-page")
+	await Page.open("hub-page")
 	assert.equal(Page.activeTag, "game-page")
 	await Page.open("hub-page")
-	assert.equal(new URL(browser.location.href).pathname, "/hub-page")
+	assert.equal(new URL(browser.location.href).pathname, "/game-page")
 	assert.equal(new URL(browser.location.href).searchParams.get("keep"), "yes")
-	browser.history.back()
-	await new Promise(resolve => setImmediate(resolve))
-	await Page.navigation
-	assert.equal(Page.activeTag, "game-page")
-	browser.history.forward()
-	await new Promise(resolve => setImmediate(resolve))
-	await Page.navigation
 	assert.equal(Page.activeTag, "hub-page")
 })
 
-test("modal Back, Forward, and Close preserve the underlying page", async () => {
+test("closing a modal preserves the underlying page without changing the URL", async () => {
 	const { Page, browser, connections } = fixture()
 	Page.init("chat-page", { persistOnClose: true, assertKeyPresent() {} })
-	await Page.start("hub-page")
+	const initialUrl = browser.location.href
+	await Page.open("hub-page")
 	const background = Page.active.page
 	await Page.openAsModalFixed("chat-page")
-	assert.equal(new URL(browser.location.href).searchParams.get("modal"), "chat-page")
-	browser.history.back()
-	await new Promise(resolve => setImmediate(resolve))
-	await Page.navigation
-	assert.equal(Page.active.page, background)
-	browser.history.forward()
-	await new Promise(resolve => setImmediate(resolve))
-	await Page.navigation
+	assert.equal(browser.location.href, initialUrl)
 	assert.equal(Page.activeTag, "chat-page")
 	await Page.close()
 	assert.equal(Page.active.page, background)
-	assert.equal(new URL(browser.location.href).searchParams.has("modal"), false)
+	assert.equal(browser.location.href, initialUrl)
 	assert.equal(connections.filter(([tag, connected]) => tag == "hub-page" && !connected).length, 0)
 })
 
-test("direct modal links create a base history entry and stacked modals restore", async () => {
-	const { Page, browser } = fixture({}, "http://localhost:5050/hub-page?modal=chat-page&modal=confirm-page")
+test("direct modal links open a page with stacked initial overlays", async () => {
+	const initialUrl = "http://localhost:5050/hub-page?modal=chat-page&modal=confirm-page"
+	const { Page, browser } = fixture({}, initialUrl)
 	Page.init("chat-page", { persistOnClose: true, assertKeyPresent() {} })
 	Page.init("confirm-page", { persistOnClose: false, assertKeyPresent() {} })
-	await Page.start("game-page")
-	assert.equal(browser.history.length, 3)
+	await Page.open("game-page")
 	assert.equal(Page.activeTag, "confirm-page")
 	await Page.close()
 	assert.equal(Page.activeTag, "chat-page")
 	await Page.close()
 	assert.equal(Page.activeTag, "hub-page")
-})
-
-test("reload restores a modal URL without adding history entries", async () => {
-	const { Page, browser } = fixture({}, "http://localhost:5050/hub-page?modal=chat-page")
-	Page.init("chat-page", { persistOnClose: true, assertKeyPresent() {} })
-	browser.history.replaceState({ pageNavigation: { stack: [{ tag: "hub-page", isOverlay: false }], previous: null } }, "", browser.location.href)
-	await Page.start("hub-page")
-	assert.equal(browser.history.length, 1)
-	assert.equal(Page.activeTag, "chat-page")
+	assert.equal(browser.location.href, initialUrl)
 })
 
 test("unknown page paths and duplicate modal paths are rejected before navigation", async () => {
 	const unknown = fixture({}, "http://localhost:5050/missing")
-	assert.throws(() => unknown.Page.start("hub-page"), /Unknown page/)
+	await assert.rejects(unknown.Page.open("hub-page"), /Unknown page/)
 	const duplicate = fixture({}, "http://localhost:5050/hub-page?modal=hub-page")
-	assert.throws(() => duplicate.Page.start("hub-page"), /already visible/)
-})
-
-test("malformed history URLs recover without blocking later navigation", async () => {
-	const { Page, browser } = fixture()
-	await Page.start("hub-page")
-	browser.history.pushState({}, "", "http://localhost:5050/%ZZ")
-	browser.history.pushState({}, "", "http://localhost:5050/hub-page")
-	browser.history.back()
-	await new Promise(resolve => setImmediate(resolve))
-	await Page.navigation
-	assert.equal(new URL(browser.location.href).pathname, "/hub-page")
-	await Page.open("game-page")
-	assert.equal(Page.activeTag, "game-page")
+	await assert.rejects(duplicate.Page.open("hub-page"), /already visible/)
 })

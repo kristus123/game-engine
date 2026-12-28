@@ -79,23 +79,23 @@ Font.use("VT323")
 
 
 // CanvasGame()
-// await Page.start("viewer-page")
+// await Page.open("viewer-page")
 
 
 switch Netlify.name {
 	case "romskip-streamer" {
-		await Page.start("streamer-page")
+		await Page.open("streamer-page")
 	}
 	case "romskip" {
-		await Page.start("viewer-page")
+		await Page.open("viewer-page")
 	}
 	case "samisk-demo" {
-		await Page.start("start-page")
+		await Page.open("start-page")
 	}
 	case "kristian-translate" {
-		await Page.start("translate-page")
+		await Page.open("translate-page")
 	}
 	default {
-		await Page.start("streamer-page")
+		await Page.open("streamer-page")
 	}
 }

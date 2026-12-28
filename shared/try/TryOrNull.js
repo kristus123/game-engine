@@ -1,6 +1,6 @@
-export function TryOrNull(callback) {
+export async function TryOrNull(callback) {
 	try {
-		return callback()
+		return await callback()
 	}
 	catch (e) {
 		console.log(e)
