@@ -19,6 +19,7 @@ export default {
 			html.sun.style.setProperty("--parallax-offset", `${Math.round(-scrollPosition * 0.1)}px`)
 		})
 
+		console.log(Folders.mini_games)
 		for const folder of Object.keys(Folders.mini_games) {
 			html.list.add(H.create("hub-card", {
 				data: {
