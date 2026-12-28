@@ -1,13 +1,16 @@
 export class PlayMiniGame {
 	static async start(name) {
-		const x = await Page.openAndAwaitClose(name, words)
-		Assert.fieldsPresent(x, "won", "xpGained")
 
-		Player.updateStats(x.xpGained)
+		const words = SamiCards.wordsToPractice
+		const r = Assert.fieldsPresent(await Page.openAndAwaitClose(name, words), [
+			"won",
+			"xpGained",
+		])
 
-		if x.won {
+		if r.won {
+			Player.updateStats(r.xpGained)
 			await Page.openAndAwaitClose("test-page", {
-				xpGained: x.xpGained, 
+				xpGained: r.xpGained,
 				newWords: 5,
 			})
 		}

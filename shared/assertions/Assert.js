@@ -1,4 +1,16 @@
 export class Assert {
+	static fieldsPresent(value, fields) {
+		Assert.object(value)
+		Assert.array(fields)
+
+		const missing = fields.filter(field => !Object.hasOwn(value, field))
+
+		if (missing.length > 0) {
+			throw new Error(`Missing required fields: ${missing.join(", ")}`)
+		}
+
+		return value
+	}
 
 	static blob(x) {
 		if (x instanceof Blob) {

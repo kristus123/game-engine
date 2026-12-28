@@ -6,20 +6,16 @@ export default {
 	onDomAdd: async ({ html, args }) => {
 		const asyncLock = AsyncLock()
 
-		for (const info of [
-			SamiCards.reindeer,
-			// SamiCards.mouse,
-			// SamiCards.fish,
-		]) {
+		for (const word of args) {
 			Iterate(2, () => {
 				html.cards.add(H.create("flip-card", {
 					slots: {
 						front: "?",
-						back: info.name,
-						src: info.src,
+						back: word.name,
+						src: word.src,
 					},
 					data: {
-						name: info.name,
+						name: word.name,
 						clicked: "false",
 						found: "false",
 					},
@@ -29,7 +25,7 @@ export default {
 						}
 
 						e.data.clicked = "true"
-						info.forcePlay()
+						word.forcePlay()
 
 						const clickedCards = html.cards.filter(c => c.data.clicked == "true")
 						if clickedCards.length < 2 {
