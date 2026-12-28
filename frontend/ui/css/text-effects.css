@@ -1,0 +1,19 @@
+[bouncy] {
+    display: inline-block;
+    animation: bouncy 1.0s ease-in-out infinite;
+}
+
+@keyframes bouncy {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    30% {
+        transform: translateY(10px) scale(1.2);
+    }
+    50% {
+        transform: translateY(0) scale(0.95, 1.05);
+    }
+    70% {
+        transform: translateY(-10px);
+    }
+}

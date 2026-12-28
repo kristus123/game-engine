@@ -53,10 +53,8 @@ await Promise.all([
 	Retry(100, async i => {
 		loadingText.content = i + " attempts at setting up token and socket connection"
 
-		await Promise.all([
-			Network.httpCheck(),
-			Token.init(),
-		])
+		await Network.httpCheck()
+		await Token.init()
 
 		Log.sendConsoleToServer()
 
@@ -79,7 +77,7 @@ Font.use("VT323")
 
 
 // CanvasGame()
-await Page.open("hub-page")
+await Page.go(Url.pageTag || "hub-page")
 
 
 // switch Netlify.name {

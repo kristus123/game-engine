@@ -3,18 +3,18 @@ export default {
 		persistOnClose: false,
 		layout: "mini-game-layout",
 	},
-	onDomAdd: async ({ html }) => {
+	onDomAdd: async ({ html, args }) => {
 		const asyncLock = AsyncLock()
 
 		for (const info of [
 			SamiCards.reindeer,
 			SamiCards.mouse,
-			SamiCards.one,
-			SamiCards.blue,
-			SamiCards.dog,
-			SamiCards.fish,
-			SamiCards.cat,
-			SamiCards.cold,
+			// SamiCards.one,
+			// SamiCards.blue,
+			// SamiCards.dog,
+			// SamiCards.fish,
+			// SamiCards.cat,
+			// SamiCards.cold,
 		]) {
 			Iterate(2, () => {
 				html.cards.add(H.create("flip-card", {
@@ -55,10 +55,8 @@ export default {
 							clickedCards.forEach(c => c.data.clicked = "false")
 
 							if html.cards.every(c => c.data.found == "true") {
-								Mix.fx.clearQueue()
 								await SamiCards.veryGood.forcePlay()
-								await html.play("moveOut")
-								Page.open("find-pair-page")
+								await Page.open("test-page")
 							}
 						})
 					}

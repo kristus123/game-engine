@@ -21,7 +21,7 @@ export default {
 		const sizer = html.querySelector(".sizer")
 		const source = Assert.string(html.getAttribute("src"))
 		const imageSource = resolveSource(source)
-		const fitAttribute = ["fill", "stretch", "cover", "contain"].find(attribute => html.hasAttribute(attribute))
+		const fitAttribute = ["fill-and-crop", "fill", "stretch", "cover", "contain"].find(attribute => html.hasAttribute(attribute))
 		const scale = Number(html.getAttribute("scale") ?? "1")
 		Assert.true(Number.isInteger(scale) && scale > 0, "infinite-img scale must be a positive integer")
 		const speed = html.getAttribute("speed")

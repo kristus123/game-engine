@@ -11,7 +11,7 @@ export class LowLevelHttpClient {
 		Assert.either(method, ["GET", "POST"])
 
 		try {
-			if Network.offline {
+			if Network.offline && routeName != "ping" {
 				console.warn("network is offline, fetch might not work")
 			}
 

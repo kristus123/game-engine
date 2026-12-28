@@ -7,10 +7,10 @@ import { TranspileContent } from "../transpiler/TranspileContent.js"
 function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 	const file = new URL("../../frontend/ui/page/Page.js", import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
+	const urlFile = new URL("../../frontend/Url.js", import.meta.url)
+	const urlSource = TranspileContent(urlFile.pathname, readFileSync(urlFile, "utf8"), [])
 	const assertsFile = new URL("../../frontend/ui/page/PageAsserts.js", import.meta.url)
 	const assertsSource = TranspileContent(assertsFile.pathname, readFileSync(assertsFile, "utf8"), [])
-	const historyFile = new URL("../../frontend/ui/page/PageUrlHistory.js", import.meta.url)
-	const historySource = TranspileContent(historyFile.pathname, readFileSync(historyFile, "utf8"), [])
 	const layoutFile = new URL("../../frontend/ui/layout/Layout.js", import.meta.url)
 	const layoutSource = TranspileContent(layoutFile.pathname, readFileSync(layoutFile, "utf8"), [])
 	const events = []
@@ -85,16 +85,27 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 		return node
 	}
 	const browser = { location: { href: initialUrl } }
-	const { Page, Layout } = runInNewContext(`
+	Object.defineProperty(browser.location, "pathname", {
+		get() { return new URL(this.href).pathname },
+	})
+	browser.history = {
+		state: null,
+		replaceState(state, title, href) {
+			this.state = state
+			browser.location.href = href
+		},
+	}
+	const { Page, Layout, Url } = runInNewContext(`
 		Object.defineProperties(Array.prototype, {
 			empty: { get() { return this.length == 0 } },
+			notEmpty: { get() { return !this.empty } },
 			last: { get() { Assert.true(this.length > 0); return this.at(-1) } },
 		})
+		${urlSource.replace("export class", "class")}
 		${assertsSource.replace("export class", "class")}
-		${historySource.replace("export class", "class")}
 		${layoutSource.replace("export class", "class")}
 		${source.replace("export class", "class")}
-		({ Page, Layout })
+		({ Page, Layout, Url })
 	`, {
 		window: browser,
 		URL,
@@ -128,7 +139,7 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 	for (const tag of ["hub-page", "game-page"]) {
 		Page.init(tag, { persistOnClose: tag == "hub-page", assertKeyPresent() {} })
 	}
-	return { Page, Layout, events, created, connections, createNode, browser }
+	return { Page, Layout, Url, events, created, connections, createNode, browser }
 }
 
 test("page records retain callbacks and persistent elements across navigation", async () => {
@@ -380,46 +391,73 @@ test("closing during modal opening waits and restores the underlying page", asyn
 	assert.equal(Page.pages["overlay-page"].page, null)
 })
 
-test("page URLs select the initial page without tracking later page actions", async () => {
-	const { Page, browser } = fixture({}, "http://localhost:5050/game-page?keep=yes")
+test("page navigation updates the URL and preserves query parameters and fragments", async () => {
+	const { Page, browser } = fixture({}, "http://localhost:5050/game-page?keep=yes#details")
 	await Page.open("hub-page")
-	assert.equal(Page.activeTag, "game-page")
-	await Page.open("hub-page")
-	assert.equal(new URL(browser.location.href).pathname, "/game-page")
-	assert.equal(new URL(browser.location.href).searchParams.get("keep"), "yes")
 	assert.equal(Page.activeTag, "hub-page")
+	assert.equal(new URL(browser.location.href).pathname, "/hub-page")
+	assert.equal(new URL(browser.location.href).searchParams.get("keep"), "yes")
+	assert.equal(new URL(browser.location.href).hash, "#details")
+	await Page.go("game-page")
+	assert.equal(Page.activeTag, "game-page")
+	assert.equal(new URL(browser.location.href).pathname, "/game-page")
+	await Page.open("hub-page")
+	assert.equal(new URL(browser.location.href).pathname, "/hub-page")
+	assert.equal(new URL(browser.location.href).searchParams.get("keep"), "yes")
+	assert.equal(new URL(browser.location.href).hash, "#details")
+	await Page.close()
+	assert.equal(new URL(browser.location.href).pathname, "/")
+	assert.equal(new URL(browser.location.href).searchParams.get("keep"), "yes")
+	assert.equal(new URL(browser.location.href).hash, "#details")
+})
+
+test("awaited page navigation restores the previous route when it closes", async () => {
+	const { Page, browser } = fixture({}, "http://localhost:5050/hub-page?keep=yes#return")
+	await Page.open("hub-page")
+	const waiting = Page.openAndAwaitClose("game-page")
+	await new Promise(resolve => setTimeout(resolve, 0))
+
+	assert.equal(Page.activeTag, "game-page")
+	assert.equal(new URL(browser.location.href).pathname, "/game-page")
+	await Page.close("done")
+	assert.equal(await waiting, "done")
+	assert.equal(Page.activeTag, "hub-page")
+	assert.equal(new URL(browser.location.href).pathname, "/hub-page")
+	assert.equal(new URL(browser.location.href).searchParams.get("keep"), "yes")
+	assert.equal(new URL(browser.location.href).hash, "#return")
 })
 
 test("closing a modal preserves the underlying page without changing the URL", async () => {
-	const { Page, browser, connections } = fixture()
+	const { Page, browser, connections } = fixture({}, "http://localhost:5050/hub-page?keep=yes")
 	Page.init("chat-page", { persistOnClose: true, assertKeyPresent() {} })
-	const initialUrl = browser.location.href
 	await Page.open("hub-page")
+	const pageUrl = browser.location.href
 	const background = Page.active.page
 	await Page.openAsModalFixed("chat-page")
-	assert.equal(browser.location.href, initialUrl)
+	assert.equal(browser.location.href, pageUrl)
 	assert.equal(Page.activeTag, "chat-page")
 	await Page.close()
 	assert.equal(Page.active.page, background)
-	assert.equal(browser.location.href, initialUrl)
+	assert.equal(browser.location.href, pageUrl)
 	assert.equal(connections.filter(([tag, connected]) => tag == "hub-page" && !connected).length, 0)
 })
 
-test("modal URL parameters do not open overlays", async () => {
+test("URL parameters do not open overlays and are preserved by page navigation", async () => {
 	const initialUrl = "http://localhost:5050/hub-page?modal=chat-page&modal=confirm-page"
 	const { Page, browser } = fixture({}, initialUrl)
 	Page.init("chat-page", { persistOnClose: true, assertKeyPresent() {} })
 	Page.init("confirm-page", { persistOnClose: false, assertKeyPresent() {} })
 	await Page.open("game-page")
-	assert.equal(Page.activeTag, "hub-page")
-	assert.deepEqual(Array.from(Page.visiblePages, page => page.tag), ["hub-page"])
-	assert.equal(browser.location.href, initialUrl)
+	assert.equal(Page.activeTag, "game-page")
+	assert.deepEqual(Array.from(Page.visiblePages, page => page.tag), ["game-page"])
+	assert.equal(new URL(browser.location.href).pathname, "/game-page")
+	assert.equal(new URL(browser.location.href).search, "?modal=chat-page&modal=confirm-page")
 })
 
-test("unknown page paths and opening an active page as a modal are rejected", async () => {
+test("unknown page tags and opening an active page as a modal are rejected", async () => {
 	const unknown = fixture({}, "http://localhost:5050/missing")
-	await assert.rejects(unknown.Page.open("hub-page"), /Unknown page/)
+	await assert.rejects(unknown.Page.go("missing-page"), /Unknown page/)
 	const duplicate = fixture({}, "http://localhost:5050/hub-page?modal=hub-page")
-	await duplicate.Page.open("hub-page")
+	await duplicate.Page.go("hub-page")
 	await assert.rejects(duplicate.Page.openAsModalFixed("hub-page"), /page is already visible/)
 })

@@ -3,12 +3,24 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { TranspileContent } from "../transpiler/TranspileContent.js"
 
-async function fixture(definition) {
-	const file = new URL("../../frontend/ui/html/RegisterCustomWebComponent.js", import.meta.url)
+function loadClass(fileName, className, dependencies) {
+	const file = new URL(`../../frontend/ui/html/register-custom-web-component/${fileName}`, import.meta.url)
+	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
+		.replace("export class", "class")
+	const values = { SuperClass: class {}, ...dependencies }
+	return new Function(...Object.keys(values), source + `\nreturn ${className}`)(...Object.values(values))
+}
+
+function loadFunction(fileName, functionName, dependencies) {
+	const file = new URL(`../../frontend/ui/html/register-custom-web-component/${fileName}`, import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
 		.replace("export async function", "async function")
-		.replace("await import(js)", "await loadModule(js)")
-	let ElementClass
+		.replace("export function", "function")
+	const values = { SuperClass: class {}, ...dependencies }
+	return new Function(...Object.keys(values), source + `\nreturn ${functionName}`)(...Object.values(values))
+}
+
+async function fixture(definition) {
 	class Element {
 		childNodes = []
 		attributes = []
@@ -18,46 +30,87 @@ async function fixture(definition) {
 		querySelectorAll() {
 			return []
 		}
+		getAttribute() {
+			return null
+		}
 
 		walk() {}
 		remove() {
-			this.isConnected = false
+			const parent = this.parentNode
+			const removal = this.isConnected && typeof this.onRemove == "function"
+				? this.onRemove({ element: this, parent })
+				: null
+			return Promise.resolve(removal).then(() => {
+				if (this.parentNode == parent) {
+					this.isConnected = false
+				}
+				return this
+			})
 		}
 	}
-	const dependencies = {
-		loadModule: async () => ({ default: definition }),
-		document: { createElement: () => ({ content: { append() {}, cloneNode() {
-			return { firstElementChild: { attributes: [] }, querySelectorAll: () => [] }
-		} } }) },
-		DOMParser: class {
-			parseFromString() {
-				return { body: { children: [] } }
-			}
-		},
-		HTMLElement: Element,
-		customElements: { define: (name, component) => ElementClass = component },
-		CustomElementHelper: { createSetState: () => () => {}, exposeFields() {} },
-		PromiseQueue: () => {
-			let pending = Promise.resolve()
-			return { add: callback => pending = pending.then(callback) }
-		},
-		IfCondition: { validate: Boolean },
-		A: {
-			method: value => typeof value == "function",
-			promise: value => value != null && typeof value.then == "function",
-			string: value => typeof value == "string",
-			value: value => value != null,
-		},
-		Assert: {
-			notNull: value => assert.notEqual(value, null),
-			string: value => assert.equal(typeof value, "string"),
-			value: value => assert.ok(value),
-			object: value => assert.equal(Object.getPrototypeOf(value), Object.prototype),
-			false: (value, message) => assert.ok(!value, message),
-		},
+	const document = {
+		createElement: () => ({
+			content: {
+				append() {},
+				cloneNode() {
+					return { firstElementChild: { attributes: [] }, querySelectorAll: () => [] }
+				},
+			},
+		}),
 	}
-	const register = new Function(...Object.keys(dependencies), source + "\nreturn RegisterCustomWebComponent")(...Object.values(dependencies))
-	await register("fields-example", "", definition ? "example.js" : null)
+	const DOMParser = class {
+		parseFromString() {
+			return { body: { children: [] } }
+		}
+	}
+	const CustomElementHelper = { createSetState: () => () => {}, exposeFields() {} }
+	const InjectAttributeLogicToHtml = () => {}
+	const PromiseQueue = () => {
+		let pending = Promise.resolve()
+		return { add: callback => pending = pending.then(callback) }
+	}
+	const IfCondition = { validate: Boolean }
+	const A = {
+		method: value => typeof value == "function",
+		promise: value => value != null && typeof value.then == "function",
+		string: value => typeof value == "string",
+		value: value => value != null,
+	}
+	const Assert = {
+		notNull: value => assert.notEqual(value, null),
+		string: value => assert.equal(typeof value, "string"),
+		value: value => assert.ok(value),
+		object: value => assert.equal(Object.getPrototypeOf(value), Object.prototype),
+		false: (value, message) => assert.ok(!value, message),
+	}
+	const sharedDependencies = { A, Assert, IfCondition }
+	const CustomElementOptions = loadClass("CustomElementOptions.js", "CustomElementOptions", sharedDependencies)
+	const CustomElementTemplate = loadClass("CustomElementTemplate.js", "CustomElementTemplate", {
+		document,
+		DOMParser,
+		Node: { ELEMENT_NODE: 1 },
+		Assert,
+		InjectAttributeLogicToHtml,
+		IfCondition,
+	})
+	const CustomElementSetup = loadFunction("CustomElementSetup.js", "CustomElementSetup", {
+		CustomElementOptions,
+		CustomElementTemplate,
+		CustomElementHelper,
+		InjectAttributeLogicToHtml,
+		...sharedDependencies,
+	})
+	const CustomElementClass = loadFunction("CustomElementClass.js", "CustomElementClass", {
+		HTMLElement: Element,
+		CustomElementOptions,
+		CustomElementSetup,
+		PromiseQueue,
+		A,
+		Assert,
+		IfCondition,
+	})
+	const template = CustomElementTemplate.create("")
+	const ElementClass = CustomElementClass("fields-example", template, definition)
 	return () => new ElementClass()
 }
 
@@ -130,6 +183,39 @@ test("all DOM hooks share mutable fields with html.fields across reconnections",
 	await connect(element)
 	assert.equal(fields.x, 150)
 	assert.deepEqual(events, [["first", element, fields], ["add", element, fields], ["remove", element, fields], ["add", element, fields]])
+})
+
+test("onDomRemove is awaited before an element detaches", async () => {
+	const events = []
+	let finishRemoval
+	const removalGate = new Promise(resolve => finishRemoval = resolve)
+	const create = await fixture({
+		onDomRemove: async ({ html, args }) => {
+			assert.equal(args, "open args")
+			assert.equal(html.isConnected, true)
+			events.push("start")
+			await removalGate
+			events.push("finish")
+		},
+	})
+	const element = create()
+	await connect(element)
+	element.args = "open args"
+
+	const removal = element.remove()
+	await new Promise(resolve => setTimeout(resolve, 0))
+	assert.deepEqual(events, ["start"])
+	assert.equal(element.isConnected, true)
+	const overlappingRemoval = element.remove()
+	assert.equal(element.isConnected, true)
+
+	finishRemoval()
+	await Promise.all([removal, overlappingRemoval])
+	assert.deepEqual(events, ["start", "finish"])
+	assert.equal(element.isConnected, false)
+	await disconnect(element)
+
+	assert.deepEqual(events, ["start", "finish"])
 })
 
 test("object-style callbacks are bound to their component instance", async () => {

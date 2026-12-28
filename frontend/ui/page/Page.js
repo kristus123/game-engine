@@ -28,15 +28,18 @@ export class Page {
 	}
 
 	static async open(tag, args=null) { // allow-null
-		const pageTag = PageUrlHistory.pageTagForOpen(tag, this.pages)
-		return this._openPage(pageTag, args)
+		return this._openPage(tag, args)
+	}
+
+	static go(tag, args=null) { // allow-null
+		return this.open(tag, args)
 	}
 
 	static async openAndAwaitClose(tag, args=null) { // allow-null
-		const pageTag = PageUrlHistory.pageTagForOpen(tag, this.pages)
-		PageAsserts.getPage(this.pages, pageTag)
-		Assert.false(this.visiblePages.some(visiblePage => visiblePage.tag == pageTag), "page is already visible")
+		PageAsserts.getPage(this.pages, tag)
+		Assert.false(this.visiblePages.some(visiblePage => visiblePage.tag == tag), "page is already visible")
 
+		const previousPageTag = Url.pageTag
 		const suspendedPages = await this.navigation.add(async () => {
 			UserInput.disable()
 			try {
@@ -50,15 +53,15 @@ export class Page {
 		let closeResult = null
 
 		try {
-			await this._openPage(pageTag, args, closeWaiter)
+			await this._openPage(tag, args, closeWaiter)
 			closeResult = await closeWaiter.promise
 		}
 		catch (error) {
-			await this._finishAwaitedOpen(suspendedPages, this.visiblePages.empty)
+			await this._finishAwaitedOpen(suspendedPages, this.visiblePages.empty, previousPageTag)
 			throw error
 		}
 
-		await this._finishAwaitedOpen(suspendedPages, closeResult.closeReason == "close")
+		await this._finishAwaitedOpen(suspendedPages, closeResult.closeReason == "close", previousPageTag)
 		return closeResult.result
 	}
 
@@ -113,12 +116,13 @@ export class Page {
 		return suspendedPages
 	}
 
-	static async _finishAwaitedOpen(suspendedPages, shouldRestore) {
+	static async _finishAwaitedOpen(suspendedPages, shouldRestore, previousPageTag) {
 		return this.navigation.add(async () => {
 			UserInput.disable()
 			try {
 				if shouldRestore && this.visiblePages.empty {
 					await this._restoreVisiblePages(suspendedPages)
+					Url.pageTag = previousPageTag
 				}
 				else {
 					await this._discardSuspendedPages(suspendedPages)
@@ -189,7 +193,7 @@ export class Page {
 
 				// Close overlays and the active page before switching.
 				while (this.visiblePages.notEmpty) {
-					await this._close(undefined, "switch")
+					await this._close(undefined, "switch", layoutElement)
 				}
 
 				await Layout.removeOtherLayouts(layoutElement)
@@ -217,6 +221,7 @@ export class Page {
 				page.options = await page.page.whenReady()
 				this.visiblePages.push({ tag: pageTag, isOverlay: false, layoutElement: page.layoutElement, closeWaiter })
 				await page.page.whenLifecycleReady()
+				Url.pageTag = pageTag
 				await page.options.onToggle?.("open", args)
 			}
 			finally {
@@ -284,6 +289,7 @@ export class Page {
 			UserInput.disable()
 			try {
 				await this._close(result, "close")
+				Url.pageTag = this.activeTag ?? ""
 			}
 			finally {
 				UserInput.enable()
@@ -291,7 +297,7 @@ export class Page {
 		})
 	}
 
-	static async _close(result=undefined, closeReason="switch") { // allow-null
+	static async _close(result=undefined, closeReason="switch", keepLayoutElement=null) { // allow-null
 		Assert.false(this.visiblePages.empty, "no page is active")
 
 		const visiblePage = this.visiblePages.last
@@ -306,7 +312,7 @@ export class Page {
 			if visiblePage.isOverlay {
 				await visiblePage.overlay.remove()
 			}
-			if page.layoutElement {
+			if page.layoutElement && page.layoutElement != keepLayoutElement {
 				await page.layoutElement.remove()
 				await page.layoutElement.whenLifecycleReady()
 			}

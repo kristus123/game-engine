@@ -1,9 +1,11 @@
 export default {
-	page: { persistOnClose: false },
+	page: {
+		persistOnClose: false,
+	},
 	onDomAdd: ({ html, args }) => {
-		html.argsText.textContent = JSON.stringify({ args, htmlArgs: html.args, openArgs: html.openArgs })
+		html.p.textContent = args == null
+			? ""
+			: typeof args == "string" ? args : JSON.stringify(args)
 	},
-	methods: {
-		closeWithResult: () => Page.close({ thing: true }),
-	},
+	onDomRemove: ({ html }) => html.play("fadeOut"),
 }

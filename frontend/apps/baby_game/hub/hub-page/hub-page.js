@@ -28,6 +28,10 @@ export default {
 				},
 			}))
 		}
+
+		setTimeout(async () => {
+			await Page.openAndAwaitClose("text-page", "Velkommen til spillet!")
+		})
 	},
 	onDomAdd: ({ fields }) => {
 		fields.dragScroll.scroll = fields.scrollPosition
@@ -37,7 +41,7 @@ export default {
 	},
 	methods: {
 		openTextPage: async () => {
-			const x = await Page.openAndAwaitClose("text-page", { thing: "from hub" })
+			const x = await Page.openAndAwaitClose("text-page", "Velkommen til spillet!")
 			console.log(x)
 		},
 		openTextPageAsModal: async () => {
