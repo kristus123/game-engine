@@ -1,5 +1,3 @@
-const loadingText = document.getElementById("loadingText")
-
 let lastRatio = devicePixelRatio
 
 setInterval(() => {
@@ -51,7 +49,7 @@ await Promise.all([
 	Font.load("VT323", "https://fonts.gstatic.com/s/vt323/v17/pxiKyp0ihIEF2isQFJXUdVNF.woff2"),
 	Css.use("/swag.css"),
 	Retry(100, async i => {
-		loadingText.content = i + " attempts at setting up token and socket connection"
+		document.getElementById("loadingText").content = i + " attempts at setting up token and socket connection"
 
 		await Network.httpCheck()
 		await Token.init()
