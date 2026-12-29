@@ -10,7 +10,7 @@ export class ChaosMonkey {
 	}
 
 	static assertValidFeature(feature) {
-		if (Object.hasOwn(this.features, feature)) {
+		if Object.hasOwn(this.features, feature) {
 			return feature
 		}
 		else {
@@ -20,7 +20,7 @@ export class ChaosMonkey {
 
 	static async delay({ feature, minMs = 10, maxMs = 100 } = {}) {
 		this.assertValidFeature(feature)
-		if (!this.features[feature].enabled) {
+		if !this.features[feature].enabled {
 			return false
 		}
 
@@ -31,7 +31,7 @@ export class ChaosMonkey {
 	}
 
 	static maybeCrash(feature, chance = 0.1) {
-		if (!this.maybe(feature, chance)) {
+		if !this.maybe(feature, chance) {
 			return false
 		}
 
@@ -40,7 +40,7 @@ export class ChaosMonkey {
 
 	static maybe(feature, chance = 0.1) {
 		this.assertValidFeature(feature)
-		if (!this.features[feature].enabled || Math.random() >= chance) {
+		if !this.features[feature].enabled || Math.random() >= chance {
 			return false
 		}
 

@@ -71,7 +71,7 @@ await Promise.all([
 ])
 
 Ableton._init() // ok solution for now - these are coupled
-SamiCards._init() // ok solution for now - these are coupled
+SamiDictionary._init() // ok solution for now - these are coupled
 
 document.getElementById("initialSpin").remove()
 Font.use("VT323")

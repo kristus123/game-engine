@@ -24,7 +24,7 @@ export class SoundContext {
 	}
 
 	static async resumeIfSuspended() {
-		if (this.suspended) {
+		if this.suspended {
 			await this.resume()
 		}
 	}

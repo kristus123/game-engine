@@ -21,13 +21,13 @@ export class DeepClone {
 		const sourceElements = [element, ...element.querySelectorAll("*")]
 		const cloneElements = [clone, ...clone.querySelectorAll("*")]
 
-		for (let elementIndex = 0; elementIndex < sourceElements.length; elementIndex++) {
+		for let elementIndex = 0; elementIndex < sourceElements.length; elementIndex++ {
 			const sourceElement = sourceElements[elementIndex]
 			const cloneElement = cloneElements[elementIndex]
 			const computedStyle = getComputedStyle(sourceElement)
-			for (let styleIndex = 0; styleIndex < computedStyle.length; styleIndex++) {
+			for let styleIndex = 0; styleIndex < computedStyle.length; styleIndex++ {
 				const property = computedStyle[styleIndex]
-				if (elementIndex == 0 && rootStylesToSkip.has(property)) {
+				if elementIndex == 0 && rootStylesToSkip.has(property) {
 					continue
 				}
 				cloneElement.style.setProperty(property, computedStyle.getPropertyValue(property))

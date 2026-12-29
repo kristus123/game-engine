@@ -14,13 +14,13 @@ export class SuperClass {
 	}
 
 	showTags(draw) {
-		if (this.tags != "" && this.position != null) {
+		if this.tags != "" && this.position != null {
 			draw.text(this.position, this.tags, "white", 20)
 		}
 	}
 
 	toggleTag(tag, toggle) {
-		if (toggle) {
+		if toggle {
 			this.addTag(tag)
 		}
 		else {
@@ -46,7 +46,7 @@ export class SuperClass {
 	}
 
 	assertOfType(t) { // returns true for subclasses as well
-		if (!this.ofType(t)) {
+		if !this.ofType(t) {
 			throw new Error("not of type " + t)
 		}
 		else {
@@ -63,7 +63,7 @@ export class SuperClass {
 	}
 
 	assertClass(c) {
-		if (this.isClass(c)) {
+		if this.isClass(c) {
 			return this
 		}
 		else {

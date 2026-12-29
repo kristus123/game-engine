@@ -6,7 +6,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 
 	remove(object) {
 		const index = this.indexOf(object)
-		if (index != -1) {
+		if index != -1 {
 			this.splice(index, 1)
 			return true
 		}
@@ -15,7 +15,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	removeMany(elements) {
-		for (const e of elements) {
+		for const e of elements {
 			this.remove(e)
 		}
 
@@ -30,7 +30,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 		const a = [...this]
 
 		do {
-			for (let i = a.length - 1; i > 0; i--) {
+			for let i = a.length - 1; i > 0; i-- {
 				const j = Math.floor(Math.random() * (i + 1));
 				[a[i], a[j]] = [a[j], a[i]]
 			}
@@ -40,7 +40,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	same(o) {
-		if (An.array(o)) {
+		if An.array(o) {
 			return this.length == o.length
 				&& this.every((value, index) => value == o[index])
 		}
@@ -50,8 +50,8 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	isAscending() {
-		for (const value of this) {
-			if (!A.number(value)) {
+		for const value of this {
+			if !A.number(value) {
 				throw new TypeError(`isAscending only supports numbers; received ${typeof value}`)
 			}
 		}
@@ -64,12 +64,12 @@ export class Enhance_js_Array extends NativeEnhancer {
 		const changes = []
 		const unmatched = [...other]
 
-		for (const value of this) {
+		for const value of this {
 			const match = unmatched.findIndex(candidate =>
 				value.diff(candidate, path).length == 0
 			)
 
-			if (match == -1) {
+			if match == -1 {
 				changes.push({
 					add: false,
 					set: false,
@@ -83,7 +83,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 			}
 		}
 
-		for (const value of unmatched) {
+		for const value of unmatched {
 			changes.push({
 				add: true,
 				set: false,
@@ -102,14 +102,14 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	retainMax(maxEntries) {
-		if (this.length > maxEntries) {
+		if this.length > maxEntries {
 			this.splice(0, this.length - maxEntries)
 		}
 	}
 
 	removeIf(predicate) {
-		for (let i = this.length - 1; i >= 0; i--) {
-			if (predicate(this[i])) {
+		for let i = this.length - 1; i >= 0; i-- {
+			if predicate(this[i]) {
 				this.splice(i, 1)
 				return true
 			}
@@ -120,7 +120,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 
 	removeIfPresent(e) {
 		const index = this.indexOf(e)
-		if (index != -1) {
+		if index != -1 {
 			this.splice(index, 1)
 		}
 	}
@@ -132,7 +132,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 
 	removeOneOrThrowException(predicate) {
 		const removed = this.removeIf(predicate)
-		if (!removed) {
+		if !removed {
 			throw new Error("no element removed from list")
 		}
 	}
@@ -169,13 +169,13 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	addIfNotPresent(o) {
-		if (!this.includes(o)) {
+		if !this.includes(o) {
 			this.push(o)
 		}
 	}
 
 	addIfMissing(o) {
-		if (!this.includes(o)) {
+		if !this.includes(o) {
 			this.push(o)
 		}
 	}
@@ -190,7 +190,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	assertEmpty() {
-		if (this.empty) {
+		if this.empty {
 			return this
 		}
 		else {
@@ -199,7 +199,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	assertValues() {
-		if (this.notEmpty) {
+		if this.notEmpty {
 			return this
 		}
 		else {
@@ -208,8 +208,8 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	assertNoNullElements() {
-		for (const c of this) {
-			if (c == null) {
+		for const c of this {
+			if c == null {
 				throw new Error("null passed into list")
 			}
 		}
@@ -217,8 +217,8 @@ export class Enhance_js_Array extends NativeEnhancer {
 
 	assertAllUnique() {
 		const seen = new Set()
-		for (const value of this) {
-			if (seen.has(value)) {
+		for const value of this {
+			if seen.has(value) {
 				throw new Error(`Array contains duplicate value: ${String(value)}`)
 			}
 			seen.add(value)
@@ -228,9 +228,9 @@ export class Enhance_js_Array extends NativeEnhancer {
 
 	makeAllUnique(getKey = value => value) {
 		const unique = []
-		for (const value of this) {
+		for const value of this {
 			const key = getKey(value)
-			if (!unique.some(existing => getKey(existing) == key)) {
+			if !unique.some(existing => getKey(existing) == key) {
 				unique.push(value)
 			}
 		}
@@ -238,16 +238,16 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	assertNotPresent(e) {
-		for (const c of this) {
-			if (c == e) {
+		for const c of this {
+			if c == e {
 				throw new Error("value already present in array")
 			}
 		}
 	}
 
 	assertPresent(e) {
-		for (const c of this) {
-			if (c == e) {
+		for const c of this {
+			if c == e {
 				return "ok"
 			}
 		}
@@ -256,7 +256,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	assertLength(n) {
-		if (this.length != n) {
+		if this.length != n {
 			throw new Error("length mismash")
 		}
 
@@ -268,7 +268,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 	}
 
 	update() {
-		for (const x of this) {
+		for const x of this {
 			x.update()
 		}
 	}
@@ -284,11 +284,11 @@ export class Enhance_js_Array extends NativeEnhancer {
 	nextIndex(index) {
 		this._currentIndex ??= index ?? -1
 
-		if (this.empty) {
+		if this.empty {
 			throw new Error("Cannot get next index of an empty array")
 		}
 
-		if (this._currentIndex == this.length - 1) {
+		if this._currentIndex == this.length - 1 {
 			return null
 		}
 
@@ -302,7 +302,7 @@ export class Enhance_js_Array extends NativeEnhancer {
 	nextIndexCyclic(index) {
 		this._currentIndex ??= index ?? -1
 
-		if (this.empty) {
+		if this.empty {
 			throw new Error("Cannot get next index of an empty array")
 		}
 

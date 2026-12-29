@@ -6,6 +6,12 @@ function tabCount(str) {
 }
 
 export function ImproveIf(lines, i) {
+	const parenthesizedIf = lines[i].match(/^\s*(?:if|else if)\s*\(/)
+	if (parenthesizedIf != null
+		&& ConvertControlFlowSyntax.matchingParenthesis(lines[i], parenthesizedIf[0].lastIndexOf("(")) == -1) {
+		return
+	}
+
 	if (ConvertControlFlowSyntax.line(lines[i]) != lines[i]) {
 		return
 	}

@@ -65,7 +65,7 @@ export class PromiseQueue {
 				}
 			},
 			cancel: () => {
-				if (task.queued) {
+				if task.queued {
 					task.queued = false
 					this.count--
 					resolveResult(undefined)
@@ -73,7 +73,7 @@ export class PromiseQueue {
 			},
 		}
 
-		if (first) {
+		if first {
 			this.tasks.unshift(task)
 		}
 		else {
@@ -95,7 +95,7 @@ export class PromiseQueue {
 	}
 
 	_runNext() {
-		if (this.running || this.tasks.empty) {
+		if this.running || this.tasks.empty {
 			return
 		}
 

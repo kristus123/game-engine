@@ -35,7 +35,7 @@ for (const environment of ["dev", "prod"]) {
 				},
 				ServiceWorker: { init: noop, unregister: noop },
 				Ableton: { _init: noop },
-				SamiCards: { _init: noop },
+				SamiDictionary: { _init: noop },
 				Netlify: { name: "romskip-streamer" },
 				InjectGlobalAttributeLogicToHtml: noop,
 				AssetPaths: { htmlComponent: [], aseprite: [], audio: [], image: [] },

@@ -26,7 +26,7 @@ export default {
 						decoded: JSON.parse(html.decodedToken.value),
 					},
 				}))
-				
+
 				Toast("Success! Token saved")
 			}
 			catch (e) {

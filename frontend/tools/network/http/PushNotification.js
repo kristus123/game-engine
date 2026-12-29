@@ -19,7 +19,7 @@ export class PushNotification {
 			userVisibleOnly: true,
 			applicationServerKey: B64.decodeBytes(publicKey),
 		})
-			
+
 		await JsonHttpClient.subscribe({ body: { subscription } })
 	}
 

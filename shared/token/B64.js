@@ -6,7 +6,7 @@ export class B64 {
 		const bytes = new TextEncoder().encode(payload)
 		let binary = ""
 
-		for (const byte of bytes) {
+		for const byte of bytes {
 			binary += String.fromCharCode(byte)
 		}
 

@@ -22,11 +22,11 @@ const folderMap = {
 
 export const Folders = new Proxy(folderMap, {
 	get: (folders, name) => {
-		if (typeof name != "string") {
+		if typeof name != "string" {
 			return Reflect.get(folders, name)
 		}
 
-		if (Object.hasOwn(folders, name)) {
+		if Object.hasOwn(folders, name) {
 			return folders[name]
 		}
 

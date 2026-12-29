@@ -6,7 +6,7 @@ export class Enhance_html extends NativeEnhancer {
 	forEach(callback) {
 		const descendants = this.querySelectorAll("*")
 
-		for (let i = 0; i < descendants.length; i++) {
+		for let i = 0; i < descendants.length; i++ {
 			callback(descendants[i], i, this)
 		}
 
@@ -36,13 +36,13 @@ export class Enhance_html extends NativeEnhancer {
 
 		const children = [...this.children]
 
-		for (let i = children.length - 1; i > 0; i--) {
+		for let i = children.length - 1; i > 0; i-- {
 			const j = Math.floor(Math.random() * (i + 1))
 
 			;[children[i], children[j]] = [children[j], children[i]]
 		}
 
-		for (const child of children) {
+		for const child of children {
 			this.appendChild(child)
 		}
 
@@ -52,7 +52,7 @@ export class Enhance_html extends NativeEnhancer {
 		const children = this.children
 		const x = []
 
-		for (let i = 0; i < children.length; i++) {
+		for let i = 0; i < children.length; i++ {
 			x.push(callback(children[i]))
 		}
 
@@ -79,24 +79,24 @@ export class Enhance_html extends NativeEnhancer {
 		const root = clone.firstElementChild
 		Assert.value(root, "template must contain an element")
 
-		for (const element of [root, ...clone.querySelectorAll("*")]) {
-			for (const attribute of element.attributes) {
-				for (const [name, value] of Object.entries(slots)) {
-					if (attribute.value == "slot-" + name) {
+		for const element of [root, ...clone.querySelectorAll("*")] {
+			for const attribute of element.attributes {
+				for const [name, value] of Object.entries(slots) {
+					if attribute.value == "slot-" + name {
 						element.setAttribute(attribute.name, value)
 					}
 				}
 			}
 		}
 
-		for (const slot of clone.querySelectorAll("slot")) {
+		for const slot of clone.querySelectorAll("slot") {
 			const name = slot.getAttribute("name")
-			if (Object.prototype.hasOwnProperty.call(slots, name)) {
+			if Object.prototype.hasOwnProperty.call(slots, name) {
 				slot.replaceWith(document.createTextNode(slots[name]))
 			}
 		}
 
-		for (const [name, value] of Object.entries(data)) {
+		for const [name, value] of Object.entries(data) {
 			root.data[name] = value
 		}
 
@@ -119,10 +119,10 @@ export class Enhance_html extends NativeEnhancer {
 		const nextItem = items.find(i => {
 			const r = i.getBoundingClientRect()
 
-			if (this.tag == "flex-v") {
+			if this.tag == "flex-v" {
 				return pointerPosition.y < r.top + r.height / 2
 			}
-			else if (this.tag == "flex-h") {
+			else if this.tag == "flex-h" {
 				return pointerPosition.x < r.left + r.width / 2
 			}
 			else {
@@ -130,7 +130,7 @@ export class Enhance_html extends NativeEnhancer {
 			}
 		})
 
-		if (nextItem) {
+		if nextItem {
 			this.insertBefore(draggedItem, nextItem)
 		}
 		else {
@@ -138,7 +138,7 @@ export class Enhance_html extends NativeEnhancer {
 		}
 
 		const index = [...this.children].indexOf(draggedItem)
-		if (index == previousIndex) {
+		if index == previousIndex {
 			return false
 		}
 
@@ -147,7 +147,7 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	get last() {
-		if (this.empty) {
+		if this.empty {
 			throw new Error("can't get last element if list is empty")
 		}
 		else {
@@ -182,11 +182,11 @@ export class Enhance_html extends NativeEnhancer {
 			textNodes.push(walker.currentNode)
 		}
 
-		for (const node of textNodes) {
+		for const node of textNodes {
 			const text = node.nodeValue
 
 			// skip whitespace-only nodes
-			if (!text.trim()) {
+			if !text.trim() {
 				continue
 			}
 
@@ -194,12 +194,12 @@ export class Enhance_html extends NativeEnhancer {
 
 			const tokens = text.split(/(\s+)/)
 
-			for (const token of tokens) {
-				if (!token) {
+			for const token of tokens {
+				if !token {
 					continue
 				}
 
-				if (/\s+/.test(token)) {
+				if /\s+/.test(token) {
 					frag.appendChild(document.createTextNode(token))
 					continue
 				}
@@ -222,7 +222,7 @@ export class Enhance_html extends NativeEnhancer {
 
 		this.querySelectorAll("span.word").forEach(word => {
 			// only split spans we created
-			if (word.dataset.splitLetters) {
+			if word.dataset.splitLetters {
 				return
 			}
 
@@ -231,7 +231,7 @@ export class Enhance_html extends NativeEnhancer {
 
 			const frag = document.createDocumentFragment()
 
-			for (let i = 0; i < text.length; i++) {
+			for let i = 0; i < text.length; i++ {
 				const span = document.createElement("span")
 				span.textContent = text[i]
 				span.dataset.index = i
@@ -260,7 +260,7 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	OnChange(listener) {
-		if (this.tag != "input" || this.type != "checkbox") {
+		if this.tag != "input" || this.type != "checkbox" {
 			throw new Error("OnChange is currently only supported for checkboxes")
 		}
 
@@ -271,7 +271,7 @@ export class Enhance_html extends NativeEnhancer {
 		this._listeners ??= []
 
 		this._listeners = this._listeners.filter(({ type, listener, options }) => {
-			if (type == typeToRemove) {
+			if type == typeToRemove {
 				this.removeEventListener(type, listener, options)
 				return false
 			}
@@ -288,7 +288,7 @@ export class Enhance_html extends NativeEnhancer {
 			this.removeEventListener(type, listener, options)
 		})
 
-		if (this._listeners) {
+		if this._listeners {
 			this._listeners.clear()
 		}
 
@@ -318,7 +318,7 @@ export class Enhance_html extends NativeEnhancer {
 
 		const pointerDown = e => {
 			const item = e.target.closest("[draggable]")
-			if (e.button != 0 || !item || !this.contains(item) || item.closest("[sortable]") != this || draggedItem) {
+			if e.button != 0 || !item || !this.contains(item) || item.closest("[sortable]") != this || draggedItem {
 				return
 			}
 
@@ -331,7 +331,7 @@ export class Enhance_html extends NativeEnhancer {
 		}
 
 		const pointerMove = e => {
-			if (!draggedItem || e.pointerId != pointerId) {
+			if !draggedItem || e.pointerId != pointerId {
 				return
 			}
 
@@ -341,7 +341,7 @@ export class Enhance_html extends NativeEnhancer {
 		}
 
 		const clearDrag = () => {
-			if (!draggedItem) {
+			if !draggedItem {
 				return null
 			}
 
@@ -356,11 +356,11 @@ export class Enhance_html extends NativeEnhancer {
 		}
 
 		const pointerUp = e => {
-			if (draggedItem && e.pointerId == pointerId) {
+			if draggedItem && e.pointerId == pointerId {
 				const { item, previousIndex } = clearDrag()
 				const index = [...this.children].indexOf(item)
 
-				if (index != previousIndex) {
+				if index != previousIndex {
 					this.sortableChildMoved?.({ child: item, previousIndex, index })
 				}
 
@@ -477,7 +477,7 @@ export class Enhance_html extends NativeEnhancer {
 
 		this.removeAttribute("hidden")
 
-		if (animationClassName) {
+		if animationClassName {
 			this.animate(animationClassName)
 		}
 
@@ -488,7 +488,7 @@ export class Enhance_html extends NativeEnhancer {
 		// if modal
 		// d.close()
 
-		if (animationClassName) {
+		if animationClassName {
 			this.animate(animationClassName, {
 				onEnd: () => {
 					this.addAttribute("hidden")
@@ -527,7 +527,7 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	enable() {
-		if (this.disabled) {
+		if this.disabled {
 			this.removeAttribute("disabled")
 			this.disabled = false
 		}
@@ -543,7 +543,7 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	disable() {
-		if (!this.disabled) {
+		if !this.disabled {
 			this.addAttribute("disabled")
 			this.disabled = true
 		}
@@ -593,7 +593,7 @@ export class Enhance_html extends NativeEnhancer {
 		this.removeListener("keydown")
 
 		this.listen("keydown", (e) => {
-			if (e.key == "Enter") {
+			if e.key == "Enter" {
 				e.preventDefault()
 				console.log("hei")
 				run(this.value)
@@ -609,13 +609,13 @@ export class Enhance_html extends NativeEnhancer {
 		}
 
 
-		for (const e of Always.list(elements)) {
+		for const e of Always.list(elements) {
 			this.appendChild(e)
 		}
 	}
 
 	push(elements) {
-		for (const e of Always.list(elements)) {
+		for const e of Always.list(elements) {
 			this.appendChild(e)
 		}
 	}
@@ -623,8 +623,8 @@ export class Enhance_html extends NativeEnhancer {
 	async add(elements) {
 		const addedElements = []
 
-		for (let e of Always.list(elements)) {
-			if (A.string(e)) {
+		for let e of Always.list(elements) {
+			if A.string(e) {
 				e = e.toHtml()
 			}
 
@@ -640,13 +640,13 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	remove() {
-		if (!this.isConnected) {
+		if !this.isConnected {
 			Element.prototype.remove.call(this)
 			return Promise.resolve(this)
 		}
 
 		const parent = this.parentNode
-		if (typeof this.onRemove != "function") {
+		if typeof this.onRemove != "function" {
 			Element.prototype.remove.call(this)
 			return Promise.resolve(this)
 		}
@@ -660,7 +660,7 @@ export class Enhance_html extends NativeEnhancer {
 		}
 
 		return Promise.resolve(animation).then(() => {
-			if (this.parentNode == parent) {
+			if this.parentNode == parent {
 				Element.prototype.remove.call(this)
 			}
 			return this
@@ -681,8 +681,8 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	addClass(className) {
-		for (const cc of Always.list(className)) {
-			for (const c of cc.split(" ")) {
+		for const cc of Always.list(className) {
+			for const c of cc.split(" ") {
 				this.classList.add(c)
 			}
 		}
@@ -730,7 +730,7 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	playAndPersist(className, options={}) {
-		if (this.classList.contains(className) && !this._activeAnimations?.has(className)) {
+		if this.classList.contains(className) && !this._activeAnimations?.has(className) {
 			this.removeClass(className)
 			this.offsetWidth
 		}
@@ -742,11 +742,11 @@ export class Enhance_html extends NativeEnhancer {
 	play(className, { variables={}, onStart, onHalf, onEnd, persist=false } = {}) { // allow-null
 		this._activeAnimations ??= new Map()
 
-		if (this._activeAnimations.has(className)) {
+		if this._activeAnimations.has(className) {
 			throw new Error("todo handle this case one day")
 		}
 
-		for (const [name, value] of Object.entries(variables)) {
+		for const [name, value] of Object.entries(variables) {
 			this.addCssVariable(name, value)
 		}
 
@@ -756,14 +756,14 @@ export class Enhance_html extends NativeEnhancer {
 				this.removeEventListener("animationstart", animationListeners.animationStart)
 				this.removeEventListener("animationend", animationListeners.animationEnd)
 				this.removeEventListener("animationcancel", animationListeners.animationCancel)
-				for (const name of Object.keys(variables)) {
+				for const name of Object.keys(variables) {
 					this.style.removeProperty(`--${name}`)
 				}
 				this._activeAnimations.delete(className)
 			}
 
 			const finish = e => {
-				if (finished) {
+				if finished {
 					return
 				}
 
@@ -778,13 +778,13 @@ export class Enhance_html extends NativeEnhancer {
 
 			const animationListeners = {
 				animationStart: e => {
-					if (this == e.target && e.animationName == className) {
+					if this == e.target && e.animationName == className {
 						onStart?.(e)
 
 						const start = performance.now()
 						const duration = parseFloat(getComputedStyle(this).animationDuration) * 1000
 						const checkHalf = () => {
-							if ((performance.now() - start) >= duration / 2) {
+							if (performance.now() - start) >= duration / 2 {
 								onHalf?.(e)
 							}
 							else {
@@ -795,12 +795,12 @@ export class Enhance_html extends NativeEnhancer {
 					}
 				},
 				animationEnd: e => {
-					if (this == e.target && e.animationName == className) {
+					if this == e.target && e.animationName == className {
 						finish(e)
 					}
 				},
 				animationCancel: e => {
-					if (this == e.target && e.animationName == className) {
+					if this == e.target && e.animationName == className {
 						finish(e)
 					}
 				},
@@ -813,7 +813,7 @@ export class Enhance_html extends NativeEnhancer {
 
 			this.addClass(className)
 			const animation = this.getAnimations().find(animation => animation.animationName == className)
-			if (animation) {
+			if animation {
 				animation.finished.then(() => finish(), () => finish())
 			}
 			else {
@@ -853,9 +853,9 @@ export class Enhance_html extends NativeEnhancer {
 		const results = []
 
 		function walk(node) {
-			for (const child of node.children) {
+			for const child of node.children {
 				walk(child)
-				if (typeof action == "function") {
+				if typeof action == "function" {
 					results.push(action(child))
 				}
 			}
@@ -956,7 +956,7 @@ export class Enhance_html extends NativeEnhancer {
 	}
 
 	get content() {
-		if (this.isTextNode) {
+		if this.isTextNode {
 			return this.textContent
 		}
 		else {
@@ -968,7 +968,7 @@ export class Enhance_html extends NativeEnhancer {
 	set content(x) {
 		Assert.value(x)
 
-		if (A.string(x)) {
+		if A.string(x) {
 			this.textContent = x
 		}
 		else {
@@ -986,7 +986,7 @@ export class Enhance_html extends NativeEnhancer {
 
 
 	get position() {
-		if (this._position) { // todo set position field beforehand ?
+		if this._position { // todo set position field beforehand ?
 			return this._position
 		}
 		else {

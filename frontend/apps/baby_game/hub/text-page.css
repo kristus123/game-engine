@@ -1,19 +1,20 @@
 text-page {
-    background:
-        radial-gradient(ellipse at 20% 20%, #3b82f6 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, #6366f1 0%, transparent 50%),
-        linear-gradient(135deg, #0f172a, #172554, #1e3a8a);
+	background:
+		radial-gradient(ellipse at 20% 20%, #3b82f6 0%, transparent 50%),
+		radial-gradient(ellipse at 80% 80%, #6366f1 0%, transparent 50%),
+		linear-gradient(135deg, #0f172a, #172554, #1e3a8a);
 
-    background-attachment: fixed;
-    background-size: 200% 200%;
-    animation: blue-background 12s ease infinite;
+	background-attachment: fixed;
+	background-size: 200% 200%;
+	animation: blue-background 12s ease infinite;
 }
 
 @keyframes blue-background {
-    0%, 100% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
+	0%, 100% {
+		background-position: 0% 50%;
+	}
+
+	50% {
+		background-position: 100% 50%;
+	}
 }

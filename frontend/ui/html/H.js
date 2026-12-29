@@ -17,7 +17,7 @@ export class H {
 	static select(options, onChange) {
 		const select = document.createElement("select")
 
-		for (const {text, value } of options) {
+		for const { text, value } of options {
 			select.append(this.option(text, value))
 		}
 
@@ -65,7 +65,7 @@ export class H {
 		const attributeEntries = Array.isArray(attributes)
 			? attributes.map(attribute => [attribute, ""])
 			: Object.entries(attributes)
-		for (const [key, value] of attributeEntries) {
+		for const [key, value] of attributeEntries {
 			e.setAttribute(key, value)
 		}
 

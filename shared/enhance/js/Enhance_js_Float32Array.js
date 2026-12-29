@@ -12,7 +12,7 @@ export class Enhance_js_Float32Array extends NativeEnhancer {
 		const view = new DataView(buffer)
 
 		const write = (offset, string) => {
-			for (let i = 0; i < string.length; i++) {
+			for let i = 0; i < string.length; i++ {
 				view.setUint8(offset + i, string.charCodeAt(i))
 			}
 		}
@@ -33,7 +33,7 @@ export class Enhance_js_Float32Array extends NativeEnhancer {
 		write(36, "data")
 		view.setUint32(40, this.length * 2, true)
 
-		for (let i = 0; i < this.length; i++) {
+		for let i = 0; i < this.length; i++ {
 			const sample = Math.max(-1, Math.min(1, this[i]))
 			view.setInt16(
 				44 + i * 2,

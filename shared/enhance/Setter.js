@@ -6,7 +6,7 @@ export function Setter(prototype, name, { get, set }) {
 	Assert.method(get)
 	Assert.method(set)
 
-	if (name in prototype) {
+	if name in prototype {
 		throw new Error(`field "${name}" already exists`)
 	}
 

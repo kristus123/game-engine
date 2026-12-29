@@ -22,7 +22,7 @@ export class Spawn {
 		})
 
 		this.p.on("close", (code, signal) => {
-			if (code != 0 || signal != null) {
+			if code != 0 || signal != null {
 				console.error(`[${command}] exited unsuccessfully:`, { code, signal })
 			}
 		})

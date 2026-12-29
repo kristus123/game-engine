@@ -6,7 +6,7 @@ export class Enhance_js_Blob extends NativeEnhancer {
 
 	async toWav() {
 		function writeString(view, offset, string) {
-			for (let i = 0; i < string.length; i++) {
+			for let i = 0; i < string.length; i++ {
 				view.setUint8(offset + i, string.charCodeAt(i))
 			}
 		}
@@ -33,8 +33,8 @@ export class Enhance_js_Blob extends NativeEnhancer {
 			writeString(view, 36, "data")
 			view.setUint32(40, samples * channels * 2, true)
 
-			for (let i = 0; i < samples; i++) {
-				for (let channel = 0; channel < channels; channel++) {
+			for let i = 0; i < samples; i++ {
+				for let channel = 0; channel < channels; channel++ {
 					const sample = Math.max(-1, Math.min(1, audioBuffer.getChannelData(channel)[i]))
 					const offset = 44 + (i * channels + channel) * 2
 					view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true)

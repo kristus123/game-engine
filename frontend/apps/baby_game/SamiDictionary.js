@@ -1,4 +1,4 @@
-const words = ProxyObject({
+const dictionary = ProxyObject({
 	target: {
 		one: {
 			norwegian: "1",
@@ -84,13 +84,13 @@ const words = ProxyObject({
 
 const languages = ["norwegian", "nordSami", "luleSami", "sorSami"]
 let activeLanguage = "norwegian"
-const samiCardsTarget = {}
+const samiDictionaryTarget = {}
 
-export const SamiCards = ProxyObject({
-	target: samiCardsTarget,
+export const SamiDictionary = ProxyObject({
+	target: samiDictionaryTarget,
 	_init: () => { // ran in index.js
 		for const name of Ableton.voices._locators {
-			const text = words[name]
+			const text = dictionary[name]
 			text.assertAllKeysPresent(languages)
 
 			const audio = {}
@@ -99,7 +99,7 @@ export const SamiCards = ProxyObject({
 				audio[language] = Ableton.voices[language][name]
 			}
 
-			samiCardsTarget[name] = {
+			samiDictionaryTarget[name] = {
 				name: name,
 				text: text,
 				audio: audio,
@@ -110,6 +110,6 @@ export const SamiCards = ProxyObject({
 		}
 	},
 	__onGetMissing: word => {
-		throw new Error(`Sami card not found: ${word}`)
+		throw new Error(`Sami dictionary word not found: ${word}`)
 	},
 })

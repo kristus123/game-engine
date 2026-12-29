@@ -1,7 +1,7 @@
 export class Log {
 	static toServer(...args) {
 		args = args.map(x => {
-			if (x != null && typeof x == "object") {
+			if x != null && typeof x == "object" {
 				try {
 					return JSON.stringify(x)
 				}

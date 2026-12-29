@@ -11,7 +11,7 @@ export class Enhance_html_WebComponents {
 				const video = document.createElement("video")
 
 				const src = this.getAttribute("src")
-				if (src) {
+				if src {
 					video.src = src
 				}
 

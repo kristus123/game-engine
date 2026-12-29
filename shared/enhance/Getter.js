@@ -4,7 +4,7 @@ export function Getter(prototype, name, fn) {
 	Assert.string(name)
 	Assert.method(fn)
 
-	if (name in prototype) {
+	if name in prototype {
 		throw new Error(`field "${name}" already exists`)
 	}
 

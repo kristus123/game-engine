@@ -6,7 +6,7 @@ export class Assert {
 
 		const missing = fields.filter(field => !Object.hasOwn(value, field))
 
-		if (missing.length > 0) {
+		if missing.length > 0 {
 			throw new Error(`Missing required fields: ${missing.join(", ")}`)
 		}
 
@@ -14,7 +14,7 @@ export class Assert {
 	}
 
 	static blob(x) {
-		if (x instanceof Blob) {
+		if x instanceof Blob {
 			return x
 		}
 		else {
@@ -23,7 +23,7 @@ export class Assert {
 	}
 
 	static audioBuffer(value) {
-		if (typeof AudioBuffer != "undefined" && value instanceof AudioBuffer) {
+		if typeof AudioBuffer != "undefined" && value instanceof AudioBuffer {
 			return value
 		}
 
@@ -31,7 +31,7 @@ export class Assert {
 	}
 
 	static audioNode(value) {
-		if (typeof AudioNode != "undefined" && value instanceof AudioNode) {
+		if typeof AudioNode != "undefined" && value instanceof AudioNode {
 			return value
 		}
 
@@ -39,7 +39,7 @@ export class Assert {
 	}
 
 	static numberBetween(value, min, max) {
-		if (typeof value == "number" && Number.isFinite(value) && value >= min && value <= max) {
+		if typeof value == "number" && Number.isFinite(value) && value >= min && value <= max {
 			return value
 		}
 
@@ -49,7 +49,7 @@ export class Assert {
 	static onlyOneValue(...args) { // codex verify this is correct
 		const values = args.filter(v => A.value(v))
 
-		if (values.length == 1) {
+		if values.length == 1 {
 			return values[0]
 		}
 		else {
@@ -61,7 +61,7 @@ export class Assert {
 		const yes = typeof value == "string" &&
 			/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)
 
-		if (yes) {
+		if yes {
 			return value
 		}
 		else {
@@ -70,7 +70,7 @@ export class Assert {
 	}
 
 	static object(o) {
-		if (A.object(o)) {
+		if A.object(o) {
 			return o
 		}
 		else {
@@ -79,10 +79,10 @@ export class Assert {
 	}
 
 	static ok(httpResponse) {
-		if (A.promise(httpResponse)) {
+		if A.promise(httpResponse) {
 			throw new Error("don't pass a promise into Assert.ok")
 		}
-		else if (httpResponse.ok) {
+		else if httpResponse.ok {
 			return httpResponse.body
 		}
 		else {
@@ -92,7 +92,7 @@ export class Assert {
 	}
 
 	static number(n) {
-		if (A.number) {
+		if A.number {
 			return n
 		}
 		else {
@@ -102,7 +102,7 @@ export class Assert {
 	}
 
 	static true(o, msg="") {
-		if (o == true) {
+		if o == true {
 			return o
 		}
 		else {
@@ -111,7 +111,7 @@ export class Assert {
 	}
 
 	static false(o) {
-		if (o == false) {
+		if o == false {
 			return o
 		}
 		else {
@@ -120,7 +120,7 @@ export class Assert {
 	}
 
 	static bool(o) {
-		if (A.bool(o)) {
+		if A.bool(o) {
 			return o
 		}
 		else {
@@ -129,7 +129,7 @@ export class Assert {
 	}
 
 	static jsonObject(o) {
-		if (A.jsonObject(o)) {
+		if A.jsonObject(o) {
 			return o
 		}
 		else {
@@ -138,7 +138,7 @@ export class Assert {
 	}
 
 	static jsonString(o) {
-		if (A.jsonString(o)) {
+		if A.jsonString(o) {
 			return o
 		}
 		else {
@@ -147,7 +147,7 @@ export class Assert {
 	}
 
 	static method(m) {
-		if (Not.method(m)) {
+		if Not.method(m) {
 			throw new Error("not a method!")
 		}
 
@@ -155,7 +155,7 @@ export class Assert {
 	}
 
 	static notList(e, message = "element is a list") {
-		if (Array.isArray(e)) {
+		if Array.isArray(e) {
 			throw new Error(message)
 		}
 		else {
@@ -165,7 +165,7 @@ export class Assert {
 	static either(value, allowedValues) {
 		Assert.array(allowedValues)
 
-		if (!allowedValues.includes(value)) {
+		if !allowedValues.includes(value) {
 			throw new Error(`v: ${value} is invalid. Expected: ${allowedValues.join(", ")}`)
 		}
 		else {
@@ -174,7 +174,7 @@ export class Assert {
 	}
 
 	static notZero(n) {
-		if (n == 0) {
+		if n == 0 {
 			throw new Error("number should not be zero")
 		}
 		else {
@@ -185,7 +185,7 @@ export class Assert {
 	static notEmpty(n) {
 		Assert.array(n)
 
-		if (n.length == 0) {
+		if n.length == 0 {
 			throw new Error("list should not be empty")
 		}
 		else {
@@ -194,11 +194,11 @@ export class Assert {
 	}
 
 	static array(x, callback=e => {}) {
-		if (Not.array(x)) {
+		if Not.array(x) {
 			throw new Error("NOT AN ARRAY")
 		}
 		else {
-			for (const e of x) {
+			for const e of x {
 				callback(e)
 			}
 
@@ -213,7 +213,7 @@ export class Assert {
 
 
 	static integer(v) {
-		if (Not.integer(v)) {
+		if Not.integer(v) {
 			throw new Error("Not an integer: " + v)
 		}
 
@@ -221,7 +221,7 @@ export class Assert {
 	}
 
 	static length(amount, list) {
-		if (list.length != amount) {
+		if list.length != amount {
 			throw new Error("xXx")
   		}
 
@@ -229,7 +229,7 @@ export class Assert {
 	}
 
 	static null(a, msg) {
-		if (A.null(a)) {
+		if A.null(a) {
 			return a
 		}
 		else {
@@ -238,10 +238,10 @@ export class Assert {
 	}
 
 	static notPresent(v) {
-		if (v == null) {
+		if v == null {
 			return v
 		}
-		else if (v == undefined) {
+		else if v == undefined {
 			return v
 		}
 		else {
@@ -258,7 +258,7 @@ export class Assert {
 		Assert.value(role)
 		Assert.value(expectedRole)
 
-		if (role == expectedRole) {
+		if role == expectedRole {
 			return role
 		}
 		else {
@@ -281,7 +281,7 @@ export class Assert {
 	static noNullInArray(array) {
 		Assert.notNull(array)
 
-		for (const o of array) {
+		for const o of array {
 			Assert.notNull(o)
 		}
 
@@ -289,7 +289,7 @@ export class Assert {
 	}
 
 	static string(x) {
-		if (typeof x == "string") {
+		if typeof x == "string" {
 			return x
 		}
 		else {
@@ -302,7 +302,7 @@ export class Assert {
 	}
 
 	static type(x, classType) {
-		if (x instanceof classType) {
+		if x instanceof classType {
 		}
 		else {
 			throw new Error(`${x} is not of expected class`)
@@ -316,7 +316,7 @@ export class Assert {
 		const aIsObject = a != null && typeof a == "object" && !aIsArray
 		const bIsObject = b != null && typeof b == "object" && !bIsArray
 
-		if ((aIsArray && bIsArray) || (aIsObject && bIsObject)) {
+		if (aIsArray && bIsArray) || (aIsObject && bIsObject) {
 			return true
 		}
 
@@ -324,21 +324,21 @@ export class Assert {
 	}
 
 	static validJson(value) {
-		if (["string", "number", "boolean"].includes(typeof value)) {
+		if ["string", "number", "boolean"].includes(typeof value) {
 			return true
 		}
-		else if (Array.isArray(value)) {
-			for (const item of value) {
+		else if Array.isArray(value) {
+			for const item of value {
 				Assert.validJson(item)
 			}
 			return true
 		}
-		else if (typeof value == "object") {
-			if (Object.getPrototypeOf(value) != Object.prototype) {
+		else if typeof value == "object" {
+			if Object.getPrototypeOf(value) != Object.prototype {
 				throw new Error("Invalid JSON value")
 			}
 
-			for (const item of Object.values(value)) {
+			for const item of Object.values(value) {
 				Assert.validJson(item)
 			}
 

@@ -5,7 +5,7 @@ export function EnhanceBackend() {
 	new Enhance_js_String()
 	new Enhance_js_Float32Array()
 
-	if (typeof Blob != "undefined") {
+	if typeof Blob != "undefined" {
 		new Enhance_js_Blob()
 	}
 }

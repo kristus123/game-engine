@@ -1,8 +1,8 @@
 function _compareOrdered(a, b, path) {
 	const changes = []
 
-	for (let i = 0; i < Math.max(a.length, b.length); i++) {
-		if (i >= a.length) {
+	for let i = 0; i < Math.max(a.length, b.length); i++ {
+		if i >= a.length {
 			changes.push({
 				add: true,
 				set: false,
@@ -11,7 +11,7 @@ function _compareOrdered(a, b, path) {
 				value: b[i]
 			})
 		}
-		else if (i >= b.length) {
+		else if i >= b.length {
 			changes.push({
 				add: false,
 				set: false,
@@ -36,7 +36,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 
 	merge(otherObject) {
 		const overlapping = Object.keys(this).filter(key => key in otherObject)
-		if (overlapping.length > 0) {
+		if overlapping.length > 0 {
 			throw new Error(`keys are overlapping while merging objects: ${overlapping.join(", ")}`)
 		}
 
@@ -44,7 +44,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 	}
 
 	forEach(run) {
-		for (const [key, value] of Object.entries(this)) {
+		for const [key, value] of Object.entries(this) {
  			run(key, value)
 		}
 
@@ -52,7 +52,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 	}
 
 	forEachValue(run) {
-		for (const [key, value] of Object.entries(this)) {
+		for const [key, value] of Object.entries(this) {
  			run(value)
 		}
 
@@ -88,7 +88,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 	get keys() {
 		const r = []
 
-		for (const k of Object.keys(this)) {
+		for const k of Object.keys(this) {
 			r.add(k)
 		}
 
@@ -98,7 +98,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 	get values() { // todo does this override native .values() method?
 		const r = []
 
-		for (const v of Object.values(this)) {
+		for const v of Object.values(this) {
 			r.add(v)
 		}
 
@@ -106,7 +106,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 	}
 
 	assertKeyMissing(key) {
-		if (Object.hasOwn(this, key)) {
+		if Object.hasOwn(this, key) {
 			throw new Error("Key is present in object")
 		}
 		else {
@@ -119,7 +119,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 	}
 
 	assertKeyPresent(key) {
-		if (!Object.hasOwn(this, key)) {
+		if !Object.hasOwn(this, key) {
 			throw new Error("Key is not present in object")
 		}
 		else {
@@ -140,8 +140,8 @@ export class Enhance_js_Object extends NativeEnhancer {
 	path(path_x, value) {
 		let obj = this
 
-		for (let i = 0; i < path_x.length - 1; i++) {
-			if (obj == null || !(path_x[i] in obj)) {
+		for let i = 0; i < path_x.length - 1; i++ {
+			if obj == null || !(path_x[i] in obj) {
 				throw new Error(`Path not found: ${path_x.join(".")}`)
 			}
 
@@ -150,11 +150,11 @@ export class Enhance_js_Object extends NativeEnhancer {
 
 		const key = path_x[path_x.length - 1]
 
-		if (obj == null || !(key in obj)) {
+		if obj == null || !(key in obj) {
 			throw new Error(`Path not found: ${path_x.join(".")}`)
 		}
 
-		if (arguments.length >= 2) {
+		if arguments.length >= 2 {
 			obj[key] = value
 			return null
 		}
@@ -163,32 +163,32 @@ export class Enhance_js_Object extends NativeEnhancer {
 	}
 
 	applyDiff(diff) {
-		if (diff.add) {
+		if diff.add {
 			let target = this
 
-			for (let i = 0; i < diff.path.length; i++) {
+			for let i = 0; i < diff.path.length; i++ {
 				target = target[diff.path[i]]
 			}
 
 			target.push(diff.value)
 		}
-		else if (diff.set) {
+		else if diff.set {
 			let target = this
 
-			for (let i = 0; i < diff.path.length - 1; i++) {
+			for let i = 0; i < diff.path.length - 1; i++ {
 				target = target[diff.path[i]]
 			}
 
 			target[diff.path.at(-1)] = diff.value
 		}
-		else if (diff.remove) {
+		else if diff.remove {
 			let target = this
 
-			for (let i = 0; i < diff.path.length - 1; i++) {
+			for let i = 0; i < diff.path.length - 1; i++ {
 				target = target[diff.path[i]]
 			}
 
-			if (Array.isArray(target)) {
+			if Array.isArray(target) {
 				target.splice(diff.path.at(-1), 1)
 			}
 			else {
@@ -204,11 +204,11 @@ export class Enhance_js_Object extends NativeEnhancer {
 		Assert.validJson(this)
 		Assert.validJson(other)
 
-		if (Object.is(this, other)) {
+		if Object.is(this, other) {
 			return []
 		}
 
-		if (typeof this != "object" || typeof other != "object" || this == null || other == null) {
+		if typeof this != "object" || typeof other != "object" || this == null || other == null {
 			return [{
 				add: false,
 				set: true,
@@ -222,8 +222,8 @@ export class Enhance_js_Object extends NativeEnhancer {
 
 		const changes = []
 
-		if (Array.isArray(this) && Array.isArray(other)) {
-			if (String(path.at(-1)).startsWith("unordered_")) {
+		if Array.isArray(this) && Array.isArray(other) {
+			if String(path.at(-1)).startsWith("unordered_") {
 				return this.unorderedDiff(other, path)
 			}
 			else {
@@ -231,7 +231,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 			}
 		}
 
-		if (Array.isArray(this) != Array.isArray(other)) {
+		if Array.isArray(this) != Array.isArray(other) {
 			return [{
 				add: false,
 				set: true,
@@ -241,8 +241,8 @@ export class Enhance_js_Object extends NativeEnhancer {
 			}]
 		}
 
-		for (const key of new Set([...Object.keys(this), ...Object.keys(other)])) {
-			if (!(key in this)) {
+		for const key of new Set([...Object.keys(this), ...Object.keys(other)]) {
+			if !(key in this) {
 				changes.push({
 					add: false,
 					set: true,
@@ -251,7 +251,7 @@ export class Enhance_js_Object extends NativeEnhancer {
 					value: other[key]
 				})
 			}
-			else if (!(key in other)) {
+			else if !(key in other) {
 				changes.push({
 					add: false,
 					set: false,

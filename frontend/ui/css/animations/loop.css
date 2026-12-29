@@ -1,160 +1,163 @@
 [loop-jump] {
-    display: inline-block;
-    animation: loop-jump 1.2s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-jump 1.2s ease-in-out infinite;
 }
 
 @keyframes loop-jump {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-15px); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-spin] {
-    display: inline-block;
-    animation: loop-spin 2s linear infinite;
+	display: inline-block;
+	animation: loop-spin 2s linear infinite;
 }
 
 @keyframes loop-spin {
-    to { transform: rotate(360deg); }
+	to { transform: rotate(360deg); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-bounce] {
-    display: inline-block;
-    animation: loop-bounce 0.8s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-bounce 0.8s ease-in-out infinite;
 }
 
 @keyframes loop-bounce {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-20px) scale(1.05, 0.95); }
+	0%, 100% { transform: translateY(0) scale(1); }
+	50% { transform: translateY(-20px) scale(1.05, 0.95); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-bouncy] {
-    display: inline-block;
-    animation: loop-bouncy 1s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-bouncy 1s ease-in-out infinite;
 }
 
 @keyframes loop-bouncy {
-    0%, 100% {
-        transform: translateY(0) scale(1);
-    }
-    30% {
-        transform: translateY(10px) scale(1.2);
-    }
-    50% {
-        transform: translateY(0) scale(0.95, 1.05);
-    }
-    70% {
-        transform: translateY(-10px);
-    }
+	0%, 100% {
+		transform: translateY(0) scale(1);
+	}
+
+	30% {
+		transform: translateY(10px) scale(1.2);
+	}
+
+	50% {
+		transform: translateY(0) scale(0.95, 1.05);
+	}
+
+	70% {
+		transform: translateY(-10px);
+	}
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-shake] {
-    display: inline-block;
-    animation: loop-shake 0.5s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-shake 0.5s ease-in-out infinite;
 }
 
 @keyframes loop-shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
+	0%, 100% { transform: translateX(0); }
+	25% { transform: translateX(-5px); }
+	75% { transform: translateX(5px); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-wiggle] {
-    display: inline-block;
-    animation: loop-wiggle 1s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-wiggle 1s ease-in-out infinite;
 }
 
 @keyframes loop-wiggle {
-    0%, 100% { transform: rotate(0); }
-    25% { transform: rotate(-8deg); }
-    75% { transform: rotate(8deg); }
+	0%, 100% { transform: rotate(0); }
+	25% { transform: rotate(-8deg); }
+	75% { transform: rotate(8deg); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-pulse] {
-    display: inline-block;
-    animation: loop-pulse 1.5s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-pulse 1.5s ease-in-out infinite;
 }
 
 @keyframes loop-pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.12); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-float] {
-    display: inline-block;
-    animation: loop-float 2s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-float 2s ease-in-out infinite;
 }
 
 @keyframes loop-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-10px); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-heartbeat] {
-    display: inline-block;
-    animation: loop-heartbeat 1.2s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-heartbeat 1.2s ease-in-out infinite;
 }
 
 @keyframes loop-heartbeat {
-    0%, 100% { transform: scale(1); }
-    15% { transform: scale(1.2); }
-    30% { transform: scale(1); }
-    45% { transform: scale(1.15); }
+	0%, 100% { transform: scale(1); }
+	15% { transform: scale(1.2); }
+	30% { transform: scale(1); }
+	45% { transform: scale(1.15); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-flip] {
-    display: inline-block;
-    animation: loop-flip 2s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-flip 2s ease-in-out infinite;
 }
 
 @keyframes loop-flip {
-    0%, 100% { transform: perspective(400px) rotateY(0); }
-    50% { transform: perspective(400px) rotateY(180deg); }
+	0%, 100% { transform: perspective(400px) rotateY(0); }
+	50% { transform: perspective(400px) rotateY(180deg); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-swing] {
-    display: inline-block;
-    transform-origin: top center;
-    animation: loop-swing 1.5s ease-in-out infinite;
+	display: inline-block;
+	transform-origin: top center;
+	animation: loop-swing 1.5s ease-in-out infinite;
 }
 
 @keyframes loop-swing {
-    0%, 100% { transform: rotate(0); }
-    25% { transform: rotate(12deg); }
-    75% { transform: rotate(-12deg); }
+	0%, 100% { transform: rotate(0); }
+	25% { transform: rotate(12deg); }
+	75% { transform: rotate(-12deg); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-rubber] {
-    display: inline-block;
-    animation: loop-rubber 1.5s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-rubber 1.5s ease-in-out infinite;
 }
 
 @keyframes loop-rubber {
-    0%, 100% { transform: scale(1); }
-    30% { transform: scaleX(1.25) scaleY(0.75); }
-    40% { transform: scaleX(0.75) scaleY(1.25); }
-    60% { transform: scaleX(1.15) scaleY(0.85); }
+	0%, 100% { transform: scale(1); }
+	30% { transform: scaleX(1.25) scaleY(0.75); }
+	40% { transform: scaleX(0.75) scaleY(1.25); }
+	60% { transform: scaleX(1.15) scaleY(0.85); }
 }
 
 /* -------------------------------------------------------------------------- */
 [loop-tada] {
-    display: inline-block;
-    animation: loop-tada 2s ease-in-out infinite;
+	display: inline-block;
+	animation: loop-tada 2s ease-in-out infinite;
 }
 
 @keyframes loop-tada {
-    0%, 100% { transform: scale(1) rotate(0); }
-    10%, 20% { transform: scale(0.9) rotate(-5deg); }
-    30%, 50%, 70%, 90% { transform: scale(1.1) rotate(5deg); }
-    40%, 60%, 80% { transform: scale(1.1) rotate(-5deg); }
+	0%, 100% { transform: scale(1) rotate(0); }
+	10%, 20% { transform: scale(0.9) rotate(-5deg); }
+	30%, 50%, 70%, 90% { transform: scale(1.1) rotate(5deg); }
+	40%, 60%, 80% { transform: scale(1.1) rotate(-5deg); }
 }

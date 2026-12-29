@@ -7,7 +7,7 @@ export class TaskQueue {
 	async add(taskFn) {
 		this.queue.push(taskFn)
 
-		if (!this.running) {
+		if !this.running {
 			this.running = true
 
 			while (this.queue.length) {

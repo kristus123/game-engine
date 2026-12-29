@@ -1,19 +1,20 @@
 .flyAway {
-    animation: flyAway 1.5s ease-in forwards;
-    opacity: 0;
+	animation: flyAway 1.5s ease-in forwards;
+	opacity: 0;
 }
 
 @keyframes flyAway {
-    from {
-        translate: 0 0;
-        rotate: 0deg;
-        scale: 1;
-        opacity: 1;
-    }
-    to {
-        translate: var(--x) var(--y);
-        rotate: var(--rotation);
-        scale: var(--scale);
-        opacity: 0;
-    }
+	from {
+		translate: 0 0;
+		rotate: 0deg;
+		scale: 1;
+		opacity: 1;
+	}
+
+	to {
+		translate: var(--x) var(--y);
+		rotate: var(--rotation);
+		scale: var(--scale);
+		opacity: 0;
+	}
 }

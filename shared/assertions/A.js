@@ -9,11 +9,11 @@ export class A {
 	}
 
 	static number(arg) { // allow-null
-		if (typeof arg == "bigint") {
+		if typeof arg == "bigint" {
 			throw new Error(`BigInt is currently not supported discuss how to handle bigints: ${arg}`)
 		}
 
-		if (typeof arg == "number" && !isNaN(arg)) {
+		if typeof arg == "number" && !isNaN(arg) {
 			return true
 		}
 		else {
@@ -68,7 +68,7 @@ export class A {
 
 	static jsonString(arg) { // allow-null
 		try {
-			if (A.string(arg)) {
+			if A.string(arg) {
 				JSON.parse(arg)
 				return true
 			}
@@ -82,7 +82,7 @@ export class A {
 
 	static jsonObject(arg) { // allow-null
 		try {
-			if (A.object(arg) || A.list(arg)) {
+			if A.object(arg) || A.list(arg) {
 				JSON.stringify(arg)
 				return true
 			}
@@ -107,13 +107,13 @@ export class A {
 	}
 
 	static null(x) {
-		if (x == null) {
+		if x == null {
 			return true
 		}
-		else if (x == undefined) {
+		else if x == undefined {
 			return true
 		}
-		else if (typeof x == "number" && isNaN(x)) {
+		else if typeof x == "number" && isNaN(x) {
 			return true
 		}
 		else {

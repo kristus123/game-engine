@@ -6,7 +6,7 @@ export default {
 	onDomAdd: async ({ html, args }) => {
 		const asyncLock = AsyncLock()
 
-		for (const word of args) {
+		for const word of args {
 			Iterate(2, () => {
 				html.cards.add(H.create("flip-card", {
 					slots: {
@@ -35,10 +35,10 @@ export default {
 						await asyncLock.run(async () => {
 							if clickedCards.every(c => c.data.name == e.data.name) {
 								clickedCards.forEach(c => c.data.found = "true")
-								SamiCards.blue.forcePlay()
+								SamiDictionary.blue.forcePlay()
 							}
 							else {
-								for (const c of clickedCards) {
+								for const c of clickedCards {
 									await c.waitForAnimationEnd()
 								}
 							}
@@ -46,19 +46,19 @@ export default {
 							clickedCards.forEach(c => c.data.clicked = "false")
 
 							if html.cards.every(c => c.data.found == "true") {
-								console.log("success")
-
-								html.cards.forEach(c => {
-									c.data.clicked = "false"
-									c.data.found = "false"
-								})
+								for const word of args {
+									SamiAnki.markWordPracticed("find-pair-page", word, 5)
+								}
 
 								await Promise.all([
-									SamiCards.veryGood.forcePlay(),
+									SamiDictionary.veryGood.forcePlay(),
 									PromiseQueue(html.cards.map(c => c.playAndPersist("fadeOut"))).start(),
 								])
 
-								await Page.open("test-page")
+								await Page.close({
+									won: true,
+									xpGained: args.length,
+								})
 							}
 						})
 					}

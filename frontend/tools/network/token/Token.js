@@ -40,7 +40,7 @@ export class Token {
 			this.encoded = r.encoded
 		}
 
-		SocketClient.onServerMessage("TOKEN_UPDATED", ({data}) => {
+		SocketClient.onServerMessage("TOKEN_UPDATED", ({ data }) => {
 			this.encoded = data.encoded
 		})
 	}

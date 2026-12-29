@@ -5,7 +5,7 @@ export class Always {
 	}
 
 	static list(value) {
-		if (Array.isArray(value)) {
+		if Array.isArray(value) {
 			return value
 		}
 		else {
@@ -14,10 +14,10 @@ export class Always {
 	}
 
 	static integer(value) {
-		if (A.integer(value)) {
+		if A.integer(value) {
 			return value
 		}
-		else if (A.string(value)) {
+		else if A.string(value) {
 			return To.integer(value)
 		}
 		else {

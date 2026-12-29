@@ -9,26 +9,26 @@ const cloudflared = false // codex - never delete this line
 
 export class Config {
 	static get httpUrl() {
-		if (cloudflared) {
+		if cloudflared {
 			return "https://" + cloudflared
 		}
-		else if (Env.dev) {
+		else if Env.dev {
 			return "http://localhost:3000"
 		}
-		else if (Env.prod) {
+		else if Env.prod {
 			return "https://" + productionHost
 		}
 		throw new Error("unexpected environment given")
 	}
 
 	static get wsUrl() {
-		if (cloudflared) {
+		if cloudflared {
 			return "wss://" + cloudflared
 		}
-		else if (Env.dev) {
+		else if Env.dev {
 			return "ws://localhost:3000"
 		}
-		else if (Env.prod) {
+		else if Env.prod {
 			return "wss://" + productionHost
 		}
 		else {
@@ -37,13 +37,13 @@ export class Config {
 	}
 
 	static get mediasoupAnnounceIp() {
-		if (cloudflared) {
+		if cloudflared {
 			return cloudflared
 		}
-		else if (Env.dev) {
+		else if Env.dev {
 			return "127.0.0.1"
 		}
-		else if (Env.prod) {
+		else if Env.prod {
 			return productionHost
 		}
 		else {

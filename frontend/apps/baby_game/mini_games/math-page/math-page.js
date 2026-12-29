@@ -3,16 +3,16 @@ function newChallenge(html) {
 	html.list.removeChildren()
 
 	const challenge = [
-		SamiCards.one,
-		SamiCards.two,
-		SamiCards.three,
-		// SamiCards.four,
-		// SamiCards.five,
-		// SamiCards.six,
-		// SamiCards.seven,
-		// SamiCards.eight,
-		// SamiCards.nine,
-		// SamiCards.ten,
+		SamiDictionary.one,
+		SamiDictionary.two,
+		SamiDictionary.three,
+		// SamiDictionary.four,
+		// SamiDictionary.five,
+		// SamiDictionary.six,
+		// SamiDictionary.seven,
+		// SamiDictionary.eight,
+		// SamiDictionary.nine,
+		// SamiDictionary.ten,
 	]
 
 	const queue = Queue()

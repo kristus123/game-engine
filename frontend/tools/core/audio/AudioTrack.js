@@ -105,7 +105,7 @@ export class AudioTrack {
 		const playbackFinished = new Promise(resolvePlayback => {
 			source.onended = resolvePlayback
 
-			if (duration == null) {
+			if duration == null {
 				source.start(0, startTime)
 			}
 			else {

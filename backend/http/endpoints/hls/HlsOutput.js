@@ -45,8 +45,21 @@ export class HlsOutput {
 		fs.writeFileSync(listPath, list)
 		const process = Spawn("ffmpeg", [
 			// Restore archive diagnostics by changing "quiet" to "verbose", "-nostats" to "-stats", and passing a stderr callback in Spawn's options.
-			"-y", "-loglevel", "quiet", "-nostats", "-f", "concat", "-safe", "0", "-i", listPath,
-			"-c", "copy", "-movflags", "+faststart", path.resolve(session.archivePath),
+			"-y",
+			"-loglevel",
+			"quiet",
+			"-nostats",
+			"-f",
+			"concat",
+			"-safe",
+			"0",
+			"-i",
+			listPath,
+			"-c",
+			"copy",
+			"-movflags",
+			"+faststart",
+			path.resolve(session.archivePath),
 		])
 		await process.waitForSpawn()
 		const result = await process.waitForClose()

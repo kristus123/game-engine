@@ -84,6 +84,14 @@ export function ControlFlowSyntaxChecks() {
 		].join("\n")
 		assert.equal(TranspileContent("StandardControlFlow.js", standard, []), standard)
 
+		const multilineIf = [
+			"if (true",
+			"&& false) {",
+			"}",
+		].join("\n")
+		assert.equal(TranspileContent("MultilineStandardIf.js", multilineIf, []), multilineIf)
+		assert.equal(ConvertControlFlowSyntax.fromLint(ConvertControlFlowSyntax.forLint(multilineIf)), multilineIf)
+
 		const custom = TranspileContent("CustomControlFlow.js", [
 			"if (value).ready == true {",
 			"\tuse(value)",
@@ -146,6 +154,17 @@ export function ControlFlowSyntaxChecks() {
 
 	test("ESLint fixes custom loop bodies and restores parenthesis-free headers", async () => {
 		const eslint = new ESLint({ fix: true })
+		const standardIf = [
+			"const first = true",
+			"const second = false",
+			"if (first",
+			"&& second) {",
+			"\tconsole.log(first)",
+			"}",
+		].join("\n")
+		const [standardIfResult] = await eslint.lintText(ConvertControlFlowSyntax.forLint(standardIf), { filePath: "frontend/MultilineIf.js" })
+		assert.equal(standardIfResult.fatalErrorCount, 0, JSON.stringify(standardIfResult.messages))
+
 		const source = [
 			"export async function LintLoops(items, stream) {",
 			"\tfor const { value } of items { // comment",
