@@ -1,4 +1,5 @@
 export class Assert {
+
 	static fieldsPresent(value, fields) {
 		Assert.object(value)
 		Assert.array(fields)
