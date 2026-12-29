@@ -33,6 +33,6 @@ export default {
 			const x = await Page.openAsDivFixedAndAwaitClose("text-page", { thing: "from hub" })
 			console.log(x)
 		},
-		openOverlay: () => Overlay.open("hello-overlay", "Hello from the hub"),
+		openOverlay: () => Overlay.openTopLeft("hello-overlay", "Hello from the hub"),
 	},
 }

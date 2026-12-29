@@ -1,7 +1,6 @@
 overlay-static,
 overlay-relative,
 overlay-absolute,
-div-fixed,
 overlay-sticky {
 	display: block;
 	max-width: 100vw;
@@ -21,20 +20,56 @@ overlay-absolute {
 	inset: 0;
 }
 
-div-fixed, .div-fixed {
-	position: fixed;
-	inset: 0;
-}
-
 overlay-sticky {
 	position: sticky;
 	top: 0;
 }
 
-div-fixed[game] {
-	width: min(100vw, calc(100vh * 16 / 9), 2000px);
-	aspect-ratio: 16 / 9;
-	left: 50%;
-	top: 50%;
-	transform: translate(-50%, -50%);
+div-fixed[overlay-top-left],
+div-fixed[overlay-top],
+div-fixed[overlay-top-right],
+div-fixed[overlay-left],
+div-fixed[overlay-mid],
+div-fixed[overlay-right],
+div-fixed[overlay-bot-left],
+div-fixed[overlay-bot],
+div-fixed[overlay-bot-right] {
+	display: flex;
+	flex-direction: column;
+}
+
+div-fixed[overlay-top-left],
+div-fixed[overlay-top],
+div-fixed[overlay-top-right] {
+	justify-content: flex-start;
+}
+
+div-fixed[overlay-left],
+div-fixed[overlay-mid],
+div-fixed[overlay-right] {
+	justify-content: center;
+}
+
+div-fixed[overlay-bot-left],
+div-fixed[overlay-bot],
+div-fixed[overlay-bot-right] {
+	justify-content: flex-end;
+}
+
+div-fixed[overlay-top-left],
+div-fixed[overlay-left],
+div-fixed[overlay-bot-left] {
+	align-items: flex-start;
+}
+
+div-fixed[overlay-top],
+div-fixed[overlay-mid],
+div-fixed[overlay-bot] {
+	align-items: center;
+}
+
+div-fixed[overlay-top-right],
+div-fixed[overlay-right],
+div-fixed[overlay-bot-right] {
+	align-items: flex-end;
 }

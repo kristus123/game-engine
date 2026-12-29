@@ -79,7 +79,7 @@ Font.use("VT323")
 
 // CanvasGame()
 
-if Url.pageTag != "" || Url.pageTag != null {
+if Url.pageTag != "" {
 	await Page.go(Url.pageTag)
 }
 else {

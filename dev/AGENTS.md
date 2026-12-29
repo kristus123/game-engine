@@ -27,4 +27,4 @@ Use parenthesis-free `if condition {`, `else if condition {`, `switch value {`, 
 - `node --test tests/OverlayChecks.js`: overlay component registration, stacking, and close behavior.
 - `node --test tests/HlsEncodingChecks.js` and `node --test tests/HlsArchiveChecks.js`: FFmpeg-backed HLS encoder and archive checks.
 
-There is no `npm test` script. `scripts/check.sh` compares generated JS and bundle sizes; it is not a correctness test.
+`scripts/check.sh` compares generated JS and bundle sizes; it is not a correctness test.

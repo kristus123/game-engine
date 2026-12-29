@@ -55,16 +55,19 @@ export class H {
 		return { canvas, canvasStream, ctx }
 	}
 
-	static create(name, { attributes={}, slots={}, data={}, onClick=() => {} } = {}) {
+	static create(name, { attributes=[], slots={}, data={}, onClick=() => {} } = {}) {
 		const e = document.createElement(name)
 
 		e.onClick(() => {
 			onClick(e)
 		})
 
-		attributes.forEach((key, value) => {
+		const attributeEntries = Array.isArray(attributes)
+			? attributes.map(attribute => [attribute, ""])
+			: Object.entries(attributes)
+		for (const [key, value] of attributeEntries) {
 			e.setAttribute(key, value)
-		})
+		}
 
 		slots.forEach((key, value) => {
 			e.setAttribute("slot-" + key, value)

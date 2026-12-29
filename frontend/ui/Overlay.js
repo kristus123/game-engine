@@ -13,18 +13,54 @@ export class Overlay {
 		this.components.add(name)
 	}
 
-	static async open(name, args=null) { // allow-null
+	static openTopLeft(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-top-left")
+	}
+
+	static openTop(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-top")
+	}
+
+	static openTopRight(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-top-right")
+	}
+
+	static openLeft(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-left")
+	}
+
+	static openMid(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-mid")
+	}
+
+	static openRight(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-right")
+	}
+
+	static openBotLeft(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-bot-left")
+	}
+
+	static openBot(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-bot")
+	}
+
+	static openBotRight(name, args=null) { // allow-null
+		return this._open(name, args, "overlay-bot-right")
+	}
+
+	static async _open(name, args, position) { // allow-null
 		return this.navigation.add(async () => {
 			Assert.string(name)
 			Assert.true(this.components.has(name), `Unknown overlay: ${name}`)
 
+			const layer = H.create("div-fixed", {
+				attributes: [position, "allow-click-through"],
+			})
+
 			const component = H.create(name)
 			component.args = args
 			component.openArgs = args
-
-			const layer = document.createElement("div-fixed")
-			layer.setAttribute("center-content", "")
-			layer.setAttribute("allow-click-through", "")
 			component.style.display = "contents"
 			layer.append(component)
 
@@ -38,9 +74,9 @@ export class Overlay {
 				return component
 			}
 			catch (error) {
-				await TryOrNull(async () => await component.remove())
-				await TryOrNull(async () => await component.whenLifecycleReady())
-				await TryOrNull(async () => await layer.remove())
+				await TryOrNull(() => component.remove())
+				await TryOrNull(() => component.whenLifecycleReady())
+				await TryOrNull(() => layer.remove())
 				const index = this.openOverlays.indexOf(overlay)
 				if index >= 0 {
 					this.openOverlays.splice(index, 1)

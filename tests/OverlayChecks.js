@@ -4,11 +4,32 @@ import { test } from "node:test"
 import { runInNewContext } from "node:vm"
 import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
+function loadH(onCreate=() => {}) {
+	const file = new URL("../frontend/ui/html/H.js", import.meta.url)
+	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
+		.replace("export class", "class")
+	return new Function("document", "SuperClass", "Assert", source + "\nreturn H")({
+		createElement: tag => {
+			const element = createNode(tag)
+			onCreate(element)
+			return element
+		},
+	}, class {}, { notNull: value => assert.ok(value != null) })
+}
+
 function fixture() {
 	const file = new URL("../frontend/ui/Overlay.js", import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
 	const body = createNode("body")
 	const components = []
+	const h = loadH(component => {
+		if (component.tag.endsWith("-overlay")) {
+			components.push(component)
+		}
+	})
+	const H = {
+		create: (name, options={}) => h.create(name, { slots: new Map(), data: new Map(), ...options }),
+	}
 	const runtimeAssert = {
 		notNull: value => assert.notEqual(value, null),
 		string: value => assert.equal(typeof value, "string"),
@@ -21,11 +42,7 @@ function fixture() {
 	`, {
 		Assert: runtimeAssert,
 		Dom: { add: element => body.append(element) },
-		H: { create: name => {
-			const component = createNode(name)
-			components.push(component)
-			return component
-		} },
+		H,
 		IfCondition: { validate: value => {
 			assert.notEqual(typeof value, "function", "control flow must not receive callbacks")
 			return Boolean(value)
@@ -45,7 +62,6 @@ function fixture() {
 			}
 			catch {}
 		},
-		document: { createElement: createNode },
 	})
 
 	return { Overlay, body, components }
@@ -61,13 +77,18 @@ function createNode(tag) {
 		parentNode: null,
 		args: null,
 		openArgs: null,
+		attributeValues: new Map(),
+		onClick(callback) {
+			this.clickCallback = callback
+		},
 		append(child) {
 			child.remove()
 			this.children.push(child)
 			child.parentNode = this
 		},
-		setAttribute(name) {
+		setAttribute(name, value="") {
 			this.attributes.add(name)
+			this.attributeValues.set(name, value)
 		},
 		contains(child) {
 			return child == this || this.children.some(descendant => descendant.contains(child))
@@ -86,12 +107,20 @@ function createNode(tag) {
 	return node
 }
 
+test("H.create accepts bare attributes and attributes with values", () => {
+	const H = loadH()
+	const emptyAttributes = H.create("div-fixed", { attributes: ["center-content", "allow-click-through"], slots: new Map(), data: new Map() })
+	const valuedAttributes = H.create("button", { attributes: { title: "close" }, slots: new Map(), data: new Map() })
+	assert.deepEqual([...emptyAttributes.attributes], ["center-content", "allow-click-through"])
+	assert.equal(valuedAttributes.attributeValues.get("title"), "close")
+})
+
 test("overlays can be stacked, and a close control removes its own overlay", async () => {
 	const { Overlay, body, components } = fixture()
 	Overlay.init("hello-overlay")
 
-	const first = await Overlay.open("hello-overlay", "First")
-	const second = await Overlay.open("hello-overlay", "Second")
+	const first = await Overlay.openMid("hello-overlay", "First")
+	const second = await Overlay.openMid("hello-overlay", "Second")
 	const firstLayer = body.children[0]
 	const secondLayer = body.children[1]
 	const closeButton = createNode("button")
@@ -101,7 +130,7 @@ test("overlays can be stacked, and a close control removes its own overlay", asy
 	assert.deepEqual(components.map(component => component.args), ["First", "Second"])
 	assert.deepEqual(body.children, [firstLayer, secondLayer])
 	assert.equal(firstLayer.tag, "div-fixed")
-	assert.deepEqual([...firstLayer.attributes], ["center-content", "allow-click-through"])
+	assert.deepEqual([...firstLayer.attributes], ["overlay-mid", "allow-click-through"])
 	assert.deepEqual([...first.attributes], [])
 	assert.equal(first.style.display, "contents")
 	assert.equal("zIndex" in firstLayer.style, false)
@@ -117,5 +146,33 @@ test("overlays can be stacked, and a close control removes its own overlay", asy
 
 test("only registered overlay components can be opened", async () => {
 	const { Overlay } = fixture()
-	await assert.rejects(Overlay.open("missing-overlay"), /Unknown overlay/)
+	await assert.rejects(Overlay.openMid("missing-overlay"), /Unknown overlay/)
+})
+
+test("position helpers place overlays at each screen edge and corner", async () => {
+	const { Overlay, body } = fixture()
+	Overlay.init("hello-overlay")
+	const positions = {
+		openTopLeft: "overlay-top-left",
+		openTop: "overlay-top",
+		openTopRight: "overlay-top-right",
+		openLeft: "overlay-left",
+		openMid: "overlay-mid",
+		openRight: "overlay-right",
+		openBotLeft: "overlay-bot-left",
+		openBot: "overlay-bot",
+		openBotRight: "overlay-bot-right",
+	}
+
+	assert.equal(Overlay.open, undefined)
+	for (const [method, position] of Object.entries(positions)) {
+		const component = await Overlay[method]("hello-overlay", method)
+		const layer = body.children.at(-1)
+		assert.deepEqual([...layer.attributes], [position, "allow-click-through"], method)
+		assert.equal("alignItems" in layer.style, false)
+		assert.equal("justifyContent" in layer.style, false)
+		assert.equal(component.args, method)
+		await Overlay.close(component)
+	}
+	assert.equal(body.children.length, 0)
 })
