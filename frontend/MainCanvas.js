@@ -38,7 +38,7 @@ export class MainCanvas {
 			throw new Error("MainCanvas.init() must be called before MainCanvas.add()")
 		}
 
-		this.canvas.setAttribute("overlay-fixed", "")
+		this.canvas.setAttribute("div-fixed", "")
 		document.body.appendChild(this.canvas)
 		return this.canvas
 	}

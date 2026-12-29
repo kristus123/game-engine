@@ -22,8 +22,8 @@ export function InjectAttributeLogicToHtml(child, methods={}, setState) {
 			case "on-click-open-page" {
 				injectPageActionOnce(child, "open-page", () => Page.open(value))
 			}
-			case "on-click-open-page-as-modal-fixed" {
-				injectPageActionOnce(child, "open-page-as-modal-fixed", () => Page.openAsModalFixed(value))
+			case "on-click-open-page-as-div-fixed" {
+				injectPageActionOnce(child, "open-page-as-div-fixed", () => Page.openAsDivFixed(value))
 			}
 			case "on-click" {
 				Assert.true(child.tag == "button", "on-click can only be used on button elements")

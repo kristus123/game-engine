@@ -1,4 +1,4 @@
-viewer-page > overlay-fixed > h1 {
+viewer-page > div-fixed > h1 {
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -14,7 +14,7 @@ viewer-page > overlay-fixed > h1 {
 	text-align: center;
 }
 
-viewer-page > overlay-fixed > h1:empty {
+viewer-page > div-fixed > h1:empty {
 	display: none;
 }
 

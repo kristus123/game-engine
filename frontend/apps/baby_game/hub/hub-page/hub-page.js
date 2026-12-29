@@ -33,7 +33,7 @@ export default {
 			console.log(x)
 		},
 		openTextPageAsModal: async () => {
-			const x = await Page.openAsModalFixedAndAwaitClose("text-page", { thing: "from hub" })
+			const x = await Page.openAsDivFixedAndAwaitClose("text-page", { thing: "from hub" })
 			console.log(x)
 		},
 	},

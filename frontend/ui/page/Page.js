@@ -230,17 +230,17 @@ export class Page {
 		})
 	}
 
-	static async openAsModalFixedAndAwaitClose(tag, args=null) { // allow-null
+	static async openAsDivFixedAndAwaitClose(tag, args=null) { // allow-null
 		const closeWaiter = this._createCloseWaiter()
-		await this._openAsModalFixed(tag, args, closeWaiter)
+		await this._openAsDivFixed(tag, args, closeWaiter)
 		return (await closeWaiter.promise).result
 	}
 
-	static async openAsModalFixed(tag, args=null) { // allow-null
-		return this._openAsModalFixed(tag, args)
+	static async openAsDivFixed(tag, args=null) { // allow-null
+		return this._openAsDivFixed(tag, args)
 	}
 
-	static async _openAsModalFixed(tag, args=null, closeWaiter=null) { // allow-null
+	static async _openAsDivFixed(tag, args=null, closeWaiter=null) { // allow-null
 		return this.navigation.add(async () => {
 			UserInput.disable()
 			try {
@@ -254,7 +254,7 @@ export class Page {
 				page.page.args = args
 				page.page.openArgs = args
 
-				const overlay = document.createElement("overlay-fixed")
+				const overlay = document.createElement("div-fixed")
 				overlay.append(page.page)
 				const layoutElement = this.visiblePages.empty ? null : this.visiblePages.last.layoutElement
 				this.visiblePages.push({ tag, isOverlay: true, overlay, layoutElement, closeWaiter })

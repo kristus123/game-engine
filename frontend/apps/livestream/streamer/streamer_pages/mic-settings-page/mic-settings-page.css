@@ -7,7 +7,7 @@ mic-settings-page {
 	backdrop-filter: blur(4px);
 }
 
-mic-settings-page > overlay-fixed > flex-v {
+mic-settings-page > div-fixed > flex-v {
 	width: min(100%, 1160px);
 	max-height: min(92vh, 980px);
 	gap: clamp(12px, 1.5vw, 22px);
@@ -89,7 +89,7 @@ mic-settings-page button {
 }
 
 @media (width <= 560px) {
-	mic-settings-page > overlay-fixed > flex-v {
+	mic-settings-page > div-fixed > flex-v {
 		max-height: 96vh;
 		padding: 20px;
 		border-radius: 16px;

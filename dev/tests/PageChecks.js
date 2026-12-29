@@ -347,7 +347,7 @@ test("custom overlays keep the current page connected and close back to it", asy
 	const background = Page.active.page
 	assert.deepEqual(Array.from(Page.visiblePages, page => page.tag), ["hub-page"])
 
-	await Page.openAsModalFixed("overlay-page")
+	await Page.openAsDivFixed("overlay-page")
 	assert.equal(Page.activeTag, "overlay-page")
 	assert.deepEqual(Array.from(Page.visiblePages, page => page.tag), ["hub-page", "overlay-page"])
 	assert.equal(background.isConnected, true)
@@ -368,8 +368,8 @@ test("custom overlays stack, and normal navigation dismisses them before switchi
 	await Page.open("hub-page")
 	const background = Page.active.page
 
-	await Page.openAsModalFixed("overlay-page")
-	await Page.openAsModalFixed("top-overlay-page")
+	await Page.openAsDivFixed("overlay-page")
+	await Page.openAsDivFixed("top-overlay-page")
 	assert.equal(Page.activeTag, "top-overlay-page")
 	assert.equal(background.isConnected, true)
 
@@ -385,7 +385,7 @@ test("closing during modal opening waits and restores the underlying page", asyn
 	const { Page } = fixture()
 	Page.init("overlay-page", { persistOnClose: false, assertKeyPresent() {} })
 	await Page.open("hub-page")
-	await Promise.all([Page.openAsModalFixed("overlay-page"), Page.close()])
+	await Promise.all([Page.openAsDivFixed("overlay-page"), Page.close()])
 	assert.equal(Page.activeTag, "hub-page")
 	assert.equal(Page.active.page.isConnected, true)
 	assert.equal(Page.pages["overlay-page"].page, null)
@@ -433,7 +433,7 @@ test("closing a modal preserves the underlying page without changing the URL", a
 	await Page.open("hub-page")
 	const pageUrl = browser.location.href
 	const background = Page.active.page
-	await Page.openAsModalFixed("chat-page")
+	await Page.openAsDivFixed("chat-page")
 	assert.equal(browser.location.href, pageUrl)
 	assert.equal(Page.activeTag, "chat-page")
 	await Page.close()
@@ -459,5 +459,5 @@ test("unknown page tags and opening an active page as a modal are rejected", asy
 	await assert.rejects(unknown.Page.go("missing-page"), /Unknown page/)
 	const duplicate = fixture({}, "http://localhost:5050/hub-page?modal=hub-page")
 	await duplicate.Page.go("hub-page")
-	await assert.rejects(duplicate.Page.openAsModalFixed("hub-page"), /page is already visible/)
+	await assert.rejects(duplicate.Page.openAsDivFixed("hub-page"), /page is already visible/)
 })

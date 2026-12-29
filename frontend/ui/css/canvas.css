@@ -13,7 +13,7 @@
 	-webkit-touch-callout: none;
 }
 
-.game-canvas[overlay-fixed] {
+.game-canvas[div-fixed] {
 	position: fixed;
 	inset: 0;
 	width: 100vw;

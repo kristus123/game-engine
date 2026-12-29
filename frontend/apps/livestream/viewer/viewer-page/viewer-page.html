@@ -1,8 +1,8 @@
-<overlay-fixed id="videoOverlay"></overlay-fixed>
+<div-fixed id="videoOverlay"></div-fixed>
 
-<overlay-fixed allow-click-through>
+<div-fixed allow-click-through>
 	<h1 id="statusMessage"></h1>
-	<button float-bot-left on-click-open-page-as-modal-fixed="chat-page">open chat</button>
+	<button float-bot-left on-click-open-page-as-div-fixed="chat-page">open chat</button>
 	<button id="enableSound" type="button" class="sound-prompt" on-click="enableSound" hidden>
 		<span class="sound-prompt-card">
 			<div class="sound-prompt-icon">🔊</div>
@@ -10,4 +10,4 @@
 		</span>
 	</button>
 	<button float-bot-right on-click="toggleFullscreen">toggleFullscreen</button>
-</overlay-fixed>
+</div-fixed>

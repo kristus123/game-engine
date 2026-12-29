@@ -3,7 +3,7 @@ export class Dom {
 	static overlay(e) {
 		Assert.notList(e) // do Assert.htmlElement instead in the future
 
-		e.addClass("overlay-fixed")
+		e.addClass("div-fixed")
 
 		document.body.appendChild(e)
 
