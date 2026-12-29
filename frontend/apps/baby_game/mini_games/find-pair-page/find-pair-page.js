@@ -47,7 +47,7 @@ export default {
 
 							if html.cards.every(c => c.data.found == "true") {
 								for const word of args {
-									SamiAnki.markWordPracticed("find-pair-page", word, 5)
+									await SamiAnki.markWordPracticed(word, 5)
 								}
 
 								await Promise.all([

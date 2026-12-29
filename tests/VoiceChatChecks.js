@@ -233,14 +233,23 @@ test("Speak is visible on supported devices in production and hidden without mic
 
 
 test("backend Object enhancements allow Node to configure hostname connections", () => {
-	const native = new URL("../shared/enhance/NativeEnhancer.js", import.meta.url).href
-	const object = new URL("../shared/enhance/js/Enhance_js_Object.js", import.meta.url).href
+	const transpiler = new URL("../dev/transpiler/TranspileContent.js", import.meta.url).href
+	const native = new URL("../shared/enhance/NativeEnhancer.js", import.meta.url).pathname
+	const object = new URL("../shared/enhance/js/Enhance_js_Object.js", import.meta.url).pathname
 	const script = String.raw`
 		import assert from "node:assert/strict";
 		import { readFileSync } from "node:fs";
 		import { createConnection } from "node:net";
-		import { NativeEnhancer } from ${JSON.stringify(native)};
-		const source = readFileSync(new URL(${JSON.stringify(object)}), "utf8").replace("export class", "class");
+		import { TranspileContent } from ${JSON.stringify(transpiler)};
+		const nativePath = ${JSON.stringify(native)};
+		const nativeSource = TranspileContent(nativePath, readFileSync(nativePath, "utf8"), []).replace("export class", "class");
+		const NativeEnhancer = new Function("SuperClass", "Assert", "IfCondition", nativeSource + "\nreturn NativeEnhancer")(
+			class {},
+			{ notNull: value => value },
+			{ validate: Boolean },
+		);
+		const objectPath = ${JSON.stringify(object)};
+		const source = TranspileContent(objectPath, readFileSync(objectPath, "utf8"), []).replace("export class", "class");
 		const Enhance = new Function("NativeEnhancer", source + "\nreturn Enhance_js_Object")(NativeEnhancer);
 		new Enhance();
 		const socket = createConnection({host: "example.invalid", port: 443, lookup(host, options, callback) {

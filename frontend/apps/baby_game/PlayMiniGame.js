@@ -1,7 +1,7 @@
 export class PlayMiniGame {
 	static async start(name) {
 
-		const words = SamiAnki.getWordsToPractice(name)
+		const words = await SamiAnki.getWordsToPractice(5)
 		const result = await Page.openAndAwaitClose(name, words)
 		if result == null {
 			return

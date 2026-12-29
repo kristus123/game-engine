@@ -17,7 +17,9 @@ SocketClient.onServerMessage("HOT_RELOAD_BACKEND_ID", ({ data }) => {
 
 	if backendId.value != data.backendId {
 		backendId.value = data.backendId
-		Dom.overlay(H.p("RELOADING").css("color:white; font-size:150px;"))
+		const message = H.p("RELOADING")
+		message.style.cssText = "color:white; font-size:150px;"
+		Dom.overlay(message)
 		location.reload()
 	}
 })
