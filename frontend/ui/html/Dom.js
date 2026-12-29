@@ -6,6 +6,7 @@ export class Dom {
 		e.addClass("div-fixed")
 
 		document.body.appendChild(e)
+		UserInput.raise()
 
 		return e
 	}
@@ -16,6 +17,7 @@ export class Dom {
 		e.addClass("floating") // todo this has to be outedated and not working
 
 		document.body.appendChild(e)
+		UserInput.raise()
 
 		return e
 	}
@@ -24,6 +26,7 @@ export class Dom {
 		Assert.notList(e) // do Assert.htmlElement instead in the future
 
 		document.body.appendChild(e)
+		UserInput.raise()
 		return e
 	}
 
@@ -32,6 +35,7 @@ export class Dom {
 
 		if e.isConnected {
 			document.body.appendChild(e)
+			UserInput.raise()
 			return this
 		}
 		else {

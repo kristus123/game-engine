@@ -1,7 +1,6 @@
 export class FloatingHtml {
 	static {
 		this.layer = H.create("div-fixed")
-		this.layer.style.zIndex = "1000"
 		this.layer.style.pointerEvents = "none"
 		Dom.add(this.layer)
 	}

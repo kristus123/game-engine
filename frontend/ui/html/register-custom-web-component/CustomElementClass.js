@@ -10,11 +10,6 @@ export function CustomElementClass(name, template, definition) { // allow-null
 		_didRunDomRemove = false
 		_didFirstDomAdd = false
 
-		constructor() {
-			super()
-			CustomElementOptions.initializeFields(this, CustomElementOptions.fieldsForConstructor(definition))
-		}
-
 		whenReady() {
 			return this._setupPromise
 		}
@@ -48,7 +43,7 @@ export function CustomElementClass(name, template, definition) { // allow-null
 
 		async _runDomRemove() {
 			try {
-				await this._onDomRemove?.({ html: this, fields: this.fields, args: this.args ?? null })
+				await this._onDomRemove?.({ html: this, args: this.args ?? null })
 			}
 			finally {
 				const callbacks = this._domRemoveCallbacks.reverse()
@@ -70,14 +65,13 @@ export function CustomElementClass(name, template, definition) { // allow-null
 				if this.isConnected {
 					if !this._didFirstDomAdd {
 						this._didFirstDomAdd = true
-						await this._onFirstDomAdd?.({ html: this, fields: this.fields, args: this.args ?? null })
+						await this._onFirstDomAdd?.({ html: this, args: this.args ?? null })
 					}
 					if !this.isConnected {
 						return
 					}
 					await this._onDomAdd?.({
 						html: this,
-						fields: this.fields,
 						args: this.args ?? null,
 						onDomRemove: callback => {
 							if !A.method(callback) {

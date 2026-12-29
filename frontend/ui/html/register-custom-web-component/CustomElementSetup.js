@@ -1,13 +1,13 @@
 export async function CustomElementSetup(element, template, definition) { // allow-null
 	const assignedNodesBySlot = CustomElementTemplate.addTo(element, template)
 	const setState = CustomElementHelper.createSetState(element)
-	CustomElementHelper.exposeFields(element)
+	CustomElementHelper.exposeChildElements(element)
 
 	const childSetupPromises = [...element.querySelectorAll("*")]
 		.filter(child => A.method(child.whenReady))
 		.map(child => child.whenReady())
 	await Promise.all(childSetupPromises)
-	CustomElementHelper.exposeFields(element)
+	CustomElementHelper.exposeChildElements(element)
 
 	const options = await CustomElementOptions.create(element, definition, setState)
 	element._onFirstDomAdd = options.onFirstDomAdd
@@ -18,7 +18,7 @@ export async function CustomElementSetup(element, template, definition) { // all
 		InjectAttributeLogicToHtml(child, options.methods, setState)
 	})
 	CustomElementTemplate.projectSlots(element, assignedNodesBySlot, options, setState)
-	CustomElementHelper.exposeFields(element)
+	CustomElementHelper.exposeChildElements(element)
 
 	if A.string(options.state) {
 		setState(options.state)

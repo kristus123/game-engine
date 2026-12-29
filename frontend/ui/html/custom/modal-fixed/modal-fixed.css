@@ -1,7 +1,6 @@
 modal-fixed {
 	position: fixed;
 	inset: 0;
-	z-index: 20;
 	box-sizing: border-box;
 	width: 100% !important;
 	height: 100% !important;
@@ -17,7 +16,6 @@ modal-fixed .backdrop {
 }
 
 modal-fixed .panel {
-	z-index: 1;
 	width: min(620px, 100%);
 	max-height: calc(100vh - 48px);
 	box-sizing: border-box;

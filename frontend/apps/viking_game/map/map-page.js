@@ -39,7 +39,7 @@ const actions = {
 
 function showAction(html, actionName) {
 	const action = actions[actionName]
-	html.fields.currentAction = action
+	html.currentAction = action
 	html.actionDetailIcon.textContent = action.icon
 	html.actionKind.textContent = action.kind
 	html.actionTitle.textContent = action.title
@@ -56,9 +56,9 @@ export default {
 		persistOnClose: true,
 		layout: "pretty-layout",
 	},
-	fields: () => ({
-		currentAction: null,
-	}),
+	onFirstDomAdd: ({ html }) => {
+		html.currentAction = null
+	},
 	methods: {
 		openFriendlyClan: (html) => {
 			html.actionMenu.hidden = false
@@ -74,7 +74,7 @@ export default {
 			html.actionMenu.hidden = false
 		},
 		confirmAction: (html) => {
-			const action = Assert.value(html.fields.currentAction)
+			const action = Assert.value(html.currentAction)
 			html.actionDetails.hidden = true
 			html.actionMenu.hidden = false
 			html.actionStatus.textContent = action.result

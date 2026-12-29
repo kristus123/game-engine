@@ -10,4 +10,4 @@ Live HLS playlists keep the rolling `Config.hlsListSize` (60) entries. Do not us
 
 Serve every live `.m3u8` response with `Cache-Control: no-store`, and give each viewer connection a unique playlist query parameter. The playlist changes in place; a cached copy strands viewers at its old final segment and causes low-buffer stalls. The unique query also bypasses a stale browser entry that was cached before the no-store header was added.
 
-`node dev/tests/HlsEncodingChecks.js` checks encoder output. `node dev/tests/HlsArchiveChecks.js` runs a two-part FFmpeg fixture through the actual archive helper and probes the resulting MP4. `node dev/tests/LivestreamChecks.js` covers stream lease/revision behavior alongside browser fixtures.
+`node --test tests/HlsEncodingChecks.js` checks encoder output. `node --test tests/HlsArchiveChecks.js` runs a two-part FFmpeg fixture through the actual archive helper and probes the resulting MP4. `node --test tests/LivestreamChecks.js` covers stream lease/revision behavior alongside browser fixtures.

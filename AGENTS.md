@@ -6,8 +6,9 @@ Read the `AGENTS.md` nearest to the files you are changing. Keep this file for r
 
 - Inspect nearby source files and current Git changes before editing. Reuse existing helpers and preserve unrelated work.
 - Agent guidance is part of the project: add, edit, move, split, or remove `AGENTS.md` files when that improves scope or accuracy. Keep this root guide concise and move subsystem details to the closest owning folder.
-- Keep changes in their owning area: browser code in `frontend/`, server code in `backend/`, cross-runtime code in `shared/`, and generators/checks in `dev/`.
+- Keep changes in their owning area: browser code in `frontend/`, server code in `backend/`, cross-runtime code in `shared/`, generators in `dev/`, and tests in `tests/`.
 - Do not hand-edit generated `AllImports.js`, `dist/`, or `transpiledBackend/`. Follow the build notes in [`dev/AGENTS.md`](dev/AGENTS.md).
+- Tests live in the root `tests/` directory; run the full suite with `npm test`.
 - Source uses parenthesis-free `if condition {`, `switch value {`, and `for ... {` syntax for custom transpiled control flow. Parenthesized control-flow headers use standard JavaScript syntax and pass through without control-flow rewriting. Keep custom headers on one line. Review generated output when relying on transpiler behavior.
 - Do not add ARIA attributes or roles to UI markup. Follow local formatting and naming patterns.
 - Use Chrome DevTools MCP only with headless Chrome. Inspect scripts before running them; deployment, remote access, port cleanup, and project setup can have external side effects.

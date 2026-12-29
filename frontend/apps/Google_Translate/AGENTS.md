@@ -4,4 +4,4 @@
 
 There is no direction picker, replay, clear button, or artificial playback delay. Recording requests `echoCancellation: false`, `noiseSuppression: false`, and `autoGainControl: false`; recording and playback are separate. Do not assume this fixes low initial TTS volume on Samsung Android without device confirmation.
 
-The browser must never receive an OpenAI API key. Transcription uses server-only `Secrets.openAiToken`; do not expose secrets through frontend code. `dev/tests/TranslationChecks.js` predates the current flow and should be inspected before relying on it. `node dev/tests/VoiceChatChecks.js` covers shared transcription and voice chat behavior.
+The browser must never receive an OpenAI API key. Transcription uses server-only `Secrets.openAiToken`; do not expose secrets through frontend code. `node --test tests/TranslationChecks.js` covers the current translation flow. `node --test tests/VoiceChatChecks.js` covers shared transcription and voice chat behavior.

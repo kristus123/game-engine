@@ -20,9 +20,11 @@ Use parenthesis-free `if condition {`, `else if condition {`, `switch value {`, 
 
 ## Useful checks
 
-- `node --test dev/tests/ControlFlowSyntaxChecks.js`: control-flow conversion and generated execution.
-- `node --test dev/tests/ImageSourceChecks.js`: image source resolution and filename rescanning.
-- `node dev/tests/HlsEncodingChecks.js` and `node dev/tests/HlsArchiveChecks.js`: HLS encoder and archive checks.
-- `node dev/tests/BabyGameChecks.js` and `node dev/tests/VoiceChatChecks.js`: focused app checks.
+- `npm test`: all checks in the root `tests/` directory.
+- `node --test tests/ControlFlowSyntaxChecks.js`: control-flow conversion and generated execution.
+- `node --test tests/ComponentLifecycleChecks.js`: custom-element lifecycle and options behavior.
+- `node --test tests/ImageSourceChecks.js`: image source resolution and filename rescanning.
+- `node --test tests/OverlayChecks.js`: overlay component registration, stacking, and close behavior.
+- `node --test tests/HlsEncodingChecks.js` and `node --test tests/HlsArchiveChecks.js`: FFmpeg-backed HLS encoder and archive checks.
 
 There is no `npm test` script. `scripts/check.sh` compares generated JS and bundle sizes; it is not a correctness test.

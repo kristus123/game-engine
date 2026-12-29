@@ -11,6 +11,12 @@ export class PageAsserts {
 		if Object.hasOwn(o, "layout") {
 			Assert.string(o.layout)
 		}
+		if o.onOpen != null {
+			Assert.method(o.onOpen)
+		}
+		if o.onClose != null {
+			Assert.method(o.onClose)
+		}
 
 		Assert.true(!Object.hasOwn(pages, tag))
 	}

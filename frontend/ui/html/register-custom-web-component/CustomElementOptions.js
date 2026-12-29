@@ -1,30 +1,8 @@
 export class CustomElementOptions {
 
-	static initializeFields(element, fields) { // allow-null
-		if !fields {
-			return
-		}
-
-		const values = A.method(fields) ? fields() : fields
-		Assert.false(A.promise(values), "Component fields must be created synchronously")
-		Assert.object(values)
-		element.fields = values
-		for const [name, value] of Object.entries(values) {
-			if name != "fields" && !(name in element) {
-				element[name] = value
-			}
-		}
-	}
-
-	static fieldsForConstructor(definition) { // allow-null
-		return A.method(definition) ? definition.createFields : definition?.fields
-	}
-
 	static async create(element, definition, setState) { // allow-null
 		if A.method(definition) {
-			const options = await definition({ html: element, setState }) ?? {}
-			this.initializeFields(element, options.fields)
-			return options
+			return await definition({ html: element, setState }) ?? {}
 		}
 
 		if !definition {

@@ -13,27 +13,17 @@ export class CustomElementHelper {
 		}
 	}
 
-	static exposeFields(element) {
+	static exposeChildElements(element) {
 		element.walk(child => {
 			// HTMLElement.slot is a string attribute, so expose slot nodes as slotElement.
-			const fieldName = child.tag == "slot" ? "slotElement" : child.tag
-			element[fieldName] = child
+			const propertyName = child.tag == "slot" ? "slotElement" : child.tag
+			element[propertyName] = child
 			if child.hasAttribute("id") {
 				const id = child.getAttribute("id")
 				if id in element && element[id] != child {
 					throw new Error(`Cannot expose id "${id}" on <${element.tag}>: the property already exists`)
 				}
 				element[id] = child
-			}
-		})
-	}
-
-	static removeFields(element) {
-		// Only removes matching descendant ID fields; tag shortcuts, stale references, and module-added fields remain.
-		element.walk(child => {
-			const id = child.getAttribute("id")
-			if id && element[id] == child {
-				delete element[id]
 			}
 		})
 	}

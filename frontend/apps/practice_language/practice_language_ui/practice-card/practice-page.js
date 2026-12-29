@@ -1,26 +1,23 @@
 async function loadNewCard(html) {
-	html.fields.setState("loading")
-	html.fields.card = await html.fields.cardDb.cardToPractice()
+	html.setState("loading")
+	html.card = await html.cardDb.cardToPractice()
 
-	if html.fields.card {
-		Sound.playBlob(html.fields.card.practiceSide().sound)
-		return html.fields.setState("hasCard")
+	if html.card {
+		Sound.playBlob(html.card.practiceSide().sound)
+		return html.setState("hasCard")
 	}
 	else {
-		return html.fields.setState("noMoreCards")
+		return html.setState("noMoreCards")
 	}
 }
 
 const component = {
 	page: { persistOnClose: true },
-	fields: () => ({
-		card: null,
-		cardDb: null,
-		setState: null,
-	}),
 	state: async (html, setState) => {
-		html.fields.setState = setState
-		html.fields.cardDb = await CardDb()
+		html.card = null
+		html.cardDb = null
+		html.setState = setState
+		html.cardDb = await CardDb()
 		return await loadNewCard(html)
 	},
 	onFirstDomAdd: ({ html }) => {
@@ -49,27 +46,27 @@ const component = {
 	},
 	methods: {
 		playFront: async (html) => {
-			Sound.playBlob(html.fields.card.practiceSide().sound)
+			Sound.playBlob(html.card.practiceSide().sound)
 		},
 		playBack: async (html) => {
-			Sound.playBlob(html.fields.card.otherSide().sound)
+			Sound.playBlob(html.card.otherSide().sound)
 		},
 		easy: async (html) => {
-			await html.fields.card.markEasy()
-			await html.fields.cardDb.update(html.fields.card)
+			await html.card.markEasy()
+			await html.cardDb.update(html.card)
 			await loadNewCard(html)
 		},
 		hard: async (html) => {
-			await html.fields.card.markHard()
-			await html.fields.cardDb.update(html.fields.card)
+			await html.card.markHard()
+			await html.cardDb.update(html.card)
 			await loadNewCard(html)
 		},
 		practiceMore: async (html) => {
-			await html.fields.cardDb.resetAllDueDates()
+			await html.cardDb.resetAllDueDates()
 			await loadNewCard(html)
 		},
 		deleteCard: async (html) => {
-			await html.fields.cardDb.delete(html.fields.card)
+			await html.cardDb.delete(html.card)
 			await loadNewCard(html)
 		},
 	},

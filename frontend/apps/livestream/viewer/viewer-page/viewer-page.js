@@ -2,13 +2,11 @@ export default {
 	page: {
 		persistOnClose: true,
 	},
-	fields: () => ({
-		hlsVideo: null,
-		statusLoop: null,
-		status: null,
-	}),
 	onFirstDomAdd: ({ html }) => {
-		html.fields.hlsVideo = HlsVideo({
+		html.hlsVideo = null
+		html.statusLoop = null
+		html.status = null
+		html.hlsVideo = HlsVideo({
 			onAudioBlocked: () => {
 				html.enableSound.hidden = false
 			},
@@ -16,36 +14,36 @@ export default {
 				html.statusMessage.content = "Connecting to stream…"
 			},
 			onPlaying: () => {
-				if html.fields.status?.online {
+				if html.status?.online {
 					html.statusMessage.content = ""
 				}
 			},
 			onError: error => {
-				html.fields.hlsVideo.disconnect()
+				html.hlsVideo.disconnect()
 				html.statusMessage.content = "Connection interrupted; retrying..."
 				console.warn("Playback interrupted", { name: error.name, message: error.message, code: error.code })
 			},
 		})
 
-		html.videoOverlay.add(html.fields.hlsVideo.video)
-		html.enableSound.hidden = !html.fields.hlsVideo.video.muted
+		html.videoOverlay.add(html.hlsVideo.video)
+		html.enableSound.hidden = !html.hlsVideo.video.muted
 
-		html.fields.statusLoop = SetTimeoutLoop(1_000, async () => {
+		html.statusLoop = SetTimeoutLoop(1_000, async () => {
 			try {
 				const status = await Stream.status()
 				if !html.isConnected {
 					return
 				}
-				html.fields.status = status
+				html.status = status
 				if status.online {
-					html.fields.hlsVideo.connect(status.playbackId, status.playlistPath)
-					html.fields.hlsVideo.checkPlayback(status)
-					if html.fields.hlsVideo.ready {
+					html.hlsVideo.connect(status.playbackId, status.playlistPath)
+					html.hlsVideo.checkPlayback(status)
+					if html.hlsVideo.ready {
 						html.statusMessage.content = ""
 					}
 				}
 				else {
-					html.fields.hlsVideo.disconnect()
+					html.hlsVideo.disconnect()
 					html.statusMessage.content = status.state == "reconnecting"
 						? `The streamer disconnected. They may be back soon. Waiting ${Math.ceil(status.remainingMs / 1_000)}s…`
 						: status.state == "starting" ? "The stream is starting…" : "Stream offline"
@@ -62,8 +60,8 @@ export default {
 		}).stop()
 	},
 	onDomAdd: ({ html }) => {
-		html.fields.statusLoop.start()
-		const video = html.fields.hlsVideo.video
+		html.statusLoop.start()
+		const video = html.hlsVideo.video
 		const resize = () => {
 			const { width, height } = html.videoOverlay.getBoundingClientRect()
 			if width <= 0 || height <= 0 || video.videoWidth <= 0 || video.videoHeight <= 0 {
@@ -78,27 +76,27 @@ export default {
 			video.style.width = `${video.videoWidth * Math.max(contain, scale)}px`
 			video.style.height = `${video.videoHeight * Math.max(contain, scale)}px`
 		}
-		html.fields.resizeObserver = new ResizeObserver(resize)
-		html.fields.resizeObserver.observe(html.videoOverlay)
-		html.fields.resizeVideo = resize
+		html.resizeObserver = new ResizeObserver(resize)
+		html.resizeObserver.observe(html.videoOverlay)
+		html.resizeVideo = resize
 		video.addEventListener("loadedmetadata", resize)
 		video.addEventListener("resize", resize)
 		resize()
 	},
 	onDomRemove: ({ html }) => {
-		html.fields.resizeObserver.disconnect()
-		const video = html.fields.hlsVideo.video
-		video.removeEventListener("loadedmetadata", html.fields.resizeVideo)
-		video.removeEventListener("resize", html.fields.resizeVideo)
-		html.fields.statusLoop.stop()
-		html.fields.hlsVideo.disconnect()
+		html.resizeObserver.disconnect()
+		const video = html.hlsVideo.video
+		video.removeEventListener("loadedmetadata", html.resizeVideo)
+		video.removeEventListener("resize", html.resizeVideo)
+		html.statusLoop.stop()
+		html.hlsVideo.disconnect()
 	},
 	methods: {
 		enableSound: async (html) => {
-			const video = html.fields.hlsVideo.video
+			const video = html.hlsVideo.video
 			video.muted = false
 			html.enableSound.hidden = true
-			if !html.fields.hlsVideo.connected {
+			if !html.hlsVideo.connected {
 				return
 			}
 			try {

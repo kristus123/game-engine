@@ -4,10 +4,10 @@ import { readFileSync, mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { spawnSync } from "node:child_process"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 function assetCatalog(images) {
-	const file = new URL("../../frontend/AssetPaths.js", import.meta.url)
+	const file = new URL("../frontend/AssetPaths.js", import.meta.url)
 	const source = readFileSync(file, "utf8")
 		.replaceAll("IMAGE_FILES", JSON.stringify(images))
 		.replaceAll("ABLETON_DATA", "{}")
@@ -51,7 +51,7 @@ export function ImageSourceChecks() {
 	})
 
 	test("plain image catalogs contain path strings and separate image extensions", async () => {
-		const folder = "../../frontend/tools/game/start/"
+		const folder = "../frontend/tools/game/start/"
 		const runtimeAssert = { notNull: value => assert.notEqual(value, null) }
 		const catalogs = await Promise.all(["Png", "Gif", "Jpg", "Jpeg"].map(async name => {
 			const module = await import(new URL(folder + "graphics/sprite/" + name + ".js", import.meta.url))
@@ -82,7 +82,7 @@ export function ImageSourceChecks() {
 	test("filename validation rescans files and allows different image extensions", () => {
 		const fixture = mkdtempSync(join(tmpdir(), "image-source-check-"))
 		try {
-			const validator = new URL("../asserts/AssertUniqueFileNames.js", import.meta.url).href
+			const validator = new URL("../dev/asserts/AssertUniqueFileNames.js", import.meta.url).href
 			const script = `
 				import assert from "node:assert/strict"
 				import { mkdirSync, writeFileSync, unlinkSync } from "node:fs"

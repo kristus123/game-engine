@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { readFileSync } from "node:fs"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 function fixture({ native = false, deferredLibrary = false } = {}) {
 	const instances = []
@@ -42,7 +42,7 @@ function fixture({ native = false, deferredLibrary = false } = {}) {
 			this.destroyed = true; this.media = null
 		}
 	}
-	const file = new URL("../../frontend/apps/livestream/livestream_viewer/HLS/HlsJs.js", import.meta.url)
+	const file = new URL("../frontend/apps/livestream/viewer/hls/HlsJs.js", import.meta.url)
 	let source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
 	source = source.replace("import(\"./hls.mjs\")", "loadLibrary()").replace("export ", "")
 	const Player = new Function("SuperClass", "IfCondition", "Assert", "navigator", "console", "loadLibrary", source + "\nreturn HlsJs")(

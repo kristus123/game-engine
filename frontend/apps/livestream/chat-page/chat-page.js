@@ -1,5 +1,5 @@
 function setDictationState(html, state, message = "") {
-	html.fields.voiceState = state
+	html.voiceState = state
 	html.dictate.disabled = state == "opening" || state == "transcribing"
 	html.dictate.content = state == "recording" ? "Stop" : "Speak"
 	html.message.disabled = state != "idle"
@@ -8,18 +8,21 @@ function setDictationState(html, state, message = "") {
 }
 
 function cancelDictation(html) {
-	clearTimeout(html.fields.voiceTimer)
-	html.fields.voiceController?.abort()
-	html.fields.recording?.cancel()
-	html.fields.recording = null
-	html.fields.voiceController = null
+	clearTimeout(html.voiceTimer)
+	html.voiceController?.abort()
+	html.recording?.cancel()
+	html.recording = null
+	html.voiceController = null
 	setDictationState(html, "idle")
 }
 
 export default {
 	page: { persistOnClose: true },
-	fields: () => ({ recording: null, voiceController: null, voiceTimer: null, voiceState: "idle" }),
 	onFirstDomAdd: ({ html }) => {
+		html.recording = null
+		html.voiceController = null
+		html.voiceTimer = null
+		html.voiceState = "idle"
 		html.dictate.hidden = !globalThis.isSecureContext || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder == "undefined"
 		const addLine = ({ name, message }) => {
 			html.chatHistory.add(H.create("chat-line", {
@@ -40,16 +43,16 @@ export default {
 	methods: {
 		close: () => Page.close(),
 		toggleDictation: async (html) => {
-			if html.fields.voiceState != "idle" && html.fields.voiceState != "recording" {
+			if html.voiceState != "idle" && html.voiceState != "recording" {
 				return
 			}
-			const controller = html.fields.voiceController ?? new AbortController()
-			html.fields.voiceController = controller
+			const controller = html.voiceController ?? new AbortController()
+			html.voiceController = controller
 			try {
-				if html.fields.recording {
-					clearTimeout(html.fields.voiceTimer)
-					const recording = html.fields.recording
-					html.fields.recording = null
+				if html.recording {
+					clearTimeout(html.voiceTimer)
+					const recording = html.recording
+					html.recording = null
 					setDictationState(html, "transcribing", "Transcribing…")
 					const blob = await recording.stop()
 					const text = await Transcribe(blob, { signal: controller.signal })
@@ -64,7 +67,7 @@ export default {
 					const recording = await RecordAudio({
 						signal: controller.signal,
 						onError: () => {
-							if html.fields.voiceController != controller || controller.signal.aborted {
+							if html.voiceController != controller || controller.signal.aborted {
 								return
 							}
 							cancelDictation(html)
@@ -75,11 +78,11 @@ export default {
 						recording.cancel()
 						return
 					}
-					html.fields.recording = recording
+					html.recording = recording
 					setDictationState(html, "recording", "Recording… (up to 60s)")
-					html.fields.voiceTimer = setTimeout(async () => {
+					html.voiceTimer = setTimeout(async () => {
 						const options = await html.whenReady()
-						if html.fields.voiceController == controller && !controller.signal.aborted {
+						if html.voiceController == controller && !controller.signal.aborted {
 							await options.methods.toggleDictation()
 						}
 					}, 60_000)
@@ -91,9 +94,9 @@ export default {
 				}
 			}
 			finally {
-				if html.fields.voiceController == controller && html.fields.voiceState != "recording" {
+				if html.voiceController == controller && html.voiceState != "recording" {
 					controller.abort()
-					html.fields.voiceController = null
+					html.voiceController = null
 				}
 			}
 		},

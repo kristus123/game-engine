@@ -1,6 +1,6 @@
 function setState(html, state, message) {
-	html.fields.status = state
-	html.fields.shell.classList.toggle("is-recording", state != "idle")
+	html.status = state
+	html.shell.classList.toggle("is-recording", state != "idle")
 	html.toggleRecording.disabled = state == "processing"
 	html.toggleRecording.textContent = state == "recording" ? "Stop" : state == "processing" ? "Translating…" : "Start recording"
 	html.toggleRecording.classList.toggle("is-listening", state == "recording")
@@ -14,7 +14,7 @@ function clearResult(html) {
 	html.translatedText.textContent = ""
 	html.detectedLanguages.textContent = ""
 	html.detectedLanguages.hidden = true
-	html.fields.targetLanguage = null
+	html.targetLanguage = null
 }
 
 const languageNames = { en: "English", ja: "Japanese" }
@@ -24,46 +24,46 @@ function normalizeLanguage(code) {
 	return ({ eng: "en", jpn: "ja" })[base] || base
 }
 
-function stopTracks(stream) {
+function stopTracks(stream) { // allow-null
 	stream?.getTracks().forEach(track => track.stop())
 }
 
 async function startRecording(html) {
-	const request = ++html.fields.request
+	const request = ++html.request
 	clearResult(html)
 	html.translationResult.hidden = false
 	try {
 		// Capture and playback are separate. Avoid Android's voice-call processing
 		// and the audio routing changes it can introduce before TTS playback.
 		const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
-		if request != html.fields.request {
+		if request != html.request {
 			stopTracks(stream)
 			return
 		}
 		const mimeType = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find(type => MediaRecorder.isTypeSupported(type))
 		const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : {})
 		const chunks = []
-		html.fields.stream = stream
-		html.fields.recorder = recorder
+		html.stream = stream
+		html.recorder = recorder
 		recorder.ondataavailable = event => {
 			if event.data.size > 0 {
 				chunks.push(event.data)
 			}
 		}
 		recorder.onerror = () => {
-			if request == html.fields.request {
-				html.fields.request++
+			if request == html.request {
+				html.request++
 				stopTracks(stream)
-				html.fields.stream = null
-				html.fields.recorder = null
+				html.stream = null
+				html.recorder = null
 				setState(html, "idle", "Recording failed. Please try again.")
 			}
 		}
 		recorder.onstop = () => {
 			stopTracks(stream)
-			html.fields.stream = null
-			html.fields.recorder = null
-			if request == html.fields.request {
+			html.stream = null
+			html.recorder = null
+			if request == html.request {
 				processRecording(html, request, new Blob(chunks, { type: recorder.mimeType }))
 			}
 		}
@@ -71,7 +71,7 @@ async function startRecording(html) {
 		setState(html, "recording", "Recording… Press stop when you’re done.")
 	}
 	catch (error) {
-		if request == html.fields.request {
+		if request == html.request {
 			setState(html, "idle", error.name == "NotAllowedError" ? "Microphone access was denied. Allow it in your browser and try again." : error.message)
 		}
 	}
@@ -79,11 +79,11 @@ async function startRecording(html) {
 
 async function processRecording(html, request, blob) {
 	const controller = new AbortController()
-	html.fields.controller = controller
+	html.controller = controller
 	setState(html, "processing", "Transcribing your recording…")
 	try {
 		const transcription = await Transcribe(blob, { signal: controller.signal, includeMetadata: true })
-		if request != html.fields.request {
+		if request != html.request {
 			return
 		}
 		const source = transcription.text
@@ -96,7 +96,7 @@ async function processRecording(html, request, blob) {
 			throw new Error("I couldn't detect English or Japanese. Please try again and speak clearly in English or Japanese.")
 		}
 		const actualDirection = { source: detectedSource, target: detectedSource == "en" ? "ja" : "en" }
-		html.fields.targetLanguage = actualDirection.target
+		html.targetLanguage = actualDirection.target
 		html.sourceHeading.textContent = languageNames[actualDirection.source]
 		html.targetHeading.textContent = languageNames[actualDirection.target]
 		html.detectedLanguages.textContent = detectedCodes.length
@@ -107,65 +107,70 @@ async function processRecording(html, request, blob) {
 		html.translationResult.hidden = false
 		setState(html, "processing", "Translating…")
 		const translated = await TranslateText(source, actualDirection.source, actualDirection.target, { signal: controller.signal })
-		if request != html.fields.request {
+		if request != html.request {
 			return
 		}
 		html.translatedText.textContent = translated
 		setState(html, "idle", "Playing translation…")
 		try {
 			await Tts(translated, { language: actualDirection.target })
-			if request == html.fields.request {
+			if request == html.request {
 				html.translationStatus.textContent = ""
 			}
 		}
 		catch (error) {
-			if request == html.fields.request {
+			if request == html.request {
 				setState(html, "idle", `Translation is ready, but speech playback failed: ${error.message}`)
 			}
 		}
 	}
 	catch (error) {
-		if request == html.fields.request {
+		if request == html.request {
 			setState(html, "idle", error.name == "AbortError" ? "Translation cancelled." : error.message)
 		}
 	}
 	finally {
-		if html.fields.controller == controller {
-			html.fields.controller = null
+		if html.controller == controller {
+			html.controller = null
 		}
 	}
 }
 
 function stopRecording(html) {
-	if html.fields.recorder?.state == "recording" {
+	if html.recorder?.state == "recording" {
 		setState(html, "processing", "Preparing your recording…")
-		html.fields.recorder.stop()
-		stopTracks(html.fields.stream)
-		html.fields.stream = null
+		html.recorder.stop()
+		stopTracks(html.stream)
+		html.stream = null
 	}
 }
 
 export default {
 	page: { persistOnClose: true },
-	fields: () => ({ status: "idle", request: 0, shell: null, recorder: null, stream: null, controller: null, targetLanguage: null }),
 	onFirstDomAdd: ({ html }) => {
-		html.fields.shell = html.querySelector(".translate-shell")
+		html.status = "idle"
+		html.request = 0
+		html.recorder = null
+		html.stream = null
+		html.controller = null
+		html.targetLanguage = null
+		html.shell = html.querySelector(".translate-shell")
 		html.toggleRecording.addEventListener("click", () => {
-			if html.fields.status == "idle" {
+			if html.status == "idle" {
 				return startRecording(html)
 			}
-			if html.fields.status == "recording" {
+			if html.status == "recording" {
 				stopRecording(html)
 			}
 		})
 		setState(html, "idle", "Ready. Speak English or Japanese.")
 	},
 	onDomRemove: ({ html }) => {
-		html.fields.request++
-		html.fields.controller?.abort()
-		html.fields.recorder?.stop()
-		stopTracks(html.fields.stream)
-		html.fields.recorder = null
-		html.fields.stream = null
+		html.request++
+		html.controller?.abort()
+		html.recorder?.stop()
+		stopTracks(html.stream)
+		html.recorder = null
+		html.stream = null
 	},
 }

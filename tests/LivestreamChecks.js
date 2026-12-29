@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { readFileSync } from "node:fs"
 import { EventEmitter } from "node:events"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 if (!Object.hasOwn(Array.prototype, "empty")) {
 	Object.defineProperty(Array.prototype, "empty", {
@@ -14,7 +14,7 @@ if (!Object.hasOwn(Array.prototype, "empty")) {
 }
 
 function load(relativePath, name, dependencies = {}) {
-	const file = new URL("../../" + relativePath, import.meta.url)
+	const file = new URL("../" + relativePath, import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
 	const runtime = {
 		SuperClass: class {},
@@ -757,13 +757,13 @@ test("chat retains bounded history before its modal opens and ignores invalid me
 })
 
 test("microphone radio selection calls the component's bound method", async () => {
-	const file = new URL("../../frontend/apps/livestream/streamer/streamer_pages/mic-settings-page/mic-settings-page.js", import.meta.url)
+	const file = new URL("../frontend/apps/livestream/streamer/streamer_pages/mic-settings-page/mic-settings-page.js", import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), []).replace("export default", "return")
 	let select
 	const stream = { audioDeviceId: "old", setAudioDevice: async id => {
 		stream.audioDeviceId = id
 	} }
-	const html = { fields: {}, micStatus: {}, micList: { clearChildren() {}, add() {} } }
+	const html = { radios: [], micStatus: {}, micList: { clearChildren() {}, add() {} } }
 	const options = new Function("Assert", "IfCondition", "Stream", "Permission", "Mic", "H", source)(
 		{ notNull: value => assert.ok(value != null) }, { validate: Boolean }, stream,
 		{ request: async () => {} }, { all: async () => [{ deviceId: "selected", label: "USB microphone" }] },

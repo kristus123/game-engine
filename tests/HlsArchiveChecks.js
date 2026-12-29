@@ -5,10 +5,10 @@ import fs from "node:fs"
 import path from "node:path"
 import { tmpdir } from "node:os"
 import { mkdtempSync, rmSync } from "node:fs"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 function load(relativePath, name, dependencies) {
-	const file = new URL(`../../${relativePath}`, import.meta.url)
+	const file = new URL(`../${relativePath}`, import.meta.url)
 	const source = TranspileContent(file.pathname, fs.readFileSync(file, "utf8"), [])
 		.replace(/^import .*$/gm, "")
 		.replace("export ", "")

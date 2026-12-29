@@ -1,14 +1,14 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
-const file = new URL("../../frontend/index.js", import.meta.url)
-const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [new URL("../../frontend/tools/core/os/db/LocalValue.js", import.meta.url).pathname])
+const file = new URL("../frontend/index.js", import.meta.url)
+const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [new URL("../frontend/tools/core/os/db/LocalValue.js", import.meta.url).pathname])
 const AsyncFunction = Object.getPrototypeOf(async function() {}).constructor
 
 for (const environment of ["dev", "prod"]) {
-	test(`${environment} startup initializes identity and connects before opening the start page`, async () => {
+	test(`${environment} startup initializes identity and connects before opening the requested page`, async () => {
 		let initialized = false
 		let connected = false
 		let opened = false
@@ -31,13 +31,14 @@ for (const environment of ["dev", "prod"]) {
 					connected = true
 				},
 			},
-			ServiceWorker: { unregister: noop },
-			Ableton: { init: noop },
+			ServiceWorker: { init: noop, unregister: noop },
+			Ableton: { _init: noop },
+			SamiCards: { _init: noop },
 			Netlify: { name: "romskip-streamer" },
 			InjectGlobalAttributeLogicToHtml: noop,
 			AssetPaths: { htmlComponent: [], aseprite: [], audio: [], image: [] },
 			RegisterCustomWebComponent: noop,
-			Page: { start: async tag => {
+			Page: { go: async tag => {
 				assert.equal(tag, "start-page")
 				assert.equal(initialized, true)
 				assert.equal(connected, true)
@@ -54,6 +55,7 @@ for (const environment of ["dev", "prod"]) {
 			LoadAsepriteAssets: noop,
 			LoadAllAudio: noop,
 			LoadAllImages: noop,
+			Url: { pageTag: "start-page" },
 			location: { search: "" },
 			URLSearchParams,
 			IfCondition: { validate: Boolean },

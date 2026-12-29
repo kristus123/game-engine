@@ -67,13 +67,13 @@ async function setup(html) {
 
 export default {
 	page: { persistOnClose: true },
-	fields: () => ({ options: null }),
 	onFirstDomAdd: async ({ html }) => {
+		html.options = null
 		html.livePreview.srcObject = SwappableMediaStream.mediaStream
 		html.livePreview.hidden = Stream.broadcast == null
 		html.livePreview.css("width: 100%; height: 100%; object-fit: contain; background: black;")
 		html.livePreview.play().catch(error => console.warn("Could not play local stream preview", error))
-		html.fields.options = await setup(html)
+		html.options = await setup(html)
 	},
 	onDomAdd: ({ html, onDomRemove }) => {
 		html.livePreview.srcObject = SwappableMediaStream.mediaStream
@@ -96,10 +96,10 @@ export default {
 		onDomRemove(() => levelLoop.stop())
 	},
 	methods: {
-		openMicSettings: (html) => html.fields.options.methods.openMicSettings(),
-		selectNextCam: (html) => html.fields.options.methods.selectNextCam(),
-		startStream: (html) => html.fields.options.methods.startStream(),
-		stopStream: (html) => html.fields.options.methods.stopStream(),
-		previewLiveStream: (html) => html.fields.options.methods.previewLiveStream(),
+		openMicSettings: (html) => html.options.methods.openMicSettings(),
+		selectNextCam: (html) => html.options.methods.selectNextCam(),
+		startStream: (html) => html.options.methods.startStream(),
+		stopStream: (html) => html.options.methods.stopStream(),
+		previewLiveStream: (html) => html.options.methods.previewLiveStream(),
 	},
 }

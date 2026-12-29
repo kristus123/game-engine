@@ -22,8 +22,8 @@ SocketClient.onServerMessage("HOT_RELOAD_BACKEND_ID", ({ data }) => {
 	}
 })
 
-await ServiceWorker.init()
-// ServiceWorker.unregister()
+// await ServiceWorker.init()
+ServiceWorker.unregister()
 
 // Right click menu
 document.addEventListener("contextmenu", e => e.preventDefault())
@@ -43,6 +43,9 @@ await Promise.all([
 			if name.endsWith("-page") {
 				Assert.value(component.page, "you need to include page: {} in the default export of " + name)
 				Page.init(name, component.page)
+			}
+			else if name.endsWith("-overlay") {
+				Overlay.init(name)
 			}
 		}
 	})(),
@@ -76,7 +79,7 @@ Font.use("VT323")
 
 // CanvasGame()
 
-if Url.pageTag != "" {
+if Url.pageTag != "" || Url.pageTag != null {
 	await Page.go(Url.pageTag)
 }
 else {

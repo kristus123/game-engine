@@ -4,7 +4,6 @@ function _overlay() {
 	overlay.setAttribute("hidden", "")
 	overlay.style.position = "fixed"
 	overlay.style.inset = "0"
-	overlay.style.zIndex = "2147483647"
 	overlay.style.pointerEvents = "auto"
 	document.body.appendChild(overlay)
 
@@ -29,10 +28,17 @@ export class UserInput {
 		}
 	}
 
+	static raise() {
+		if this.disabled {
+			document.body.appendChild(this.overlay)
+		}
+	}
+
 	static disable() {
 		Assert.false(this.disabled)
 
 		this.disabled = true
+		document.body.appendChild(this.overlay)
 		this.overlay.show()
 	}
 

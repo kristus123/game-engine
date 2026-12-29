@@ -1,10 +1,10 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 function loadClass(fileName, className, dependencies) {
-	const file = new URL(`../../frontend/ui/html/register-custom-web-component/${fileName}`, import.meta.url)
+	const file = new URL(`../frontend/ui/html/register-custom-web-component/${fileName}`, import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
 		.replace("export class", "class")
 	const values = { SuperClass: class {}, ...dependencies }
@@ -12,7 +12,7 @@ function loadClass(fileName, className, dependencies) {
 }
 
 function loadFunction(fileName, functionName, dependencies) {
-	const file = new URL(`../../frontend/ui/html/register-custom-web-component/${fileName}`, import.meta.url)
+	const file = new URL(`../frontend/ui/html/register-custom-web-component/${fileName}`, import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
 		.replace("export async function", "async function")
 		.replace("export function", "function")
@@ -63,7 +63,7 @@ async function fixture(definition) {
 			return { body: { children: [] } }
 		}
 	}
-	const CustomElementHelper = { createSetState: () => () => {}, exposeFields() {} }
+	const CustomElementHelper = { createSetState: element => state => element.currentState = state, exposeChildElements() {} }
 	const InjectAttributeLogicToHtml = () => {}
 	const PromiseQueue = () => {
 		let pending = Promise.resolve()
@@ -110,7 +110,7 @@ async function fixture(definition) {
 		IfCondition,
 	})
 	const template = CustomElementTemplate.create("")
-	const ElementClass = CustomElementClass("fields-example", template, definition)
+	const ElementClass = CustomElementClass("lifecycle-example", template, definition)
 	return () => new ElementClass()
 }
 
@@ -123,67 +123,6 @@ async function disconnect(element) {
 	element.isConnected = false
 	await element.disconnectedCallback()
 }
-
-test("fields are available before connection and promises are independent per instance", async () => {
-	let calls = 0
-	const create = await fixture({
-		fields: () => {
-			calls += 1
-			const chosen = Promise.withResolvers()
-			return { chosen: chosen.promise, resolveChosen: chosen.resolve }
-		},
-	})
-	assert.equal(calls, 0)
-	const first = create()
-	const second = create()
-	assert.equal(calls, 2)
-	assert.equal(first.isConnected, false)
-	assert.equal(first.chosen, first.fields.chosen)
-	assert.notEqual(first.chosen, second.chosen)
-	first.resolveChosen("Eira")
-	second.fields.resolveChosen("Liv")
-	assert.equal(await first.chosen, "Eira")
-	assert.equal(await second.chosen, "Liv")
-	await connect(first)
-	const fields = first.fields
-	await disconnect(first)
-	await connect(first)
-	assert.equal(first.fields, fields)
-	assert.equal(calls, 2)
-})
-
-test("all DOM hooks share mutable fields with html.fields across reconnections", async () => {
-	const events = []
-	const create = await fixture({
-		fields: () => ({ x: 0 }),
-		onFirstDomAdd: async ({ html, fields }) => {
-			assert.equal(fields, html.fields)
-			fields.x = 100
-			events.push(["first", html, fields])
-		},
-		onDomAdd: async ({ html, fields, onDomRemove }) => {
-			assert.equal(fields, html.fields)
-			fields.x += 20
-			onDomRemove(() => assert.equal(fields, html.fields))
-			events.push(["add", html, fields])
-		},
-		onDomRemove: async ({ html, fields }) => {
-			assert.equal(fields, html.fields)
-			html.fields.x += 10
-			events.push(["remove", html, fields])
-		},
-	})
-	const element = create()
-	const fields = element.fields
-	assert.deepEqual(events, [])
-	await connect(element)
-	assert.equal(fields.x, 120)
-	await disconnect(element)
-	assert.equal(fields.x, 130)
-	await connect(element)
-	assert.equal(fields.x, 150)
-	assert.deepEqual(events, [["first", element, fields], ["add", element, fields], ["remove", element, fields], ["add", element, fields]])
-})
 
 test("onDomRemove is awaited before an element detaches", async () => {
 	const events = []
@@ -243,16 +182,13 @@ test("object-style callbacks are bound to their component instance", async () =>
 test("option factories can create private helpers and return component options", async () => {
 	const calls = []
 	const create = await fixture(({ html }) => {
-		const report = value => calls.push([html, value])
+		const value = "ready"
 		return {
-			fields: () => ({ value: "ready" }),
-			onFirstDomAdd: ({ html }) => report(html.fields.value),
+			onFirstDomAdd: () => calls.push([html, value]),
 		}
 	})
 	const element = create()
-	assert.equal(element.fields, undefined)
 	await connect(element)
-	assert.equal(element.fields.value, "ready")
 	assert.deepEqual(calls, [[element, "ready"]])
 })
 
@@ -276,42 +212,24 @@ test("onFirstDomAdd runs once before onDomAdd while onDomAdd runs for every conn
 	])
 })
 
-test("field aliases preserve existing element properties and expose collisions through fields", async () => {
-	const create = await fixture({ fields: () => ({ remove: "custom value", fields: "nested value" }) })
-	const element = create()
-	assert.equal(typeof element.remove, "function")
-	assert.equal(element.fields.remove, "custom value")
-	assert.equal(element.fields.fields, "nested value")
-})
-
-test("existing async setup functions run on connection and can still return fields", async () => {
+test("async setup functions run once on connection and can create private state", async () => {
 	let calls = 0
 	const create = await fixture(async ({ html, setState }) => {
 		calls += 1
 		assert.equal(html.isConnected, true)
 		assert.equal(typeof setState, "function")
-		return { fields: { value: calls } }
+		const value = calls
+		return { onFirstDomAdd: () => setState(`ready-${value}`) }
 	})
 	const element = create()
 	assert.equal(calls, 0)
-	assert.equal(element.fields, undefined)
 	await connect(element)
-	assert.equal(element.value, 1)
-	assert.equal((await element.whenReady()).fields, element.fields)
+	assert.equal(calls, 1)
+	assert.equal(element.currentState, "ready-1")
 	await disconnect(element)
 	await connect(element)
 	assert.equal(calls, 1)
-})
-
-test("legacy createFields factories remain available before async setup", async () => {
-	const setup = async () => ({})
-	setup.createFields = () => ({ value: {} })
-	const create = await fixture(setup)
-	const element = create()
-	const fields = element.fields
-	assert.equal(element.value, fields.value)
-	await connect(element)
-	assert.equal(element.fields, fields)
+	assert.equal(element.currentState, "ready-1")
 })
 
 test("template-only components construct and connect without a paired module", async () => {
@@ -321,7 +239,3 @@ test("template-only components construct and connect without a paired module", a
 	assert.deepEqual(await element.whenReady(), {})
 })
 
-test("async field factories fail clearly instead of exposing incomplete fields", async () => {
-	const create = await fixture({ fields: async () => ({ value: 1 }) })
-	assert.throws(create, /fields must be created synchronously/)
-})

@@ -15,7 +15,6 @@ function resolveSource(source) {
 }
 
 export default {
-	fields: () => ({ resizeObserver: null, styleObserver: null }),
 	onDomAdd: ({ html }) => {
 		const track = html.querySelector(".track")
 		const sizer = html.querySelector(".sizer")
@@ -65,22 +64,22 @@ export default {
 		sizer.addEventListener("load", render, { once: true })
 		sizer.setAttribute("src", imageSource)
 		render()
-		html.fields.resizeObserver?.disconnect()
-		html.fields.resizeObserver = new ResizeObserver(render)
-		html.fields.resizeObserver.observe(html)
+		html.resizeObserver?.disconnect()
+		html.resizeObserver = new ResizeObserver(render)
+		html.resizeObserver.observe(html)
 		const updateParallaxOffset = () => {
 			const loopWidth = Number.parseFloat(html.style.getPropertyValue("--infinite-img-loop-width")) || html.clientWidth || window.innerWidth
 			const offset = Number.parseFloat(html.style.getPropertyValue("--parallax-offset")) || 0
 			const normalizedOffset = -(((-offset % loopWidth) + loopWidth) % loopWidth)
 			track.style.setProperty("--parallax-offset", `${normalizedOffset}px`)
 		}
-		html.fields.styleObserver?.disconnect()
-		html.fields.styleObserver = new MutationObserver(updateParallaxOffset)
-		html.fields.styleObserver.observe(html, { attributes: true, attributeFilter: ["style"] })
+		html.styleObserver?.disconnect()
+		html.styleObserver = new MutationObserver(updateParallaxOffset)
+		html.styleObserver.observe(html, { attributes: true, attributeFilter: ["style"] })
 		updateParallaxOffset()
 	},
 	onDomRemove: ({ html }) => {
-		html.fields.resizeObserver?.disconnect()
-		html.fields.styleObserver?.disconnect()
+		html.resizeObserver?.disconnect()
+		html.styleObserver?.disconnect()
 	},
 }

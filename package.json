@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "npm run start",
     "start": "node watch.js",
-    "startInspect": "node --inspect watch.js"
+    "startInspect": "node --inspect watch.js",
+    "test": "node --test tests/*.js"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin-js": "^1.5.3",

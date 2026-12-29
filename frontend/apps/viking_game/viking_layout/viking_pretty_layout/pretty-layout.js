@@ -15,6 +15,7 @@ export default {
 		chooseAdvisor: async () => {
 			const chooser = H.create("choose-advisor")
 			Dom.add(chooser)
+			await chooser.whenReady()
 			console.log("Chosen advisor:", await chooser.chosen)
 		},
 		incrementDay: () => {

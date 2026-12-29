@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { ProxyObject } from "../../shared/tools/utils/ProxyObject.js"
+import { ProxyObject } from "../shared/tools/utils/ProxyObject.js"
 
 test("ProxyObject copies top-level fields and methods onto its target", () => {
 	const assignments = []

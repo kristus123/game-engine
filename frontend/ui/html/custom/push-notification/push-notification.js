@@ -1,4 +1,6 @@
 export default () => {
+	let subscribed = false
+	let busy = false
 
 	function update(html, subscribed) {
 		html.toggle.content = subscribed ? "Disable notifications" : "Enable notifications"
@@ -7,27 +9,23 @@ export default () => {
 	}
 
 	return {
-		fields: {
-			subscribed: false,
-			busy: false,
-		},
 		onFirstDomAdd: ({ html }) => {
 			html.toggle.onClick(async () => {
-				if html.fields.busy {
+				if busy {
 					return
 				}
 
-				html.fields.busy = true
+				busy = true
 				html.toggle.disabled = true
 				let error = null
 				try {
-					if html.fields.subscribed {
+					if subscribed {
 						await PushNotification.unsubscribe()
-						html.fields.subscribed = false
+						subscribed = false
 					}
 					else {
 						await PushNotification.subscribe()
-						html.fields.subscribed = true
+						subscribed = true
 					}
 				}
 				catch (caughtError) {
@@ -35,16 +33,16 @@ export default () => {
 				}
 				finally {
 					try {
-						html.fields.subscribed = !!await ServiceWorker.getSubscription()
+						subscribed = !!await ServiceWorker.getSubscription()
 					}
 					catch (caughtError) {
 						error ??= caughtError
 					}
-					update(html, html.fields.subscribed)
+					update(html, subscribed)
 					if error {
 						html.span.content = error?.message || "Could not update push notification settings"
 					}
-					html.fields.busy = false
+					busy = false
 					html.toggle.disabled = !PushNotification.supported || !ServiceWorker.ready
 				}
 			})
@@ -62,8 +60,8 @@ export default () => {
 			}
 
 			try {
-				html.fields.subscribed = !!await ServiceWorker.getSubscription()
-				update(html, html.fields.subscribed)
+				subscribed = !!await ServiceWorker.getSubscription()
+				update(html, subscribed)
 			}
 			catch (error) {
 				html.span.content = error?.message || "Could not update push notification settings"

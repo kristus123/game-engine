@@ -5,11 +5,11 @@ import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, copyFileSync, rmSy
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 test("the HLS encoder produces 720p30 Baseline Level 3.1 with AAC and two-second keyframes", async () => {
 	const folder = mkdtempSync(path.join(tmpdir(), "hls-encoding-"))
-	const root = fileURLToPath(new URL("../../", import.meta.url))
+	const root = fileURLToPath(new URL("../", import.meta.url))
 	try {
 		const outputDirectory = "public_folder/hls/2026/12/24/test-user-1"
 		mkdirSync(path.join(folder, outputDirectory), { recursive: true })

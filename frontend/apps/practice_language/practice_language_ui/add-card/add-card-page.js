@@ -2,54 +2,52 @@ export default {
 	page: {
 		persistOnClose: true,
 	},
-	fields: () => ({
-		cardDb: null,
-		direction: null,
-		frontSound: null,
-		backSound: null,
-	}),
 	onFirstDomAdd: async ({ html }) => {
-		html.fields.cardDb = await CardDb()
+		html.cardDb = null
+		html.direction = null
+		html.frontSound = null
+		html.backSound = null
+		html.cardDb = await CardDb()
 		Mic.deviceId = "default"
 		console.log(await Mic.all())
 	},
 	methods: {
 		save: async (html) => {
 			console.log("caling save")
-			await html.fields.cardDb.save({ frontSound: html.fields.frontSound, backSound: html.fields.backSound })
+			await html.cardDb.save({ frontSound: html.frontSound, backSound: html.backSound })
 			html.playFront.disable()
 			html.playBack.disable()
 			html.save.disable()
 
-			html.fields.frontSound = null
-			html.fields.backSound = null
+			html.frontSound = null
+			html.backSound = null
 		},
 		recordFront: (html) => {
-			html.fields.direction = "front"
+			html.direction = "front"
 			Mic.startRecording(() => {
 			})
 		},
 		playFront: (html) => {
 			console.log("playing front")
-			Sound.playBlob(html.fields.frontSound)
+			Sound.playBlob(html.frontSound)
 		},
 		recordBack: (html) => {
-			html.fields.direction = "back"
+			html.direction = "back"
 			Mic.startRecording(() => {
 			})
 		},
 		playBack: (html) => {
 			console.log("playing back")
-			Sound.playBlob(html.fields.backSound)
+			Sound.playBlob(html.backSound)
 		},
 		stopRecording: (html) => {
 			Mic.stopRecording(blob => {
-				if html.fields.direction == "front" {
-					html.fields.frontSound = blob
+				if html.direction == "front" {
+					html.frontSound = blob
 					html.playFront.enable()
 				}
-				else if html.fields.direction == "back" {
-					html.fields.backSound = blob
+				else if html.direction == "back" {
+					html.backSound = blob
 					html.playBack.enable()
 				}
 				else {
@@ -58,8 +56,8 @@ export default {
 
 				Sound.playBlob(blob)
 
-				html.fields.direction = null
-				if html.fields.frontSound && html.fields.backSound {
+				html.direction = null
+				if html.frontSound && html.backSound {
 					html.save.enable()
 				}
 			})

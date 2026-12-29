@@ -1,9 +1,8 @@
 export default {
 	page: { persistOnClose: false },
-	fields: () => ({ radios: [] }),
 	methods: {
 		applyMicSelection: async (html) => {
-			const radios = html.fields.radios
+			const radios = html.radios
 			for const radio of radios {
 				radio.disabled = true
 			}
@@ -42,7 +41,7 @@ export default {
 		},
 	},
 	onDomAdd: async ({ html }) => {
-		html.fields.radios = []
+		html.radios = []
 		html.micList.clearChildren()
 		html.micStatus.textContent = "Checking microphone access…"
 
@@ -65,7 +64,7 @@ export default {
 				checked: Stream.audioDeviceId == mic.deviceId,
 				onSelect: async () => (await html.whenReady()).methods.applyMicSelection(),
 			})
-			html.fields.radios.push(radio.input)
+			html.radios.push(radio.input)
 			html.micList.add(radio)
 		}
 		if !mics.empty {

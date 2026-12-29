@@ -6,40 +6,38 @@ const advisors = [
 	{ name: "Jarle", image: "painting" },
 ]
 
-export default {
-	fields: () => {
-		const chosen = Promise.withResolvers()
-		return {
-			chosen: chosen.promise,
-			resolveChosen: chosen.resolve,
-			rejectChosen: chosen.reject,
-		}
-	},
+export default ({ html }) => {
+	const chosen = Promise.withResolvers()
+	html.chosen = chosen.promise
+	html.resolveChosen = chosen.resolve
+	html.rejectChosen = chosen.reject
 
-	onFirstDomAdd: ({ html }) => {
-		html.cancel.onClick(() => {
-			html.remove()
-			html.fields.rejectChosen(new Error("No advisor was selected"))
-		})
-
-		for const advisor of advisors {
-			const button = html.advisorTemplate.cloneTemplate({
-				slots: {
-					img: Png[advisor.image],
-					name: advisor.name,
-				},
-			})
-
-			button.onClick(() => {
+	return {
+		onFirstDomAdd: () => {
+			html.cancel.onClick(() => {
 				html.remove()
-				html.fields.resolveChosen(advisor)
+				html.rejectChosen(new Error("No advisor was selected"))
 			})
 
-			html.advisors.add(button)
-		}
-	},
+			for const advisor of advisors {
+				const button = html.advisorTemplate.cloneTemplate({
+					slots: {
+						img: Png[advisor.image],
+						name: advisor.name,
+					},
+				})
 
-	onDomAdd: ({ html }) => {
-		html.modal.show()
-	},
+				button.onClick(() => {
+					html.remove()
+					html.resolveChosen(advisor)
+				})
+
+				html.advisors.add(button)
+			}
+		},
+
+		onDomAdd: () => {
+			html.modal.show()
+		},
+	}
 }

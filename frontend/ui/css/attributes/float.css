@@ -10,6 +10,11 @@
 	bottom: 0;
 }
 
+[float-top] {
+	position: absolute;
+	top: 0;
+}
+
 [float-bot-mid] {
 	position: absolute;
 	bottom: 0;
@@ -26,6 +31,20 @@
 [float-right] {
 	position: absolute;
 	right: 0;
+}
+
+[float-mid-left] {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	transform: translateY(-50%);
+}
+
+[float-mid-right] {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	transform: translateY(-50%);
 }
 
 [float-top-left] {

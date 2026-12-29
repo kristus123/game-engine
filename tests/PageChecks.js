@@ -2,16 +2,16 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import { runInNewContext } from "node:vm"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 function fixture(options = {}, initialUrl = "http://localhost:5050/") {
-	const file = new URL("../../frontend/ui/page/Page.js", import.meta.url)
+	const file = new URL("../frontend/ui/page/Page.js", import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
-	const urlFile = new URL("../../frontend/Url.js", import.meta.url)
+	const urlFile = new URL("../frontend/Url.js", import.meta.url)
 	const urlSource = TranspileContent(urlFile.pathname, readFileSync(urlFile, "utf8"), [])
-	const assertsFile = new URL("../../frontend/ui/page/PageAsserts.js", import.meta.url)
+	const assertsFile = new URL("../frontend/ui/page/PageAsserts.js", import.meta.url)
 	const assertsSource = TranspileContent(assertsFile.pathname, readFileSync(assertsFile, "utf8"), [])
-	const layoutFile = new URL("../../frontend/ui/layout/Layout.js", import.meta.url)
+	const layoutFile = new URL("../frontend/ui/layout/Layout.js", import.meta.url)
 	const layoutSource = TranspileContent(layoutFile.pathname, readFileSync(layoutFile, "utf8"), [])
 	const events = []
 	const created = []
@@ -199,6 +199,42 @@ test("page registration rejects invalid metadata, duplicates and unregistered na
 	await assert.rejects(Page.open("unknown-page"))
 	assert.equal(Page.activeTag, "hub-page")
 	await assert.rejects(Page.open("hub-card"))
+})
+
+test("page open and close hooks receive the adjacent page instances", async () => {
+	const { Page } = fixture()
+	const events = []
+	Page.init("hook-page", {
+		persistOnClose: false,
+		onOpen: ({ html, oldHtml }) => events.push(["open", html, oldHtml, html.isConnected]),
+		onClose: ({ html, newHtml }) => events.push(["close", html, newHtml, html.isConnected]),
+		assertKeyPresent() {},
+	})
+
+	await Page.open("hub-page")
+	const hub = Page.active.page
+	await Page.openAsDivFixed("hook-page")
+	const openedPage = Page.active.page
+	assert.deepEqual(events, [["open", openedPage, hub, true]])
+
+	await Page.close()
+	assert.deepEqual(events, [["open", openedPage, hub, true], ["close", openedPage, hub, true]])
+	assert.equal(hub.isConnected, true)
+})
+
+test("a page being replaced receives the incoming page in its close hook", async () => {
+	const { Page } = fixture()
+	let transition
+	Page.pages["hub-page"].onClose = ({ html, newHtml }) => transition = { html, newHtml, connected: html.isConnected }
+	Page.init("hook-page", { persistOnClose: false, assertKeyPresent() {} })
+
+	await Page.open("hub-page")
+	const hub = Page.active.page
+	await Page.open("hook-page")
+
+	assert.equal(transition.html, hub)
+	assert.equal(transition.newHtml, Page.active.page)
+	assert.equal(transition.connected, true)
 })
 
 

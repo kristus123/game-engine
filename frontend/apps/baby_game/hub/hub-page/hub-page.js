@@ -1,15 +1,18 @@
 export default {
 	page: {
 		persistOnClose: true,
+		onOpen: ({ html, oldHtml }) => {
+			html.dragScroll.scroll = html.scrollPosition
+		},
+		onClose: ({ html, newHtml }) => {
+			html.dragScroll.stop()
+		},
 	},
-	fields: () => ({
-		dragScroll: null,
-		scrollPosition: 0,
-	}),
-	onFirstDomAdd: ({ html, fields }) => {
-		fields.dragScroll = MouseDragScroll.horizontal(html.area, scrollPosition => {
-			fields.scrollPosition = scrollPosition
-			html.sun.style.setProperty("--parallax-offset", `${Math.round(-scrollPosition * 0.1)}px`)
+	onFirstDomAdd: ({ html }) => {
+		html.scrollPosition = 0
+		html.dragScroll = MouseDragScroll.horizontal(html.area, scrollLeft => {
+			html.scrollPosition = scrollLeft
+			html.sun.style.setProperty("--parallax-offset", `${Math.round(-scrollLeft * 0.1)}px`)
 		})
 
 		for const folder of Object.keys(Folders.mini_games) {
@@ -21,12 +24,6 @@ export default {
 			}))
 		}
 	},
-	onDomAdd: ({ fields }) => {
-		fields.dragScroll.scroll = fields.scrollPosition
-	},
-	onDomRemove: ({ fields }) => {
-		fields.dragScroll.stop()
-	},
 	methods: {
 		openTextPage: async () => {
 			const x = await Page.openAndAwaitClose("text-page", "Velkommen til spillet!")
@@ -36,5 +33,6 @@ export default {
 			const x = await Page.openAsDivFixedAndAwaitClose("text-page", { thing: "from hub" })
 			console.log(x)
 		},
+		openOverlay: () => Overlay.open("hello-overlay", "Hello from the hub"),
 	},
 }

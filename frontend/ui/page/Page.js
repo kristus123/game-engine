@@ -24,6 +24,8 @@ export class Page {
 			persistOnClose: o.persistOnClose,
 			layout: o.layout ?? null,
 			layoutElement: o.persistOnClose && o.layout ? Layout.init(o.layout) : null,
+			onOpen: o.onOpen ?? null,
+			onClose: o.onClose ?? null,
 		}
 	}
 
@@ -40,6 +42,7 @@ export class Page {
 		Assert.false(this.visiblePages.some(visiblePage => visiblePage.tag == tag), "page is already visible")
 
 		const previousPageTag = Url.pageTag
+		const oldHtml = this.visiblePages.empty ? null : this.active.page
 		const suspendedPages = await this.navigation.add(async () => {
 			UserInput.disable()
 			try {
@@ -53,7 +56,7 @@ export class Page {
 		let closeResult = null
 
 		try {
-			await this._openPage(tag, args, closeWaiter)
+			await this._openPage(tag, args, closeWaiter, oldHtml)
 			closeResult = await closeWaiter.promise
 		}
 		catch (error) {
@@ -91,8 +94,11 @@ export class Page {
 		})
 		const layouts = new Set()
 
-		for const suspendedPage of [...suspendedPages].reverse() {
+		for let index = suspendedPages.length - 1; index >= 0; index-- {
+			const suspendedPage = suspendedPages[index]
 			const { visiblePage, element } = suspendedPage
+			const newHtml = index == 0 ? null : suspendedPages[index - 1].element
+			await suspendedPage.page.onClose?.({ html: element, newHtml })
 			if visiblePage.isOverlay {
 				await visiblePage.overlay.remove()
 			}
@@ -135,6 +141,7 @@ export class Page {
 	}
 
 	static async _restoreVisiblePages(suspendedPages) {
+		let oldHtml = null
 		for const suspendedPage of suspendedPages {
 			const { visiblePage, page, element, options, layoutElement } = suspendedPage
 			page.page = element
@@ -159,7 +166,9 @@ export class Page {
 			}
 			await page.page.whenReady()
 			await page.page.whenLifecycleReady()
+			await page.onOpen?.({ html: page.page, oldHtml })
 			this.visiblePages.push(visiblePage)
+			oldHtml = page.page
 		}
 	}
 
@@ -183,24 +192,26 @@ export class Page {
 		}
 	}
 
-	static async _openPage(pageTag, args=null, closeWaiter=null) { // allow-null
+	static async _openPage(pageTag, args=null, closeWaiter=null, oldHtml=null) { // allow-null
 
 		await this.navigation.add(async () => {
 			UserInput.disable()
 			try {
 				const page = PageAsserts.getPage(this.pages, pageTag)
+				oldHtml ??= this.visiblePages.empty ? null : this.active.page
 				const layoutElement = page.layout ? Layout.init(page.layout) : null
+				const pageElement = page.persistOnClose ? page.page : H.create(pageTag)
 
 				// Close overlays and the active page before switching.
 				while (this.visiblePages.notEmpty) {
-					await this._close(undefined, "switch", layoutElement)
+					await this._close(undefined, "switch", layoutElement, this.visiblePages.length == 1 ? pageElement : null)
 				}
 
 				await Layout.removeOtherLayouts(layoutElement)
 
 				// Mount the page, then wait for its setup and lifecycle hooks.
 				if !page.persistOnClose {
-					page.page = H.create(pageTag)
+					page.page = pageElement
 					page.layoutElement = layoutElement
 				}
 				page.page.args = args
@@ -222,6 +233,7 @@ export class Page {
 				this.visiblePages.push({ tag: pageTag, isOverlay: false, layoutElement: page.layoutElement, closeWaiter })
 				await page.page.whenLifecycleReady()
 				Url.pageTag = pageTag
+				await page.onOpen?.({ html: page.page, oldHtml })
 				await page.options.onToggle?.("open", args)
 			}
 			finally {
@@ -247,6 +259,7 @@ export class Page {
 				const page = PageAsserts.getPage(this.pages, tag)
 				Assert.false(this.visiblePages.some(visiblePage => visiblePage.tag == tag), "page is already visible")
 				Assert.false(page.layoutElement != null || page.layout != null, "pages with a shared layout cannot open as custom overlays")
+				const oldHtml = this.visiblePages.empty ? null : this.active.page
 
 				if !page.persistOnClose {
 					page.page = H.create(tag)
@@ -263,6 +276,7 @@ export class Page {
 					Dom.add(overlay)
 					page.options = await page.page.whenReady()
 					await page.page.whenLifecycleReady()
+					await page.onOpen?.({ html: page.page, oldHtml })
 					await page.options.onToggle?.("open", args)
 				}
 				catch (error) {
@@ -297,14 +311,17 @@ export class Page {
 		})
 	}
 
-	static async _close(result=undefined, closeReason="switch", keepLayoutElement=null) { // allow-null
+	static async _close(result=undefined, closeReason="switch", keepLayoutElement=null, incomingPage=null) { // allow-null
 		Assert.false(this.visiblePages.empty, "no page is active")
 
 		const visiblePage = this.visiblePages.last
 
 		const page = this.pages[visiblePage.tag]
+		const nextVisiblePage = this.visiblePages.length < 2 ? null : this.visiblePages[this.visiblePages.length - 2]
+		const newHtml = nextVisiblePage == null ? incomingPage : this.pages[nextVisiblePage.tag].page
 
 		try {
+			await page.onClose?.({ html: page.page, newHtml })
 			await page.options.onToggle?.("close", result)
 			await page.page.remove()
 			await page.page.whenLifecycleReady()

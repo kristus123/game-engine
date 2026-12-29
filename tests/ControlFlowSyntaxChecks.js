@@ -1,10 +1,10 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { ESLint } from "eslint"
-import { ConvertControlFlowSyntax } from "../ConvertControlFlowSyntax.js"
-import { Parameters } from "../Parameters.js"
-import { ImproveFor } from "../transpiler/ImproveFor.js"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { ConvertControlFlowSyntax } from "../dev/ConvertControlFlowSyntax.js"
+import { Parameters } from "../dev/Parameters.js"
+import { ImproveFor } from "../dev/transpiler/ImproveFor.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 export function ControlFlowSyntaxChecks() {
 	test("loop headers convert for both runtime and lint, preserving expressions and comments", () => {

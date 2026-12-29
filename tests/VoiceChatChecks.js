@@ -4,10 +4,10 @@ import { test } from "node:test"
 import { Readable } from "node:stream"
 import { EventEmitter } from "node:events"
 import { spawnSync } from "node:child_process"
-import { TranspileContent } from "../transpiler/TranspileContent.js"
+import { TranspileContent } from "../dev/transpiler/TranspileContent.js"
 
 function load(path, name, dependencies) {
-	const file = new URL("../../" + path, import.meta.url)
+	const file = new URL("../" + path, import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), []).replace(/^import .*$/gm, "")
 	const runtime = { Assert: { notNull: value => assert.ok(value != null) }, IfCondition: { validate: Boolean }, ...dependencies }
 	return new Function(...Object.keys(runtime), source.replace("export ", "") + `\nreturn ${name}`)(...Object.values(runtime))
@@ -105,7 +105,7 @@ test("closing chat while microphone permission is pending releases the late stre
 })
 
 function chatFixture(supported = true) {
-	const file = new URL("../../frontend/apps/livestream/chat-page/chat-page.js", import.meta.url)
+	const file = new URL("../frontend/apps/livestream/chat-page/chat-page.js", import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), []).replace(/^import .*$/gm, "")
 	let finishTranscript
 	let cancelled = false
@@ -119,7 +119,8 @@ function chatFixture(supported = true) {
 		{ validate: Boolean }, { notNull: value => assert.ok(value != null) },
 		supported ? { mediaDevices: { getUserMedia() {} } } : {}, class {}, { isSecureContext: true }, { history: [], onMessage() {} },
 	)
-	const html = { fields: options.fields(), dictate: {}, dictationStatus: {}, message: { value: "Draft", focus() {} }, isConnected: true }
+	const html = { dictate: {}, dictationStatus: {}, send: {}, message: { value: "Draft", focus() {} }, isConnected: true }
+	options.onFirstDomAdd({ html })
 	return { options, html, finish: value => finishTranscript(value), get cancelled() {
 		return cancelled
 	} }
@@ -128,13 +129,13 @@ function chatFixture(supported = true) {
 test("dictation appends to the draft for review instead of sending it", async () => {
 	const { options, html, finish } = chatFixture()
 	await options.methods.toggleDictation(html)
-	assert.equal(html.fields.voiceState, "recording")
+	assert.equal(html.voiceState, "recording")
 	const stopping = options.methods.toggleDictation(html)
 	await Promise.resolve()
 	finish("spoken words")
 	await stopping
 	assert.equal(html.message.value, "Draft spoken words")
-	assert.equal(html.fields.voiceState, "idle")
+	assert.equal(html.voiceState, "idle")
 	options.onDomRemove({ html })
 })
 
@@ -148,7 +149,7 @@ test("closing chat aborts transcription and ignores its late result", async () =
 	finish("late result")
 	await stopping
 	assert.equal(html.message.value, "Draft")
-	assert.equal(html.fields.voiceController, null)
+	assert.equal(html.voiceController, null)
 })
 
 
@@ -156,7 +157,7 @@ test("browser transcription sends audio to the backend without browser API crede
 	let request
 	const transcribe = load("frontend/tools/ai/openai/Transcribe.js", "Transcribe", {
 		Config: { httpUrl: "https://backend.test" },
-		Token: { encodedToken: "signed-session-token" },
+		Token: { encoded: "signed-session-token" },
 		fetch: async (url, options) => {
 			request = { url, ...options }
 			return { ok: true, json: async () => ({ text: " spoken words " }) }
@@ -175,7 +176,7 @@ test("browser transcription sends audio to the backend without browser API crede
 })
 
 function endpointFixture(transcribe) {
-	const file = new URL("../../backend/http/endpoints/TranscriptionEndpoint.js", import.meta.url)
+	const file = new URL("../backend/http/endpoints/TranscriptionEndpoint.js", import.meta.url)
 	const source = TranspileContent(file.pathname, readFileSync(file, "utf8"), [])
 	const routes = {}
 	new Function("UnsecureRoute", "TranscribeAudio", "IfCondition", "Assert", source)(routes, transcribe, { validate: Boolean }, { notNull: value => assert.ok(value != null) })
@@ -187,14 +188,14 @@ test("backend transcription preserves the recording format and releases its conc
 	let received
 	const f = endpointFixture(async blob => {
 		received = blob
-		return "spoken words"
+		return { text: "spoken words", languages: [] }
 	})
 	const request = f.request("user")
-	assert.deepEqual(await f.run(request), { text: "spoken words" })
+	assert.deepEqual(await f.run(request), { text: "spoken words", languages: [] })
 	assert.equal(received.type, "audio/mp4")
 	assert.equal(await received.text(), "audio")
 	assert.equal(request.res.listenerCount("close"), 0)
-	assert.deepEqual(await f.run(f.request("user")), { text: "spoken words" })
+	assert.deepEqual(await f.run(f.request("user")), { text: "spoken words", languages: [] })
 })
 
 test("oversized uploads are rejected before contacting OpenAI", async () => {
@@ -232,8 +233,8 @@ test("Speak is visible on supported devices in production and hidden without mic
 
 
 test("backend Object enhancements allow Node to configure hostname connections", () => {
-	const native = new URL("../../shared/enhance/NativeEnhancer.js", import.meta.url).href
-	const object = new URL("../../shared/enhance/js/Enhance_js_Object.js", import.meta.url).href
+	const native = new URL("../shared/enhance/NativeEnhancer.js", import.meta.url).href
+	const object = new URL("../shared/enhance/js/Enhance_js_Object.js", import.meta.url).href
 	const script = String.raw`
 		import assert from "node:assert/strict";
 		import { readFileSync } from "node:fs";

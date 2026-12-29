@@ -7,43 +7,39 @@ function syncPanelStyles(html) {
 		panel.style.setProperty(property, html.style.getPropertyValue(property), html.style.getPropertyPriority(property))
 	}
 
-	for const property of html.fields.copiedStyleProperties {
+	for const property of html.copiedStyleProperties {
 		if !currentStyleProperties.has(property) {
 			panel.style.removeProperty(property)
 		}
 	}
-	html.fields.copiedStyleProperties = currentStyleProperties
+	html.copiedStyleProperties = currentStyleProperties
 }
 
 function addListeners(html) {
-	document.addEventListener("keydown", html.fields.onKeyDown)
-	html.fields.styleObserver.observe(html, { attributes: true, attributeFilter: ["style"] })
+	document.addEventListener("keydown", html.onKeyDown)
+	html.styleObserver.observe(html, { attributes: true, attributeFilter: ["style"] })
 	syncPanelStyles(html)
 }
 
 export default {
-	fields: () => ({
-		copiedStyleProperties: new Set(),
-		onKeyDown: null,
-		styleObserver: null,
-	}),
 	onFirstDomAdd: ({ html }) => {
+		html.copiedStyleProperties = new Set()
 		html.show = () => {
 			html.hidden = false
 			html.querySelector(".modal-fixed-close").focus()
 		}
-		html.fields.onKeyDown = e => {
+		html.onKeyDown = e => {
 			if e.key == "Escape" && !html.hidden {
 				html.hidden = true
 			}
 		}
-		html.fields.styleObserver = new MutationObserver(() => syncPanelStyles(html))
+		html.styleObserver = new MutationObserver(() => syncPanelStyles(html))
 	},
 	onDomAdd: ({ html }) => {
 		addListeners(html)
 	},
 	onDomRemove: ({ html }) => {
-		document.removeEventListener("keydown", html.fields.onKeyDown)
-		html.fields.styleObserver.disconnect()
+		document.removeEventListener("keydown", html.onKeyDown)
+		html.styleObserver.disconnect()
 	},
 }

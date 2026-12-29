@@ -1,10 +1,10 @@
-const injectedPageActions = new WeakMap()
+const injectedActions = new WeakMap()
 
-function injectPageActionOnce(child, action, callback) {
-	let actions = injectedPageActions.get(child)
+function injectActionOnce(child, action, callback) {
+	let actions = injectedActions.get(child)
 	if actions == null {
 		actions = new Set()
-		injectedPageActions.set(child, actions)
+		injectedActions.set(child, actions)
 	}
 	if actions.has(action) {
 		return
@@ -17,13 +17,16 @@ export function InjectAttributeLogicToHtml(child, methods={}, setState) {
 	for const { name, value } of child.attributes {
 		switch name {
 			case "on-click-close-page" {
-				injectPageActionOnce(child, "close-page", () => Page.close())
+				injectActionOnce(child, "close-page", () => Page.close())
 			}
 			case "on-click-open-page" {
-				injectPageActionOnce(child, "open-page", () => Page.open(value))
+				injectActionOnce(child, "open-page", () => Page.open(value))
 			}
 			case "on-click-open-page-as-div-fixed" {
-				injectPageActionOnce(child, "open-page-as-div-fixed", () => Page.openAsDivFixed(value))
+				injectActionOnce(child, "open-page-as-div-fixed", () => Page.openAsDivFixed(value))
+			}
+			case "on-click-close-overlay" {
+				injectActionOnce(child, "close-overlay", () => Overlay.close(child))
 			}
 			case "on-click" {
 				Assert.true(child.tag == "button", "on-click can only be used on button elements")
