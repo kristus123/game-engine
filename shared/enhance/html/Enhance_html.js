@@ -986,7 +986,7 @@ export class Enhance_html extends NativeEnhancer {
 
 
 	get position() {
-		if this._position { // todo set position field beforehand ?
+		if (this._position) { // todo set position field beforehand ?
 			return this._position
 		}
 		else {

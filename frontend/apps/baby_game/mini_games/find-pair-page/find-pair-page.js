@@ -3,70 +3,77 @@ export default {
 		persistOnClose: false,
 		layout: "mini-game-layout",
 	},
-	onDomAdd: async ({ html, args }) => {
+	onDomAdd: ({ html, args }) => {
+		const words = args ?? SamiAnki.getWordsToPractice(5)
 		const asyncLock = AsyncLock()
+		let foundPairs = 0
+		let complete = false
 
-		for const word of args {
-			Iterate(2, () => {
-				html.cards.add(H.create("flip-card", {
-					slots: {
-						front: "?",
-						back: word.name,
-						src: word.src,
-					},
-					data: {
-						name: word.name,
-						clicked: "false",
-						found: "false",
-					},
-					onClick: async e => {
-						if e.data.clicked == "true" || e.data.found == "true" || asyncLock.locked {
-							return
-						}
+		html.cards.removeChildren()
+		html.pairCount.content = "0 / " + words.length + " pairs"
+		html.pairStatus.content = "Pick any card to begin!"
 
-						e.data.clicked = "true"
-						word.forcePlay()
+		const openCard = async card => {
+			if complete || card.data.clicked == "true" || card.data.found == "true" || asyncLock.locked {
+				return
+			}
 
-						const clickedCards = html.cards.filter(c => c.data.clicked == "true")
-						if clickedCards.length < 2 {
-							return
-						}
+			card.data.clicked = "true"
+			SamiDictionary[card.data.name].forcePlay()
+			const selected = html.cards.filter(other => other.data.clicked == "true")
+			if selected.length < 2 {
+				return
+			}
 
-						await asyncLock.run(async () => {
-							if clickedCards.every(c => c.data.name == e.data.name) {
-								clickedCards.forEach(c => c.data.found = "true")
-								SamiDictionary.blue.forcePlay()
-							}
-							else {
-								for const c of clickedCards {
-									await c.waitForAnimationEnd()
-								}
-							}
+			await asyncLock.run(async () => {
+				const isMatch = selected[0].data.name == selected[1].data.name
+				if isMatch {
+					selected.forEach(other => other.data.found = "true")
+					foundPairs += 1
+					html.pairCount.content = foundPairs + " / " + words.length + " pairs"
+					html.pairStatus.content = "A match. Find the next pair!"
+					SamiDictionary.blue.forcePlay()
+				}
+				else {
+					html.pairStatus.content = "Those words do not match. Try again."
+				}
 
-							clickedCards.forEach(c => c.data.clicked = "false")
+				const animations = selected.map(other => other.waitForAnimationEnd())
+				await Promise.all(animations)
+				selected.forEach(other => other.data.clicked = "false")
+				if !html.isConnected || !isMatch || foundPairs < words.length {
+					return
+				}
 
-							if html.cards.every(c => c.data.found == "true") {
-								for const word of args {
-									await SamiAnki.markWordPracticed(word, 5)
-								}
-
-								await Promise.all([
-									SamiDictionary.veryGood.forcePlay(),
-									PromiseQueue(html.cards.map(c => c.playAndPersist("fadeOut"))).start(),
-								])
-
-								await Page.close({
-									won: true,
-									xpGained: args.length,
-								})
-							}
-						})
-					}
-				}))
+				complete = true
+				html.pairStatus.content = "You found every pair!"
+				await Promise.all([
+					SamiDictionary.veryGood.forcePlay(),
+					PromiseQueue(html.cards.map(other => other.playAndPersist("fadeOut"))).start(),
+				])
+				if html.isConnected {
+					await Page.close({ won: true })
+				}
 			})
 		}
 
-		// await html.play("pageEnterRight")
+		for const word of words {
+			Iterate(2, () => html.cards.add(H.create("flip-card", {
+				slots: {
+					front: "?",
+					back: word.name,
+					src: word.src,
+				},
+				data: {
+					name: word.name,
+					clicked: "false",
+					found: "false",
+				},
+				onClick: openCard,
+			})))
+		}
+
 		html.cards.randomizeOrder()
 	},
+	onDomRemove: () => Mix.fx.clearQueue().stop(),
 }

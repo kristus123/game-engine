@@ -26,6 +26,12 @@ export class Enhance_js_Array extends NativeEnhancer {
 		return this.includes(value)
 	}
 
+	cap(amount) {
+		Assert.integer(amount)
+		Assert.numberBetween(amount, 0, Number.MAX_SAFE_INTEGER)
+		return this.slice(0, amount)
+	}
+
 	shuffle() {
 		const a = [...this]
 

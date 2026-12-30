@@ -1,43 +1,28 @@
-function newChallenge(html) {
-
+function showWords(html, words) {
+	html.words = words
 	html.list.removeChildren()
 
-	const challenge = [
-		SamiDictionary.one,
-		SamiDictionary.two,
-		SamiDictionary.three,
-		// SamiDictionary.four,
-		// SamiDictionary.five,
-		// SamiDictionary.six,
-		// SamiDictionary.seven,
-		// SamiDictionary.eight,
-		// SamiDictionary.nine,
-		// SamiDictionary.ten,
-	]
-
-	const queue = Queue()
-
-	for const samiCard of challenge.shuffle() {
+	for const word of words.shuffle() {
 		const card = `
-			<div data-number="${samiCard.text.number}" draggable class="math-number-card bgWhite">
-				<p center class="textWhite">${samiCard.text.norwegian}</p>
+			<div data-number="${word.text.number}" draggable class="math-number-card bgWhite">
+				<p center class="textWhite">${word.text.number}</p>
 			</div>
 		`.toHtml()
 
-		card.samiCard = samiCard
-
-		card.onMouseDown(() => {
-			samiCard.play()
-		})
-
-		card.invisible()
+		card.onMouseDown(() => word.play())
 		html.list.add(card)
+	}
+}
 
-		queue.addAndStart(next => {
-			card.visible()
-			card.play("moveIn", { onEnd: next })
-			samiCard.play()
-		})
+async function finishChallenge(html) {
+	html.complete = true
+	html.status.content = "Good work. They are in order!"
+	await Promise.all([
+		PlayRandomSuccessAnimation(html.status),
+		Mix.master.play(Ableton.voices.norwegian.veryGood),
+	])
+	if html.isConnected {
+		await Page.close({ won: true })
 	}
 }
 
@@ -46,40 +31,25 @@ export default {
 		persistOnClose: false,
 		layout: "mini-game-layout",
 	},
-	onFirstDomAdd: async ({ html }) => {
+	onFirstDomAdd: ({ html }) => {
 		html.list.sortableChildMoved = async () => {
-			if html.list.map(card => To.integer(card.data.number)).isAscending() {
-
-				await Promise.all([
-					...html.list.children.map((card, index) => card.play("jump", {
-						variables: { delay: `${index * 100}ms` },
-					})),
-					Mix.master.play(Ableton.voices.norwegian.veryGood),
-				])
-
-				const queue = Queue()
-
-				html.list.children.forEach((card, index) => {
-					queue.add(async next => {
-						await Promise.all([
-							card.play("jump"),
-							card.samiCard.play(),
-						])
-
-						await card.play("moveOut", {
-							onHalf: next,
-							onEnd: () => card.invisible(),
-						})
-					})
-				})
-
-				queue.start().onEnd(() => {
-					newChallenge(html)
-				})
-
+			if html.complete {
+				return
 			}
-		}
 
-		newChallenge(html)
+			const numberOrder = html.list.map(card => To.integer(card.data.number))
+			if !numberOrder.isAscending() {
+				html.status.content = "Try again, from smallest to biggest."
+				return
+			}
+
+			await finishChallenge(html)
+		}
 	},
+	onDomAdd: ({ html, args }) => {
+		html.complete = false
+		html.status.content = "Tap a tile to hear its number."
+		showWords(html, args ?? SamiAnki.getNumberWordsToPractice(5))
+	},
+	onDomRemove: () => Mix.fx.clearQueue().stop(),
 }

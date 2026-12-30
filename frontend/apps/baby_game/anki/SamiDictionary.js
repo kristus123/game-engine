@@ -86,6 +86,10 @@ const languages = ["norwegian", "nordSami", "luleSami", "sorSami"]
 let activeLanguage = "norwegian"
 const samiDictionaryTarget = {}
 
+function randomAudioCue(audio) {
+	return A.list(audio) ? Random.choice(audio) : audio
+}
+
 export const SamiDictionary = ProxyObject({
 	target: samiDictionaryTarget,
 	_init: () => { // ran in index.js
@@ -104,8 +108,8 @@ export const SamiDictionary = ProxyObject({
 				text: text,
 				audio: audio,
 				src: Sprite.temporary(WorldPosition(0, 0)).src,
-				play: () => Mix.fx.play(audio[activeLanguage]),
-				forcePlay: () => Mix.fx.forcePlay(audio[activeLanguage]),
+				play: () => Mix.fx.play(randomAudioCue(audio[activeLanguage])),
+				forcePlay: () => Mix.fx.forcePlay(randomAudioCue(audio[activeLanguage])),
 			}
 		}
 	},

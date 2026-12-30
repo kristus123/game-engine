@@ -1,3 +1,4 @@
+// disable-linter
 // todo rename file
 // this can be used with transpiler
 // nabir - what do you think?
@@ -6,7 +7,7 @@ function anyTrue(...args) {
 	for const a of args {
 		Assert.bool(a)
 
-		if a == true {
+		if (a == true) {
 			return true
 		}
 	}
@@ -17,43 +18,43 @@ function anyTrue(...args) {
 export class IfCondition { // maybe rename to function _If(arg)
 
 	static validate(arg) {
-		if arg == null {
+		if (arg == null) {
 			// console.log("null values in if's are treated like false")
 			return false
 		}
-		else if A.bool(arg) {
+		else if (A.bool(arg)) {
 			return arg
 		}
-		else if An.object(arg) {
-			if An.emptyObject(arg) {
+		else if (An.object(arg)) {
+			if (An.emptyObject(arg)) {
 				return false
 			}
 			else {
 				return true
 			}
 		}
-		else if A.list(arg) {
-			if An.emptyList(arg) {
+		else if (A.list(arg)) {
+			if (An.emptyList(arg)) {
 				return false
 			}
 			else {
 				return true
 			}
 		}
-		else if A.promise(arg) {
+		else if (A.promise(arg)) {
 			throw new Error("Don't put a promise in an if condition. use await!")
 		}
-		else if A.method(arg) {
+		else if (A.method(arg)) {
 			throw new Error("passing method into an if - HAS TO BE A MISTAKE")
 		}
-		else if A.number(arg) {
+		else if (A.number(arg)) {
 			// maybe do positive numbers as true and negative numbers as false. todo think
 			throw new Error("numbers are not allowed in if condition. i am not sure what is best")
 		}
-		else if A.nan(arg) {
+		else if (A.nan(arg)) {
 			throw new Error("NAN not allowed in if condition")
 		}
-		else if arg == "" {
+		else if (arg == "") {
 			return false
 			// Think about how we should handle this later
 			// throw new Error("emtpry string is not allowed in if condition")

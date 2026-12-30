@@ -46,10 +46,6 @@ flip-card:hover .card-body {
 	transform: scale(1.2) rotateX(-10deg) rotateZ(5deg);
 }
 
-flip-card[data-clicked="true"] .card-body {
-	transform: rotateY(180deg);
-}
-
 flip-card[data-clicked="true"]:hover .card-body {
 	transform: rotateY(180deg) scale(1.05);
 }
@@ -64,6 +60,16 @@ flip-card[data-found="true"] .card-body {
 
 flip-card[data-found="true"]:hover .card-body {
 	transform:scale(1.5) rotateY(180deg);
+}
+
+@container (max-width: 640px) {
+	flip-card {
+		width: 18cqw;
+		height: 25cqw;
+		min-width: 72px;
+		min-height: 100px;
+		font-size: clamp(14px, 3cqw, 20px);
+	}
 }
 
 @keyframes color-change {

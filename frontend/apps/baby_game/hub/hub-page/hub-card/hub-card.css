@@ -40,6 +40,13 @@ hub-card button {
 	transition: background-color 160ms ease, transform 160ms ease;
 }
 
+@container (max-width: 640px) {
+	hub-card {
+		width: 60cqw;
+		height: 40cqw;
+	}
+}
+
 @media (hover: hover) {
 	hub-card:hover {
 		transform: translateY(-6px) scale(1.02);

@@ -1,0 +1,9 @@
+@container (max-width: 640px) {
+	hub-page #area {
+		padding: 24px !important;
+	}
+
+	hub-page #list {
+		gap: 24px !important;
+	}
+}

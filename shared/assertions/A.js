@@ -21,6 +21,14 @@ export class A {
 		}
 	}
 
+	static stringNumber(arg) { // allow-null
+		return A.string(arg) && arg.trim() != "" && A.number(Number(arg))
+	}
+
+	static numberish(arg) { // allow-null
+		return A.number(arg) || A.stringNumber(arg)
+	}
+
 	static finiteNumber(arg) { // allow-null
 		return Number.isFinite(arg)
 	}

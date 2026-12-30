@@ -1,3 +1,13 @@
 picture-and-sound-quiz-page button {
 	font-size: 40px;
 }
+
+@container (max-width: 640px) {
+	picture-and-sound-quiz-page #answers {
+		gap: 8px;
+	}
+
+	picture-and-sound-quiz-page button {
+		font-size: clamp(20px, 6cqw, 30px);
+	}
+}

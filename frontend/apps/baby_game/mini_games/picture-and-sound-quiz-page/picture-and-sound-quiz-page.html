@@ -1,8 +1,7 @@
-<section id="quiz-content" center-children max-width>
-	<h1>Velg rett ord</h1>
-
-	<button on-click="playPrompt">Listen</button>
-	<img src="Png.reindeer" style="height:600px;"></img>
-
-	<flex-h max-width id="answers" space-evenly></flex-h>
-</section>
+<div center-children max-width cq-parent>
+	<h1>Listen and choose</h1>
+	<p id="roundLabel"></p>
+	<button id="listenButton" on-click="playPrompt">Listen</button>
+	<p id="feedback">Listen to the word, then choose it.</p>
+	<flex-h max-width id="answers" space-evenly style="gap: 12px; flex-wrap: wrap"></flex-h>
+</div>

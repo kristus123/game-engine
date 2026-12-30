@@ -5,6 +5,11 @@ import { fileURLToPath } from "node:url"
 export class ConvertControlFlowSyntax {
 	static folders = ["frontend", "backend", "shared"]
 
+	static isLintDisabled(source) {
+		const firstLine = source.split(/\r?\n/, 1)[0]
+		return /^[ \t]*\/\/ disable-linter(?:\s|$)/.test(firstLine)
+	}
+
 	static filesAt(directory) {
 		return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
 			const file = path.join(directory, entry.name)
@@ -122,7 +127,7 @@ export class ConvertControlFlowSyntax {
 
 		for (const file of files) {
 			const source = fs.readFileSync(file, "utf8")
-			if (source.includes("// disable-transpiling")) {
+			if (source.includes("// disable-transpiling") || this.isLintDisabled(source)) {
 				continue
 			}
 

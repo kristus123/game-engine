@@ -1,10 +1,10 @@
 export default {
 	page: {
 		persistOnClose: true,
-		onOpen: ({ html, oldHtml }) => {
+		onOpen: ({ html }) => {
 			html.dragScroll.scroll = html.scrollPosition
 		},
-		onClose: ({ html, newHtml }) => {
+		onClose: ({ html }) => {
 			html.dragScroll.stop()
 		},
 	},
@@ -15,23 +15,25 @@ export default {
 			html.sun.style.setProperty("--parallax-offset", `${Math.round(-scrollLeft * 0.1)}px`)
 		})
 
-		for const folder of Object.keys(Folders.mini_games) {
+		for const folder of Folders.mini_games.keys {
+			const page = folder.endsWith("-page") ? folder : folder.replaceAll("_", "-") + "-page"
+
 			html.list.add(H.create("hub-card", {
 				data: {
 					name: folder,
-					page: folder,
+					page,
 				},
 			}))
 		}
 	},
 	methods: {
 		openTextPage: async () => {
-			const x = await Page.openAndAwaitClose("text-page", "Velkommen til spillet!")
-			console.log(x)
+			const result = await Page.openAndAwaitClose("text-page", "Velkommen til spillet!")
+			console.log(result)
 		},
 		openTextPageAsModal: async () => {
-			const x = await Page.openAsDivFixedAndAwaitClose("text-page", { thing: "from hub" })
-			console.log(x)
+			const result = await Page.openAsDivFixedAndAwaitClose("text-page", { thing: "from hub" })
+			console.log(result)
 		},
 		openOverlay: () => Overlay.openTopLeft("hello-overlay", "Hello from the hub"),
 	},

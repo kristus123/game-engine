@@ -18,6 +18,8 @@ Use parenthesis-free `if condition {`, `else if condition {`, `switch value {`, 
 
 `ConvertControlFlowSyntax.js --check` reports standard headers still needing conversion. The lint runner converts custom syntax in memory and restores it before writing fixes. `scripts/lint.sh` is an in-place fixer; inspect its diff and status rather than treating it as read-only.
 
+Place `// disable-linter` on the first line of a JavaScript file to skip ESLint, lint-time conversion, and `ConvertControlFlowSyntax.js` source rewrites for that file. Use it when automated fixes would break runtime-required source syntax.
+
 ## Useful checks
 
 - `npm test`: all checks in the root `tests/` directory.

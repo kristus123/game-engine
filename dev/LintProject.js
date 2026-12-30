@@ -100,12 +100,17 @@ export async function LintProject() {
 		const cache = {}
 		let checked = 0
 		let cached = 0
+		let disabled = 0
 
 		for (const file of files.filter(file => file.endsWith(".js"))) {
 			if (await eslint.isPathIgnored(file)) {
 				continue
 			}
 			const source = fs.readFileSync(file, "utf8")
+			if (ConvertControlFlowSyntax.isLintDisabled(source)) {
+				disabled += 1
+				continue
+			}
 			const fingerprint = hash(source)
 			if (previous[file]?.hash == fingerprint) {
 				cache[file] = previous[file]
@@ -150,7 +155,7 @@ export async function LintProject() {
 		fs.writeFileSync(cachePath, JSON.stringify({ signature, files: cache }))
 		const formatter = await eslint.loadFormatter("stylish")
 		const report = formatter.format(results)
-		return { report, checked, cached, exitCode: results.some(result => result.errorCount > 0) ? 1 : 0 }
+		return { report, checked, cached, disabled, exitCode: results.some(result => result.errorCount > 0) ? 1 : 0 }
 	}
 
 	async function lintCss() {
@@ -268,7 +273,7 @@ export async function LintProject() {
 				console.log(result.value.report)
 			}
 			if (result.value.checked != null) {
-				console.log(`JavaScript: ${result.value.checked} checked, ${result.value.cached} cached`)
+				console.log(`JavaScript: ${result.value.checked} checked, ${result.value.cached} cached, ${result.value.disabled} disabled`)
 			}
 			exitCode = Math.max(exitCode, result.value.exitCode)
 		}

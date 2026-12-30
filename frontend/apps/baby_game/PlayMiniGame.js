@@ -1,25 +1,16 @@
 export class PlayMiniGame {
 	static async start(name) {
-
-		const words = await SamiAnki.getWordsToPractice(5)
+		const amount = name == "picture-and-sound-quiz-page" ? 3 : 5
+		const words = name.startsWith("math-")
+			? SamiAnki.getNumberWordsToPractice(amount)
+			: SamiAnki.getWordsToPractice(amount)
 		const result = await Page.openAndAwaitClose(name, words)
-		if result == null {
+		if result == null || !result.won {
 			return
 		}
 
-		const r = Assert.fieldsPresent(result, [
-			"won",
-			"xpGained",
-		])
-
-		if r.won {
-			await Page.openAndAwaitClose("test-page", {
-				xpGained: r.xpGained,
-				newWords: words.length,
-			})
-		}
-		else {
-			Page.open("hub-page")
-		}
+		await Page.openAndAwaitClose("mini-game-success-page", {
+			wordCount: words.length,
+		})
 	}
 }

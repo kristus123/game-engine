@@ -1,5 +1,5 @@
 export default {
-	onFirstDomAdd: async ({ html }) => {
+	onFirstDomAdd: ({ html }) => {
 		html.img.src = Random.choice([
 			Png.lavvo,
 			Png.gakti,
@@ -10,20 +10,22 @@ export default {
 
 		html.h1.content = html.data.name
 		html.h2.content = html.data.name
-
 		html.style.top = To.string(Random.integerBetween(-30, 10)) + "%"
 
 		html.button.onHover(() => {
 			Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voices.norwegian.hello))
 		})
 
-		html.button.onClick(async () => {
-			await Promise.all([
+		const asyncLock = AsyncLock()
+		async function openGame() {
+			await Promise.allSettled([
 				Mix.master.forcePlay(Random.choice(Ableton.voices.norwegian.hello)),
 				html.play("jump"),
 			])
-			PlayMiniGame.start(html.data.page)
-		})
+			await PlayMiniGame.start(html.data.page)
+		}
 
+		const openLock = () => asyncLock.run(openGame)
+		html.button.onClick(openLock)
 	},
 }

@@ -39,6 +39,23 @@ math-page .success {
 	animation: math-page-success-rainbow 1s linear infinite;
 }
 
+@container (max-width: 640px) {
+	math-page #list {
+		width: 100%;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	math-page .math-number-card {
+		min-width: 58px;
+		min-height: 58px;
+	}
+
+	math-page .math-number-card p {
+		font-size: 48px;
+	}
+}
+
 @keyframes math-page-success-rainbow {
 	from {
 		background-position: 0% 50%;
