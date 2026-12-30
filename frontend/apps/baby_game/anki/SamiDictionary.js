@@ -77,7 +77,7 @@ const dictionary = ProxyObject({
 			nordSami: w + " - nord",
 			luleSami: w + " - lule",
 			sorSami: w + " - sor",
-			number: -1,
+			number: null,
 		}
 	},
 })
@@ -92,28 +92,29 @@ function randomAudioCue(audio) {
 
 export const SamiDictionary = ProxyObject({
 	target: samiDictionaryTarget,
-	_init: () => { // ran in index.js
-		for const name of Ableton.voices._locators {
-			const text = dictionary[name]
-			text.assertAllKeysPresent(languages)
-
-			const audio = {}
-
-			for const language of languages {
-				audio[language] = Ableton.voices[language][name]
-			}
-
-			samiDictionaryTarget[name] = {
-				name: name,
-				text: text,
-				audio: audio,
-				src: Sprite.temporary(WorldPosition(0, 0)).src,
-				play: () => Mix.fx.play(randomAudioCue(audio[activeLanguage])),
-				forcePlay: () => Mix.fx.forcePlay(randomAudioCue(audio[activeLanguage])),
-			}
-		}
-	},
 	__onGetMissing: word => {
 		throw new Error(`Sami dictionary word not found: ${word}`)
 	},
+})
+
+Getter(SamiDictionary, "_init", () => () => {
+	for const name of Ableton.voices._locators {
+		const text = dictionary[name]
+		text.assertAllKeysPresent(languages)
+
+		const audio = {}
+
+		for const language of languages {
+			audio[language] = Ableton.voices[language][name]
+		}
+
+		samiDictionaryTarget[name] = {
+			name: name,
+			text: text,
+			audio: audio,
+			src: Sprite.temporary(WorldPosition(0, 0)).src,
+			play: () => Mix.fx.play(randomAudioCue(audio[activeLanguage])),
+			forcePlay: () => Mix.fx.forcePlay(randomAudioCue(audio[activeLanguage])),
+		}
+	}
 })

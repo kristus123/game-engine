@@ -34,6 +34,11 @@ export function InjectAttributeLogicToHtml(child, methods={}, setState) {
 					methods[value]?.()
 				})
 			}
+			case "on-hover" {
+				child.listen("mouseenter", () => {
+					methods[value]?.()
+				})
+			}
 			case "on-click-set-state" {
 				child.listen("click", () => {
 					setState(value)

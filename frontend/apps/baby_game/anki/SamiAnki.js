@@ -5,7 +5,6 @@ export const SamiAnki = await (async () => {
 			Assert.numberBetween(amount, 1, Number.MAX_SAFE_INTEGER)
 
 			return SamiDictionary.values
-				.filter(word => word != null && word.name != null && word.text != null)
 				.filter(filter)
 				.shuffle()
 				.cap(amount)

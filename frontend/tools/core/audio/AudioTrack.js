@@ -86,6 +86,12 @@ export class AudioTrack {
 		return this
 	}
 
+	forceStop() {
+		this.clearQueue()
+		this.stop()
+		return this
+	}
+
 	getPlayback(sound) {
 		Assert.notList(sound, "AudioTrack.play() cannot play an array. Choose one cue from the array and pass that cue instead.")
 

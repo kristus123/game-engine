@@ -22,7 +22,7 @@ export default {
 				Mix.master.forcePlay(Random.choice(Ableton.voices.norwegian.hello)),
 				html.play("jump"),
 			])
-			await PlayMiniGame.start(html.data.page)
+			await Page.openAndAwaitClose(html.data.page)
 		}
 
 		const openLock = () => asyncLock.run(openGame)

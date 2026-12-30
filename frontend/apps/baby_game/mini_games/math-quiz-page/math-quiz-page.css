@@ -1,9 +1,19 @@
+math-quiz-page #answers button {
+	min-width: 128px;
+	min-height: 96px;
+	padding: 20px 32px;
+	font-size: 40px;
+}
+
 @container (max-width: 640px) {
 	math-quiz-page #answers {
 		gap: 8px;
 	}
 
 	math-quiz-page #answers button {
-		font-size: clamp(22px, 8cqw, 36px);
+		min-width: 112px;
+		min-height: 88px;
+		padding: 16px 24px;
+		font-size: clamp(28px, 8cqw, 40px);
 	}
 }

@@ -3,15 +3,13 @@ export default {
 		persistOnClose: false,
 		layout: "mini-game-layout",
 	},
-	onDomAdd: ({ html, args }) => {
-		const words = args ?? SamiAnki.getWordsToPractice(5)
+	onDomAdd: ({ html }) => {
+		const words = SamiAnki.getWordsToPractice(5)
 		const asyncLock = AsyncLock()
 		let foundPairs = 0
 		let complete = false
 
 		html.cards.removeChildren()
-		html.pairCount.content = "0 / " + words.length + " pairs"
-		html.pairStatus.content = "Pick any card to begin!"
 
 		const openCard = async card => {
 			if complete || card.data.clicked == "true" || card.data.found == "true" || asyncLock.locked {
@@ -30,12 +28,7 @@ export default {
 				if isMatch {
 					selected.forEach(other => other.data.found = "true")
 					foundPairs += 1
-					html.pairCount.content = foundPairs + " / " + words.length + " pairs"
-					html.pairStatus.content = "A match. Find the next pair!"
 					SamiDictionary.blue.forcePlay()
-				}
-				else {
-					html.pairStatus.content = "Those words do not match. Try again."
 				}
 
 				const animations = selected.map(other => other.waitForAnimationEnd())
@@ -46,7 +39,6 @@ export default {
 				}
 
 				complete = true
-				html.pairStatus.content = "You found every pair!"
 				await Promise.all([
 					SamiDictionary.veryGood.forcePlay(),
 					PromiseQueue(html.cards.map(other => other.playAndPersist("fadeOut"))).start(),
@@ -75,5 +67,5 @@ export default {
 
 		html.cards.randomizeOrder()
 	},
-	onDomRemove: () => Mix.fx.clearQueue().stop(),
+	onDomRemove: () => Mix.fx.forceStop(),
 }

@@ -1,9 +1,7 @@
 function showQuestion(html) {
 	const question = html.questions[html.roundIndex]
 	html.answered = false
-	html.progress.content = "Question " + (html.roundIndex + 1) + " / " + html.questions.length
 	html.question.content = question.first + " + " + question.second + " = ?"
-	html.feedback.content = "Choose the answer."
 	html.answers.removeChildren()
 
 	for const answer of [question.answer - 1, question.answer, question.answer + 1].shuffle() {
@@ -18,17 +16,12 @@ async function checkAnswer(html, answer) {
 
 	const question = html.questions[html.roundIndex]
 	if answer != question.answer {
-		html.feedback.content = "Not quite. Try again."
 		Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voices.norwegian.UhOh))
 		return
 	}
 
 	html.answered = true
-	html.feedback.content = "That's right!"
-	await Promise.all([
-		PlayRandomSuccessAnimation(html.feedback),
-		Mix.master.play(Ableton.voices.norwegian.veryGood),
-	])
+	await Mix.master.play(Ableton.voices.norwegian.veryGood)
 
 	if !html.isConnected {
 		return
@@ -40,7 +33,6 @@ async function checkAnswer(html, answer) {
 		return
 	}
 
-	Confetti(html.question)
 	await Page.close({ won: true })
 }
 
@@ -49,8 +41,8 @@ export default {
 		persistOnClose: false,
 		layout: "mini-game-layout",
 	},
-	onDomAdd: ({ html, args }) => {
-		const words = args ?? SamiAnki.getNumberWordsToPractice(5)
+	onDomAdd: ({ html }) => {
+		const words = SamiAnki.getNumberWordsToPractice(5)
 		html.questions = words.map(word => {
 			const first = word.text.number
 			const second = Random.integerBetween(1, 10)
@@ -64,5 +56,5 @@ export default {
 		html.roundIndex = 0
 		showQuestion(html)
 	},
-	onDomRemove: () => Mix.master.clearQueue().stop(),
+	onDomRemove: () => Mix.master.forceStop(),
 }

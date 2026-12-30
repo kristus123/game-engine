@@ -16,11 +16,7 @@ function showWords(html, words) {
 
 async function finishChallenge(html) {
 	html.complete = true
-	html.status.content = "Good work. They are in order!"
-	await Promise.all([
-		PlayRandomSuccessAnimation(html.status),
-		Mix.master.play(Ableton.voices.norwegian.veryGood),
-	])
+	await Mix.master.play(Ableton.voices.norwegian.veryGood)
 	if html.isConnected {
 		await Page.close({ won: true })
 	}
@@ -39,17 +35,15 @@ export default {
 
 			const numberOrder = html.list.map(card => To.integer(card.data.number))
 			if !numberOrder.isAscending() {
-				html.status.content = "Try again, from smallest to biggest."
 				return
 			}
 
 			await finishChallenge(html)
 		}
 	},
-	onDomAdd: ({ html, args }) => {
+	onDomAdd: ({ html }) => {
 		html.complete = false
-		html.status.content = "Tap a tile to hear its number."
-		showWords(html, args ?? SamiAnki.getNumberWordsToPractice(5))
+		showWords(html, SamiAnki.getNumberWordsToPractice(5))
 	},
-	onDomRemove: () => Mix.fx.clearQueue().stop(),
+	onDomRemove: () => Mix.fx.forceStop(),
 }
