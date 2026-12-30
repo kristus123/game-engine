@@ -1,0 +1,76 @@
+create-avatar-page .avatar-preview {
+	position: relative;
+	width: 800px;
+	background-color: #dff1e5;
+	border-radius: 28px;
+	padding: 20px;
+}
+
+create-avatar-page .avatar-preview img {
+	width: 100%;
+	display: block;
+}
+
+create-avatar-page .color-options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(136px, 1fr));
+	gap: 10px;
+}
+
+create-avatar-page .color-options button {
+	min-width: 136px;
+	min-height: 58px;
+	font-size: 28px;
+}
+
+create-avatar-page .wearable-groups {
+	gap: 8px;
+}
+
+create-avatar-page .wearable-groups p {
+	font-size: 28px;
+	font-weight: bold;
+	margin: 6px 0;
+}
+
+create-avatar-page .wearable-options {
+	gap: 14px;
+}
+
+create-avatar-page .wearable-options button {
+	width: 128px;
+	height: 128px;
+	padding: 8px;
+	background-color: #fff9ed;
+	border: 3px solid #d8c9ad;
+	border-radius: 22px;
+}
+
+create-avatar-page .wearable-options img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+create-avatar-page .sticker-options {
+	display: grid;
+ grid-template-columns: repeat(6, 140px);
+	justify-content: center;
+	gap: 24px;
+}
+
+create-avatar-page .sticker-options button {
+	width: 140px;
+	height: 140px;
+	padding: 4px;
+	font-size: 84px;
+	background: white;
+	border: 3px solid transparent;
+}
+
+create-avatar-page .sticker-options button.selected {
+	background-color: #ffe16b;
+	border: 5px solid #285943;
+	box-shadow: 0 0 0 4px white, 0 5px 12px #0006;
+	transform: scale(1.12);
+}

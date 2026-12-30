@@ -1,0 +1,86 @@
+<div-fixed>
+
+	<div tint-green center-children>
+		<h1 center-element>Lag din profil</h1>
+
+		<div class="sticker-options">
+			<button class="selected" on-click="selectSticker">🌟</button>
+			<button on-click="selectSticker">🦊</button>
+			<button on-click="selectSticker">🐻</button>
+			<button on-click="selectSticker">🦋</button>
+			<button on-click="selectSticker">🌈</button>
+			<button on-click="selectSticker">🌸</button>
+		</div>
+	</div>
+
+	<div center-children style="padding-top:20px;">
+		<flex-h>
+			<flex-v class="color-options">
+				<button on-click="setBackgroundColor" data-color="#b9e7ff">Blue</button>
+				<button on-click="setBackgroundColor" data-color="#ffc1c1">Red</button>
+				<button on-click="setBackgroundColor" data-color="#fff0a8">Yellow</button>
+				<button on-click="setBackgroundColor" data-color="#bdecc8">Green</button>
+				<button on-click="setBackgroundColor" data-color="#dcc9ff">Purple</button>
+				<button on-click="setBackgroundColor" data-color="#ffd0a1">Orange</button>
+				<button on-click="setBackgroundColor" data-color="#ffbad6">Pink</button>
+				<button on-click="setBackgroundColor" data-color="#a7e6df">Teal</button>
+			</flex-v>
+
+			<div class="avatar-preview" id="background">
+				<div-absolute>
+					<span id="icon" style="font-size:200px;">🌟</span>
+				</div-absolute>
+
+				<img src="Png.avatar">
+			</div>
+
+			<flex-v class="wearable-groups">
+				<p>Hats</p>
+				<flex-h class="wearable-options">
+					<button>
+						<img src="Png.hat1">
+					</button>
+					<button>
+						<img src="Png.hat2">
+					</button>
+					<button>
+						<img src="Png.hat3">
+					</button>
+				</flex-h>
+
+				<p>Clothes</p>
+				<flex-h class="wearable-options">
+					<button>
+						<img src="Png.clothes1">
+					</button>
+					<button>
+						<img src="Png.clothes2">
+					</button>
+					<button>
+						<img src="Png.clothes3">
+					</button>
+				</flex-h>
+
+				<p>Shoes</p>
+				<flex-h class="wearable-options">
+					<button>
+						<img src="Png.shoes1">
+					</button>
+					<button>
+						<img src="Png.shoes2">
+					</button>
+					<button>
+						<img src="Png.shoes3">
+					</button>
+				</flex-h>
+			</flex-v>
+		</flex-h>
+	</div>
+
+	<div tint-blue center-children>
+		<button on-click-open-page="hub-page">
+			START
+		</button>
+	</div>
+
+</div-fixed>
