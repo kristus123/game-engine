@@ -2,6 +2,12 @@ export default {
 	page: {
 		persistOnClose: false,
 		layout: "mini-game-layout",
+		onOpen: async ({html, layout}) => {
+			await Promise.all([
+				layout.play("pageEnterRight"),
+				html.play("pageEnterRight"),
+			])
+		},
 	},
 	onDomAdd: ({ html }) => {
 		const words = SamiAnki.getWordsToPractice(5)

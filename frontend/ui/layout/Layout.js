@@ -17,6 +17,7 @@ export class Layout {
 		})
 
 		const layout = H.create(name)
+		layout.classList.add("page-layout")
 		const pageSlot = document.createComment("layout page")
 		layout.append(pageSlot)
 		this.references[name] = layout
@@ -27,15 +28,6 @@ export class Layout {
 
 	static attach(name, page) {
 		this.pageSlots[name].before(page)
-	}
-
-	static async removeOtherLayouts(layoutElement) { // allow-null
-		for const oldLayout of Object.values(this.references) {
-			if oldLayout.isConnected && oldLayout != layoutElement {
-				await oldLayout.remove()
-				await oldLayout.whenLifecycleReady()
-			}
-		}
 	}
 
 }

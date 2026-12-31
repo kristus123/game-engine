@@ -68,7 +68,7 @@ export class Overlay {
 			this.openOverlays.push(overlay)
 
 			try {
-				Dom.add(layer)
+				Dom.add(layer, document.getElementById("overlays"))
 				await component.whenReady()
 				await component.whenLifecycleReady()
 				return component

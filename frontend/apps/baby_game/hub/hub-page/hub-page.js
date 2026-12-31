@@ -1,11 +1,13 @@
 export default {
 	page: {
 		persistOnClose: true,
-		onOpen: ({ html }) => {
+		onOpen: async ({ html }) => {
 			html.dragScroll.scroll = html.scrollPosition
+			// await html.play("pageEnterRight")
 		},
-		onClose: ({ html }) => {
+		onClose: async ({ html }) => {
 			html.dragScroll.stop()
+			// await html.play("pageExitLeft")
 		},
 	},
 	onFirstDomAdd: ({ html }) => {
@@ -31,8 +33,8 @@ export default {
 			const result = await Page.openAndAwaitClose("text-page", "Velkommen til spillet!")
 			console.log(result)
 		},
-		openTextPageAsModal: async () => {
-			const result = await Page.openAsDivFixedAndAwaitClose("text-page", { thing: "from hub" })
+		openTextPageWithArgs: async () => {
+			const result = await Page.openAndAwaitClose("text-page", { thing: "from hub" })
 			console.log(result)
 		},
 		openOverlay: () => Overlay.openTopLeft("hello-overlay", "Hello from the hub"),

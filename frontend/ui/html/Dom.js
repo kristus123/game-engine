@@ -22,10 +22,10 @@ export class Dom {
 		return e
 	}
 
-	static add(e) { // should this add itself to an overlay? i guess that would make sense. this is for easy debugging and not for proper layouts
+	static add(e, parent=document.body) {
 		Assert.notList(e) // do Assert.htmlElement instead in the future
 
-		document.body.appendChild(e)
+		parent.appendChild(e)
 		UserInput.raise()
 		return e
 	}

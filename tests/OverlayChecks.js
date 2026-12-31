@@ -41,7 +41,8 @@ function fixture() {
 		({ Overlay })
 	`, {
 		Assert: runtimeAssert,
-		Dom: { add: element => body.append(element) },
+		Dom: { add: (element, parent) => parent.append(element) },
+		document: { getElementById: id => id == "overlays" ? body : null },
 		H,
 		IfCondition: { validate: value => {
 			assert.notEqual(typeof value, "function", "control flow must not receive callbacks")
@@ -133,7 +134,8 @@ test("overlays can be stacked, and a close control removes its own overlay", asy
 	assert.deepEqual([...firstLayer.attributes], ["overlay-mid", "allow-click-through"])
 	assert.deepEqual([...first.attributes], [])
 	assert.equal(first.style.display, "contents")
-	assert.equal("zIndex" in firstLayer.style, false)
+	assert.equal(firstLayer.style.zIndex, undefined)
+	assert.equal(secondLayer.style.zIndex, undefined)
 
 	await Overlay.close(closeButton)
 	assert.deepEqual(body.children, [secondLayer])

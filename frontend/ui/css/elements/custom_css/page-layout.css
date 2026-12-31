@@ -1,0 +1,6 @@
+.page-layout {
+	display: block;
+	position: fixed;
+	inset: 0;
+	pointer-events: auto;
+}

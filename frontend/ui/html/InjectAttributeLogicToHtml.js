@@ -22,11 +22,11 @@ export function InjectAttributeLogicToHtml(child, methods={}, setState) {
 			case "on-click-open-page" {
 				injectActionOnce(child, "open-page", () => Page.open(value))
 			}
-			case "on-click-open-page-as-div-fixed" {
-				injectActionOnce(child, "open-page-as-div-fixed", () => Page.openAsDivFixed(value))
-			}
 			case "on-click-close-overlay" {
 				injectActionOnce(child, "close-overlay", () => Overlay.close(child))
+			}
+			case "on-click-close-modal" {
+				injectActionOnce(child, "close-modal", () => Modal.close())
 			}
 			case "on-click" {
 				Assert.true(child.tag == "button", "on-click can only be used on button elements")

@@ -49,6 +49,9 @@ await Promise.all([
 			else if name.endsWith("-overlay") {
 				Overlay.init(name)
 			}
+			else if name.endsWith("-modal") {
+				Modal.init(name)
+			}
 		}
 	})(),
 	Font.load("VT323", "https://fonts.gstatic.com/s/vt323/v17/pxiKyp0ihIEF2isQFJXUdVNF.woff2"),
@@ -78,6 +81,12 @@ SamiDictionary._init() // ok solution for now - these are coupled
 document.getElementById("initialSpin").remove()
 Font.use("VT323")
 
+for const id of ["pages", "overlays", "modals"] {
+	const layerContainer = document.createElement("div-fixed")
+	layerContainer.id = id
+	layerContainer.classList.add("layer-container")
+	document.body.append(layerContainer)
+}
 
 // CanvasGame()
 

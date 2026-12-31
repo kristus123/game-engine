@@ -6,6 +6,24 @@ div-fixed, .div-fixed {
 	inset: 0;
 }
 
+.page-layer {
+	isolation: isolate;
+	pointer-events: auto;
+}
+
+.page-layer-in-layout {
+	position: absolute;
+}
+
+.modal-layer {
+	isolation: isolate;
+	pointer-events: auto;
+}
+
+.layer-container {
+	pointer-events: none;
+}
+
 div-relative, .div-relative {
 	display: block;
 	position: relative;
