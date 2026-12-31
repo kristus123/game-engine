@@ -4,6 +4,7 @@ export class Mix {
 	static fx = AudioTrack("fx")
 	static mic = AudioTrack("mic")
 	static voices = AudioTrack("voices")
+	static backgroundMusic = AudioTrack("backgroundMusic")
 
 	static {
 		Mix.fx
@@ -13,5 +14,8 @@ export class Mix {
 		Mix.voices.routeTo(Mix.master.inputGain)
 
 		Mix.master.routeTo(SoundContext.destination)
+
+		Mix.backgroundMusic.gain = 0.2
+		Mix.backgroundMusic.routeTo(Mix.master.inputGain)
 	}
 }

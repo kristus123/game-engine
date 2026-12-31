@@ -17,7 +17,11 @@ function cancelDictation(html) {
 }
 
 export default {
-	page: { persistOnClose: true },
+	page: {
+		persistOnClose: true,
+		onOpen: ({ html }) => setDictationState(html, "idle"),
+		onClose: ({ html }) => cancelDictation(html),
+	},
 	onFirstDomAdd: ({ html }) => {
 		html.recording = null
 		html.voiceController = null
@@ -39,7 +43,6 @@ export default {
 		Chat.history.forEach(addLine)
 		Chat.onMessage(addLine)
 	},
-	onDomRemove: ({ html }) => cancelDictation(html),
 	methods: {
 		close: () => Page.close(),
 		toggleDictation: async (html) => {

@@ -2,6 +2,8 @@ export default {
 	page: {
 		persistOnClose: true,
 		layout: "pretty-layout",
+		onOpen: ({ html }) => html.play("pageEnterLeft"),
+		onClose: ({ html }) => html.play("pageExitLeft"),
 	},
 	methods: {
 		openModalDemo: (html) => {
@@ -15,8 +17,4 @@ export default {
 			Page.open("viking-page")
 		},
 	},
-	onDomAdd: async ({ html }) => {
-		await html.play("pageEnterLeft")
-	},
-	onDomRemove: ({ html }) => html.play("pageExitLeft"),
 }

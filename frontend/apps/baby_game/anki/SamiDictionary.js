@@ -117,8 +117,8 @@ Getter(SamiDictionary, "_init", () => () => {
 			text: text,
 			audio: audio,
 			src: Sprite.temporary(WorldPosition(0, 0)).src,
-			play: () => Mix.fx.play(randomAudioCue(audio[activeLanguage])),
-			forcePlay: () => Mix.fx.forcePlay(randomAudioCue(audio[activeLanguage])),
+			play: () => Mix.voices.play(randomAudioCue(audio[activeLanguage])),
+			forcePlay: () => Mix.voices.forcePlay(randomAudioCue(audio[activeLanguage])),
 		}
 	}
 })

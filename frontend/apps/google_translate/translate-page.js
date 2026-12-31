@@ -146,7 +146,19 @@ function stopRecording(html) {
 }
 
 export default {
-	page: { persistOnClose: true },
+	page: {
+		persistOnClose: true,
+		onOpen: ({ html }) => setState(html, "idle", "Ready. Speak English or Japanese."),
+		onClose: ({ html }) => {
+			html.request++
+			html.controller?.abort()
+			html.controller = null
+			html.recorder?.stop()
+			stopTracks(html.stream)
+			html.recorder = null
+			html.stream = null
+		},
+	},
 	onFirstDomAdd: ({ html }) => {
 		html.status = "idle"
 		html.request = 0
@@ -164,13 +176,5 @@ export default {
 			}
 		})
 		setState(html, "idle", "Ready. Speak English or Japanese.")
-	},
-	onDomRemove: ({ html }) => {
-		html.request++
-		html.controller?.abort()
-		html.recorder?.stop()
-		stopTracks(html.stream)
-		html.recorder = null
-		html.stream = null
 	},
 }

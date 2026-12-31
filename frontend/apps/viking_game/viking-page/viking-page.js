@@ -31,6 +31,8 @@ export default {
 	page: {
 		persistOnClose: true,
 		layout: "pretty-layout",
+		onOpen: ({ html }) => html.play("pageEnterRight"),
+		onClose: ({ html }) => html.play("pageExitRight"),
 	},
 	onFirstDomAdd: ({ html }) => {
 		for const advisor of Advisors {
@@ -45,8 +47,6 @@ export default {
 		}
 		show(html, "start")
 	},
-	onDomAdd: ({ html }) => html.play("pageEnterRight"),
-	onDomRemove: ({ html }) => html.play("pageExitRight"),
 	onHoverShow: {
 		advicePopover: (html, { origin, popover }) => {
 			const advisor = Advisors.find(a => a.name == origin.data.advisor)

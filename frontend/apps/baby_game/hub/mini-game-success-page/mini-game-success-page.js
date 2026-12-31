@@ -1,11 +1,12 @@
 export default {
 	page: {
 		persistOnClose: false,
-	},
-	onDomAdd: ({ html, args }) => {
-		html.wordCount.content = args.wordCount
+		onOpen: ({ html }) => {
+			html.wordCount.content = html.args.wordCount
 
-		Mix.master.play(Ableton.voiceLines.norwegian.veryGood)
+			Mix.master.play(Ableton.voiceLines.norwegian.veryGood)
+		},
+		onClose: () => Mix.master.forceStop(),
 	},
 	methods: {
 		closePage: async (html) => {

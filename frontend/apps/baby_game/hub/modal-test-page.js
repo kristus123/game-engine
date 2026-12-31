@@ -1,5 +1,9 @@
 export default {
-	page: { persistOnClose: false },
+	page: {
+		persistOnClose: false,
+		onOpen: ({ html }) => document.addEventListener("keydown", html.onEscape),
+		onClose: ({ html }) => document.removeEventListener("keydown", html.onEscape),
+	},
 	onFirstDomAdd: ({ html }) => {
 		html.onEscape = event => {
 			if event.key == "Escape" {
@@ -7,6 +11,4 @@ export default {
 			}
 		}
 	},
-	onDomAdd: ({ html }) => document.addEventListener("keydown", html.onEscape),
-	onDomRemove: ({ html }) => document.removeEventListener("keydown", html.onEscape),
 }

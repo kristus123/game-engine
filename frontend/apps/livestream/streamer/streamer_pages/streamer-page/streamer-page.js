@@ -66,7 +66,29 @@ async function setup(html) {
 }
 
 export default {
-	page: { persistOnClose: true },
+	page: {
+		persistOnClose: true,
+		onOpen: ({ html }) => {
+			html.livePreview.srcObject = SwappableMediaStream.mediaStream
+			html.livePreview.play().catch(error => console.warn("Could not play local stream preview", error))
+			html.micLevel.css("position: absolute; top: 40px; left: 8px; width: 150px; padding: 6px 10px; color: white; background: #222a; border-radius: 4px;")
+			html.micLevelTrack.css("height: 6px; margin-top: 4px; overflow: hidden; background: #777;")
+			html.micLevelBar.css("width: 0%; height: 100%; background: #55d66b; transition: width 100ms linear;")
+			html.micLevelLoop = SetTimeoutLoop(200, () => {
+				const input = SwappableMediaStream.audioInput
+				if !input {
+					html.micLevelLabel.content = "Mic: unavailable"
+					html.micLevelBar.style.width = "0%"
+					return
+				}
+
+				const level = SwappableMediaStream.audioTrack.db
+				html.micLevelLabel.content = Number.isFinite(level) ? `Mic: ${Math.round(level)} dBFS` : "Mic: no signal"
+				html.micLevelBar.style.width = `${Number.isFinite(level) ? Math.max(0, Math.min(100, (level + 60) / 60 * 100)) : 0}%`
+			})
+		},
+		onClose: ({ html }) => html.micLevelLoop.stop(),
+	},
 	onFirstDomAdd: async ({ html }) => {
 		html.options = null
 		html.livePreview.srcObject = SwappableMediaStream.mediaStream
@@ -74,26 +96,6 @@ export default {
 		html.livePreview.css("width: 100%; height: 100%; object-fit: contain; background: black;")
 		html.livePreview.play().catch(error => console.warn("Could not play local stream preview", error))
 		html.options = await setup(html)
-	},
-	onDomAdd: ({ html, onDomRemove }) => {
-		html.livePreview.srcObject = SwappableMediaStream.mediaStream
-		html.livePreview.play().catch(error => console.warn("Could not play local stream preview", error))
-		html.micLevel.css("position: absolute; top: 40px; left: 8px; width: 150px; padding: 6px 10px; color: white; background: #222a; border-radius: 4px;")
-		html.micLevelTrack.css("height: 6px; margin-top: 4px; overflow: hidden; background: #777;")
-		html.micLevelBar.css("width: 0%; height: 100%; background: #55d66b; transition: width 100ms linear;")
-		const levelLoop = SetTimeoutLoop(200, () => {
-			const input = SwappableMediaStream.audioInput
-			if !input {
-				html.micLevelLabel.content = "Mic: unavailable"
-				html.micLevelBar.style.width = "0%"
-				return
-			}
-
-			const level = SwappableMediaStream.audioTrack.db
-			html.micLevelLabel.content = Number.isFinite(level) ? `Mic: ${Math.round(level)} dBFS` : "Mic: no signal"
-			html.micLevelBar.style.width = `${Number.isFinite(level) ? Math.max(0, Math.min(100, (level + 60) / 60 * 100)) : 0}%`
-		})
-		onDomRemove(() => levelLoop.stop())
 	},
 	methods: {
 		openMicSettings: (html) => html.options.methods.openMicSettings(),

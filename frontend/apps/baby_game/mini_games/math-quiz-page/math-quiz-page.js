@@ -9,6 +9,22 @@ function showQuestion(html) {
 	}
 }
 
+function startGame(html) {
+	const words = SamiAnki.getNumberWordsToPractice(5)
+	html.questions = words.map(word => {
+		const first = word.text.number
+		const second = Random.integerBetween(1, 10)
+		return {
+			word,
+			first,
+			second,
+			answer: first + second,
+		}
+	}).shuffle()
+	html.roundIndex = 0
+	showQuestion(html)
+}
+
 async function checkAnswer(html, answer) {
 	if html.answered || !html.isConnected {
 		return
@@ -39,21 +55,13 @@ export default {
 	page: {
 		persistOnClose: false,
 		layout: "mini-game-layout",
+		onOpen: async ({html, layout}) => {
+			startGame(html)
+			await Promise.all([
+				layout.play("pageEnterRight"),
+				html.play("pageEnterRight"),
+			])
+		},
+		onClose: () => Mix.master.forceStop(),
 	},
-	onDomAdd: ({ html }) => {
-		const words = SamiAnki.getNumberWordsToPractice(5)
-		html.questions = words.map(word => {
-			const first = word.text.number
-			const second = Random.integerBetween(1, 10)
-			return {
-				word,
-				first,
-				second,
-				answer: first + second,
-			}
-		}).shuffle()
-		html.roundIndex = 0
-		showQuestion(html)
-	},
-	onDomRemove: () => Mix.master.forceStop(),
 }

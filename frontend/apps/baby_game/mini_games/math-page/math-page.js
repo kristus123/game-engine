@@ -22,10 +22,23 @@ async function finishChallenge(html) {
 	}
 }
 
+function startGame(html) {
+	html.complete = false
+	showWords(html, SamiAnki.getNumberWordsToPractice(5))
+}
+
 export default {
 	page: {
 		persistOnClose: false,
 		layout: "mini-game-layout",
+		onOpen: async ({html, layout}) => {
+			startGame(html)
+			await Promise.all([
+				layout.play("pageEnterRight"),
+				html.play("pageEnterRight"),
+			])
+		},
+		onClose: () => Mix.fx.forceStop(),
 	},
 	onFirstDomAdd: ({ html }) => {
 		html.list.sortableChildMoved = async () => {
@@ -41,9 +54,4 @@ export default {
 			await finishChallenge(html)
 		}
 	},
-	onDomAdd: ({ html }) => {
-		html.complete = false
-		showWords(html, SamiAnki.getNumberWordsToPractice(5))
-	},
-	onDomRemove: () => Mix.fx.forceStop(),
 }

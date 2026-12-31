@@ -1,5 +1,38 @@
 export default {
-	page: { persistOnClose: false },
+	page: {
+		persistOnClose: false,
+		onOpen: async ({ html }) => {
+			html.radios = []
+			html.micList.clearChildren()
+			html.micStatus.textContent = "Checking microphone access…"
+
+			await Permission.request()
+
+			const mics = await Mic.all()
+			if mics.empty {
+				html.micStatus.textContent = "No microphone inputs are available to this browser."
+			}
+
+			for const [index, mic] of mics.entries() {
+				const radio = H.radio({
+					data: {
+						deviceId: mic.deviceId,
+						deviceLabel: mic.label || `Microphone ${index + 1}`,
+					},
+					name: "livestreamMicrophone",
+					value: mic.deviceId,
+					text: mic.label || `Microphone ${index + 1}`,
+					checked: Stream.audioDeviceId == mic.deviceId,
+					onSelect: async () => (await html.whenReady()).methods.applyMicSelection(),
+				})
+				html.radios.push(radio.input)
+				html.micList.add(radio)
+			}
+			if !mics.empty {
+				html.micStatus.content = "Select a microphone to use for the livestream."
+			}
+		},
+	},
 	methods: {
 		applyMicSelection: async (html) => {
 			const radios = html.radios
@@ -39,36 +72,5 @@ export default {
 				}
 			}
 		},
-	},
-	onDomAdd: async ({ html }) => {
-		html.radios = []
-		html.micList.clearChildren()
-		html.micStatus.textContent = "Checking microphone access…"
-
-		await Permission.request()
-
-		const mics = await Mic.all()
-		if mics.empty {
-			html.micStatus.textContent = "No microphone inputs are available to this browser."
-		}
-
-		for const [index, mic] of mics.entries() {
-			const radio = H.radio({
-				data: {
-					deviceId: mic.deviceId,
-					deviceLabel: mic.label || `Microphone ${index + 1}`,
-				},
-				name: "livestreamMicrophone",
-				value: mic.deviceId,
-				text: mic.label || `Microphone ${index + 1}`,
-				checked: Stream.audioDeviceId == mic.deviceId,
-				onSelect: async () => (await html.whenReady()).methods.applyMicSelection(),
-			})
-			html.radios.push(radio.input)
-			html.micList.add(radio)
-		}
-		if !mics.empty {
-			html.micStatus.content = "Select a microphone to use for the livestream."
-		}
 	},
 }
