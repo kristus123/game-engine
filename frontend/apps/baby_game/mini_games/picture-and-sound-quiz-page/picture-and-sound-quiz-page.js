@@ -11,11 +11,8 @@ export default {
 			for const choice of game.words {
 				const button = H.button(choice.name, async () => {
 					if game.answer(choice) {
-						await Mix.master.forcePlay(Ableton.voices.norwegian.veryGood)
+						await Mix.master.forcePlay(Ableton.voiceLines.norwegian.veryGood)
 						await Page.close({ won: true })
-					}
-					else {
-						Mix.master.forcePlay(Random.choice(Ableton.voices.norwegian.UhOh))
 					}
 				})
 				button.onHover(() => {

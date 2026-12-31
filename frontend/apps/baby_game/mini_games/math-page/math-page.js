@@ -16,7 +16,7 @@ function showWords(html, words) {
 
 async function finishChallenge(html) {
 	html.complete = true
-	await Mix.master.play(Ableton.voices.norwegian.veryGood)
+	await Mix.master.play(Ableton.voiceLines.norwegian.veryGood)
 	if html.isConnected {
 		await Page.close({ won: true })
 	}

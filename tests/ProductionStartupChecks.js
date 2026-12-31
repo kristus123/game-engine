@@ -18,7 +18,12 @@ for (const environment of ["dev", "prod"]) {
 			const dependencies = {
 				Env: { dev: environment == "dev", prod: environment == "prod" },
 				Log: { sendConsoleToServer: noop },
-				document: { getElementById: () => ({ remove: noop }), addEventListener: noop },
+				document: {
+					getElementById: () => ({ remove: noop }),
+					addEventListener: noop,
+					createElement: () => ({ classList: { add: noop } }),
+					body: { append: noop },
+				},
 				devicePixelRatio: 1,
 				setInterval: noop,
 				LocalValue: class {

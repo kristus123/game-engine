@@ -21,6 +21,7 @@ Read the `AGENTS.md` nearest to the files you are changing. Keep this file for r
 - [`frontend/apps/baby_game/AGENTS.md`](frontend/apps/baby_game/AGENTS.md): hub and minigame conventions.
 - [`backend/AGENTS.md`](backend/AGENTS.md): HTTP, WebSocket, identity, and server lifecycle.
 - [`backend/http/endpoints/hls/AGENTS.md`](backend/http/endpoints/hls/AGENTS.md): HLS input, recovery, and archive output.
+- [`ableton/AGENTS.md`](ableton/AGENTS.md): Ableton project sets, exported audio, and loader-facing names.
 - [`shared/AGENTS.md`](shared/AGENTS.md): code that runs in both browser and Node.
 - [`dev/AGENTS.md`](dev/AGENTS.md): generation, watching, transpilation, and checks.
 - [`documentation/AGENTS.md`](documentation/AGENTS.md): documentation and host-specific setup notes.

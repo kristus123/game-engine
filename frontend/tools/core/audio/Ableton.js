@@ -6,7 +6,7 @@ export class Ableton {
 
 		for const info of AssetPaths.ableton {
 
-			this.projects[info.name] = {
+			const project = this.projects[info.name] = {
 				_locators: info.locators.map(locator => locator.name).makeAllUnique().assertAllUnique(),
 			}
 
@@ -36,7 +36,12 @@ export class Ableton {
 				}
 			}
 
-			Getter(this, info.name, () => this.projects[info.name])
+			Getter(this, info.name, () => project)
+
+			const propertyName = info.name.replace(/[-\s]+([a-z])/g, (_, letter) => letter.toUpperCase())
+			if (propertyName != info.name) {
+				Getter(this, propertyName, () => project)
+			}
 		}
 	}
 

@@ -46,7 +46,7 @@ export default {
 
 				complete = true
 				await Promise.all([
-					SamiDictionary.veryGood.forcePlay(),
+					Mix.fx.forcePlay(Ableton.voiceLines.norwegian.veryGood),
 					PromiseQueue(html.cards.map(other => other.playAndPersist("fadeOut"))).start(),
 				])
 				if html.isConnected {

@@ -5,7 +5,7 @@ export default {
 	onDomAdd: ({ html, args }) => {
 		html.wordCount.content = args.wordCount
 
-		Mix.master.play(Ableton.voices.norwegian.veryGood)
+		Mix.master.play(Ableton.voiceLines.norwegian.veryGood)
 	},
 	methods: {
 		closePage: async (html) => {

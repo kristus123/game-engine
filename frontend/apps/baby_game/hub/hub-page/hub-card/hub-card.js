@@ -13,13 +13,13 @@ export default {
 		html.style.top = To.string(Random.integerBetween(-30, 10)) + "%"
 
 		html.button.onHover(() => {
-			Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voices.norwegian.hello))
+			Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voiceLines.norwegian.hello))
 		})
 
 		const asyncLock = AsyncLock()
 		async function openGame() {
 			await Promise.allSettled([
-				Mix.master.forcePlay(Random.choice(Ableton.voices.norwegian.hello)),
+				Mix.master.forcePlay(Random.choice(Ableton.voiceLines.norwegian.hello)),
 				html.play("jump"),
 			])
 			await Page.openAndAwaitClose(html.data.page)

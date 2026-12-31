@@ -16,12 +16,11 @@ async function checkAnswer(html, answer) {
 
 	const question = html.questions[html.roundIndex]
 	if answer != question.answer {
-		Mix.master.playIfNothingIsQueued(Random.choice(Ableton.voices.norwegian.UhOh))
 		return
 	}
 
 	html.answered = true
-	await Mix.master.play(Ableton.voices.norwegian.veryGood)
+	await Mix.master.play(Ableton.voiceLines.norwegian.veryGood)
 
 	if !html.isConnected {
 		return

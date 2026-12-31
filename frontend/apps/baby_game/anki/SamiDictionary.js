@@ -98,14 +98,18 @@ export const SamiDictionary = ProxyObject({
 })
 
 Getter(SamiDictionary, "_init", () => () => {
-	for const name of Ableton.voices._locators {
+	for const name of Ableton.dictionary._locators {
+		if (name == "end") {
+			continue
+		}
+
 		const text = dictionary[name]
 		text.assertAllKeysPresent(languages)
 
 		const audio = {}
 
 		for const language of languages {
-			audio[language] = Ableton.voices[language][name]
+			audio[language] = Ableton.dictionary[language][name]
 		}
 
 		samiDictionaryTarget[name] = {
