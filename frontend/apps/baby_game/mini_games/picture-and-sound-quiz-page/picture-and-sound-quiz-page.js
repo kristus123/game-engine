@@ -4,12 +4,7 @@ export default {
 	page: {
 		persistOnClose: false,
 		layout: "mini-game-layout",
-		onOpen: async ({html, layout}) => {
-			await Promise.all([
-				layout.play("pageEnterRight"),
-				html.play("pageEnterRight"),
-			])
-
+		onOpen: ({ html }) => {
 			game = PictureAndSoundQuiz()
 			html.answers.removeChildren()
 

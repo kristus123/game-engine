@@ -31,8 +31,6 @@ export default {
 	page: {
 		persistOnClose: true,
 		layout: "pretty-layout",
-		onOpen: ({ html }) => html.play("pageEnterRight"),
-		onClose: ({ html }) => html.play("pageExitRight"),
 	},
 	onFirstDomAdd: ({ html }) => {
 		for const advisor of Advisors {

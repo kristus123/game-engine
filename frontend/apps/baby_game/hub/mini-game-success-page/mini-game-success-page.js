@@ -9,9 +9,6 @@ export default {
 		onClose: () => Mix.master.forceStop(),
 	},
 	methods: {
-		closePage: async (html) => {
-			await Promise.all(html.walk(c => c.playAndPersist("fadeOut")))
-			await Page.close()
-		},
+		closePage: () => Page.close(),
 	},
 }

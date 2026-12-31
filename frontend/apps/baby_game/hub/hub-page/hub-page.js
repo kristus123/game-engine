@@ -3,11 +3,9 @@ export default {
 		persistOnClose: true,
 		onOpen: async ({ html }) => {
 			html.dragScroll.scroll = html.scrollPosition
-			// await html.play("pageEnterRight")
 		},
 		onClose: async ({ html }) => {
 			html.dragScroll.stop()
-			// await html.play("pageExitLeft")
 		},
 	},
 	onFirstDomAdd: ({ html }) => {

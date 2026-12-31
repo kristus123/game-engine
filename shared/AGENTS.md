@@ -10,6 +10,8 @@ Avoid runtime-specific APIs and verify inferred imports in both generated output
 
 Prototype enhancers extend `shared/enhance/NativeEnhancer.js` and are instantiated with `new`. Declare explicit `{ allowOverride, excludedMembers }` when needed. Enhancer methods run with the native target as `this`; do not use private fields or `super` in copied members. Node's Object enhancer excludes `path` and `all` for URL resolution and connection setup compatibility.
 
+Enhanced HTML `.walk(action)` visits descendants in depth-first postorder and excludes the root element. `.play()` invokes `onHalf` once after half of the CSS animation duration when an animation starts.
+
 The Object enhancer's `.values` getter returns own values; `.all` returns key/value pairs.
 
 Array `.cap(amount)` returns a shallow copy of the first `amount` items.

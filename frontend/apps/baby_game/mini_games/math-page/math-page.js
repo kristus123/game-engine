@@ -31,12 +31,8 @@ export default {
 	page: {
 		persistOnClose: false,
 		layout: "mini-game-layout",
-		onOpen: async ({html, layout}) => {
+		onOpen: ({ html }) => {
 			startGame(html)
-			await Promise.all([
-				layout.play("pageEnterRight"),
-				html.play("pageEnterRight"),
-			])
 		},
 		onClose: () => Mix.fx.forceStop(),
 	},

@@ -121,6 +121,12 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 			return Boolean(value)
 		} },
 		customElements: { get: () => class {} },
+		PageTransition: {
+			prepare() {},
+			cancel() {},
+			open() { return Promise.resolve() },
+			close() { return Promise.resolve() },
+		},
 		document: {
 			createComment: () => createNode("#comment", 8),
 			createElement: tag => createNode(tag),

@@ -7,6 +7,5 @@ export default {
 				? ""
 				: typeof args == "string" ? args : JSON.stringify(args)
 		},
-		onClose: ({ html }) => html.play("fadeOut"),
 	},
 }

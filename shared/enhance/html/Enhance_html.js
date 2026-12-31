@@ -752,6 +752,7 @@ export class Enhance_html extends NativeEnhancer {
 
 		return new Promise(resolve => {
 			let finished = false
+			let halfReached = false
 			const cleanup = () => {
 				this.removeEventListener("animationstart", animationListeners.animationStart)
 				this.removeEventListener("animationend", animationListeners.animationEnd)
@@ -784,7 +785,12 @@ export class Enhance_html extends NativeEnhancer {
 						const start = performance.now()
 						const duration = parseFloat(getComputedStyle(this).animationDuration) * 1000
 						const checkHalf = () => {
-							if (performance.now() - start) >= duration / 2 {
+							if (finished || halfReached) {
+								return
+							}
+
+							if (performance.now() - start >= duration / 2) {
+								halfReached = true
 								onHalf?.(e)
 							}
 							else {

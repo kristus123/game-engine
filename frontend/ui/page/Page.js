@@ -61,39 +61,37 @@ export class Page {
 			let pageElement
 			let layer
 			let visiblePage
-			let layoutElement
 			const oldVisiblePage = this.visiblePages.empty ? null : this.visiblePages.last
 			const oldPage = oldVisiblePage == null ? null : this.pages[oldVisiblePage.tag]
 			const oldHtml = oldPage?.page ?? null
+			const oldLayout = oldVisiblePage?.layoutElement ?? Layout.init(null)
+			let layoutElement = oldLayout
 
 			try {
 				page = PageAsserts.getPage(this.pages, tag)
 				Assert.false(this.visiblePages.some(visiblePage => visiblePage.tag == tag), "page is already visible")
 
-				layoutElement = page.layout ? Layout.init(page.layout) : null
+				layoutElement = Layout.init(page.layout)
 				pageElement = page.persistOnClose ? page.page : H.create(tag)
+				PageTransition.prepare(pageElement)
+				if (layoutElement != oldLayout) {
+					PageTransition.prepare(layoutElement)
+				}
 				layer = document.createElement("div-fixed")
 				layer.classList.add("page-layer")
-				if layoutElement {
-					layer.classList.add("page-layer-in-layout")
-				}
+				layer.classList.add("page-layer-in-layout")
 				layer.append(pageElement)
 
 				page.page = pageElement
 				pageElement.args = args
 				pageElement.openArgs = args
 
-				if layoutElement {
-					if !layoutElement.isConnected {
-						Dom.add(layoutElement, document.getElementById("pages"))
-					}
-					await layoutElement.whenReady()
-					Layout.attach(page.layout, layer)
-					await layoutElement.whenLifecycleReady()
+				if !layoutElement.isConnected {
+					Dom.add(layoutElement, document.getElementById("pages"))
 				}
-				else {
-					Dom.add(layer, document.getElementById("pages"))
-				}
+				await layoutElement.whenReady()
+				Layout.attach(page.layout, layer)
+				await layoutElement.whenLifecycleReady()
 
 				page.options = await pageElement.whenReady()
 				visiblePage = { tag, layer, layoutElement, closeWaiter }
@@ -103,13 +101,18 @@ export class Page {
 				await pageElement.whenLifecycleReady()
 				Url.pageTag = tag
 				await Promise.all([
-					oldPage?.onClose?.({ html: oldHtml, newHtml: pageElement, layout: oldVisiblePage?.layoutElement ?? null }),
+					oldPage?.onClose?.({ html: oldHtml, newHtml: pageElement, layout: oldLayout }),
 					page.onOpen?.({ html: pageElement, oldHtml, layout: layoutElement }),
 					oldPage?.options.onToggle?.("close"),
 					page.options.onToggle?.("open", args),
+					PageTransition.open(oldHtml, pageElement, oldLayout, layoutElement),
 				])
 			}
 			catch (error) {
+				PageTransition.cancel(pageElement)
+				if (layoutElement != oldLayout) {
+					PageTransition.cancel(layoutElement)
+				}
 				if (visiblePage) {
 					const index = this.visiblePages.indexOf(visiblePage)
 					if index >= 0 {
@@ -122,7 +125,7 @@ export class Page {
 						await layer.remove()
 						await pageElement.whenLifecycleReady()
 					}
-					if (layoutElement && layoutElement.isConnected && !this.visiblePages.some(openPage => openPage.layoutElement == layoutElement)) {
+					if (layoutElement.isConnected && !this.visiblePages.some(openPage => openPage.layoutElement == layoutElement)) {
 						await layoutElement.remove()
 						await layoutElement.whenLifecycleReady()
 					}
@@ -146,9 +149,7 @@ export class Page {
 		for let index = 0; index < this.visiblePages.length; index++ {
 			const visiblePage = this.visiblePages[index]
 			visiblePage.layer.style.zIndex = index + 1
-			if visiblePage.layoutElement {
-				visiblePage.layoutElement.style.zIndex = index + 1
-			}
+			visiblePage.layoutElement.style.zIndex = index + 1
 		}
 	}
 
@@ -173,19 +174,21 @@ export class Page {
 		const nextVisiblePage = this.visiblePages.length < 2 ? null : this.visiblePages[this.visiblePages.length - 2]
 		const newHtml = nextVisiblePage == null ? null : this.pages[nextVisiblePage.tag].page
 		const nextPage = nextVisiblePage == null ? null : this.pages[nextVisiblePage.tag]
+		const nextLayout = nextVisiblePage?.layoutElement ?? Layout.init(null)
 
 		try {
 			await Promise.all([
 				page.onClose?.({ html: page.page, newHtml, layout: visiblePage.layoutElement }),
-				nextPage?.onOpen?.({ html: newHtml, oldHtml: page.page, layout: nextVisiblePage?.layoutElement ?? null }),
+				nextPage?.onOpen?.({ html: newHtml, oldHtml: page.page, layout: nextLayout }),
 				page.options.onToggle?.("close", result),
 				nextPage?.options.onToggle?.("open", newHtml.openArgs),
+				PageTransition.close(page.page, newHtml, visiblePage.layoutElement, nextLayout),
 			])
 			await visiblePage.layer.remove()
 			await page.page.whenLifecycleReady()
 
 			this.visiblePages.pop()
-			if visiblePage.layoutElement && !this.visiblePages.some(openPage => openPage.layoutElement == visiblePage.layoutElement) {
+			if !this.visiblePages.some(openPage => openPage.layoutElement == visiblePage.layoutElement) {
 				await visiblePage.layoutElement.remove()
 				await visiblePage.layoutElement.whenLifecycleReady()
 			}

@@ -1,0 +1,99 @@
+.pageTransitionPending {
+	visibility: hidden;
+}
+
+.fancyPageEnterRight {
+	animation: fancyPageEnterRight 720ms cubic-bezier(0.2, 0.82, 0.2, 1) both;
+}
+
+.fancyPageEnterLeft {
+	animation: fancyPageEnterLeft 720ms cubic-bezier(0.2, 0.82, 0.2, 1) both;
+}
+
+.fancyPageExitLeft {
+	animation: fancyPageExitLeft 720ms cubic-bezier(0.65, 0, 0.8, 0.2) both;
+}
+
+.fancyPageExitRight {
+	animation: fancyPageExitRight 720ms cubic-bezier(0.65, 0, 0.8, 0.2) both;
+}
+
+.fancyLayoutEnter {
+	animation: fancyLayoutEnter 720ms cubic-bezier(0.2, 0.82, 0.2, 1) both;
+}
+
+.fancyLayoutExit {
+	animation: fancyLayoutExit 720ms cubic-bezier(0.65, 0, 0.8, 0.2) both;
+}
+
+@keyframes fancyPageEnterRight {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes fancyPageEnterLeft {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes fancyPageExitLeft {
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes fancyPageExitRight {
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes fancyLayoutEnter {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes fancyLayoutExit {
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fancyPageEnterRight,
+	.fancyPageEnterLeft,
+	.fancyPageExitLeft,
+	.fancyPageExitRight,
+	.fancyLayoutEnter,
+	.fancyLayoutExit {
+		animation-duration: 1ms;
+		animation-delay: 0ms;
+	}
+}
