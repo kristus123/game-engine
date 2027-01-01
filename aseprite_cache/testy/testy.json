@@ -1,0 +1,22 @@
+{ "frames": [
+   {
+    "filename": "",
+    "frame": { "x": 0, "y": 0, "w": 1254, "h": 1254 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1254, "h": 1254 },
+    "sourceSize": { "w": 1254, "h": 1254 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "http://www.aseprite.org/",
+  "version": "1.3.17-dev",
+  "image": "testy.png",
+  "format": "I8",
+  "size": { "w": 1254, "h": 1254 },
+  "scale": "1",
+  "slices": [
+  ]
+ }
+}
