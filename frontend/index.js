@@ -94,24 +94,6 @@ if Url.pageTag != "" {
 	await Page.go(Url.pageTag)
 }
 else {
-	BabyGame()
+	// BabyGame()
+	await Page.open("viewer-page")
 }
-
-
-// switch Netlify.name {
-// 	case "romskip-streamer" {
-// 		await Page.open("streamer-page")
-// 	}
-// 	case "romskip" {
-// 		await Page.open("viewer-page")
-// 	}
-// 	case "samisk-demo" {
-// 		await Page.open("start-page")
-// 	}
-// 	case "kristian-translate" {
-// 		await Page.open("translate-page")
-// 	}
-// 	default {
-// 		await Page.open("streamer-page")
-// 	}
-// }
