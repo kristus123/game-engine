@@ -64,6 +64,65 @@ function groundVertices() {
 	return new Float32Array(vertices)
 }
 
+function waterSurface() {
+	const segmentCount = 256
+	const extent = 512
+	const verticesPerRow = segmentCount + 1
+	const cellSize = extent * 2 / segmentCount
+	const vertices = new Float32Array(verticesPerRow * verticesPerRow * 8)
+	const indices = new Uint32Array(segmentCount * segmentCount * 6)
+	let indexOffset = 0
+
+	for let row = 0; row <= segmentCount; row++ {
+		for let column = 0; column <= segmentCount; column++ {
+			const vertexIndex = row * verticesPerRow + column
+			const vertexOffset = vertexIndex * 8
+			const jitterX = Math.sin(column * 31.7 + row * 12.3) * cellSize * 0.12
+			const jitterZ = Math.cos(column * 21.1 - row * 34.9) * cellSize * 0.12
+			const x = -extent + column * cellSize + jitterX
+			const z = -extent + row * cellSize + jitterZ
+
+			vertices[vertexOffset] = x
+			vertices[vertexOffset + 1] = 0
+			vertices[vertexOffset + 2] = z
+			vertices[vertexOffset + 3] = 1
+			vertices[vertexOffset + 4] = 1
+			vertices[vertexOffset + 5] = 1
+			vertices[vertexOffset + 6] = 1
+			vertices[vertexOffset + 7] = 3
+		}
+	}
+
+	for let row = 0; row < segmentCount; row++ {
+		for let column = 0; column < segmentCount; column++ {
+			const topLeft = row * verticesPerRow + column
+			const topRight = topLeft + 1
+			const bottomLeft = topLeft + verticesPerRow
+			const bottomRight = bottomLeft + 1
+
+			if ((column + row) % 2 == 0) {
+				indices[indexOffset] = topLeft
+				indices[indexOffset + 1] = topRight
+				indices[indexOffset + 2] = bottomLeft
+				indices[indexOffset + 3] = topRight
+				indices[indexOffset + 4] = bottomRight
+				indices[indexOffset + 5] = bottomLeft
+			}
+			else {
+				indices[indexOffset] = topLeft
+				indices[indexOffset + 1] = topRight
+				indices[indexOffset + 2] = bottomRight
+				indices[indexOffset + 3] = bottomLeft
+				indices[indexOffset + 4] = topLeft
+				indices[indexOffset + 5] = bottomRight
+			}
+			indexOffset += 6
+		}
+	}
+
+	return { vertices, indices }
+}
+
 function perspectiveMatrix(aspect) {
 	const fieldOfView = Math.PI / 3
 	const near = 0.1
@@ -171,13 +230,22 @@ export class WebGpuScene extends SuperClass {
 			}
 
 			const cameraBuffer = createBuffer({
-				size: 64,
+				size: 80,
 				usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
 			})
 			const groundData = groundVertices()
+			const waterData = waterSurface()
 			const groundBuffer = createBuffer({
 				size: groundData.byteLength,
 				usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
+			})
+			const waterBuffer = createBuffer({
+				size: waterData.vertices.byteLength,
+				usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
+			})
+			const waterIndexBuffer = createBuffer({
+				size: waterData.indices.byteLength,
+				usage: GPUBufferUsage.INDEX | GPUBufferUsage.COPY_DST,
 			})
 			const carBuffer = createBuffer({
 				size: car.vertices.byteLength,
@@ -188,6 +256,8 @@ export class WebGpuScene extends SuperClass {
 				usage: GPUBufferUsage.INDEX | GPUBufferUsage.COPY_DST,
 			})
 			WebGpuAdapter.device.queue.writeBuffer(groundBuffer, 0, groundData)
+			WebGpuAdapter.device.queue.writeBuffer(waterBuffer, 0, waterData.vertices)
+			WebGpuAdapter.device.queue.writeBuffer(waterIndexBuffer, 0, waterData.indices)
 			WebGpuAdapter.device.queue.writeBuffer(carBuffer, 0, car.vertices)
 			WebGpuAdapter.device.queue.writeBuffer(indexBuffer, 0, car.indices)
 
@@ -206,6 +276,9 @@ export class WebGpuScene extends SuperClass {
 				cameraBuffer,
 				groundBuffer,
 				groundVertexCount: groundData.length / 8,
+				waterBuffer,
+				waterIndexBuffer,
+				waterIndexCount: waterData.indices.length,
 				carBuffer,
 				indexBuffer,
 				carIndexCount: car.indexCount,
@@ -230,17 +303,20 @@ export class WebGpuScene extends SuperClass {
 		}
 	}
 
-	static cameraUniforms(camera, aspect) {
+	static cameraUniforms(camera, aspect, animationTime) {
 		const viewProjection = multiplyMatrices(perspectiveMatrix(aspect), viewMatrix(camera))
-		return viewProjection
+		const uniforms = new Float32Array(20)
+		uniforms.set(viewProjection)
+		uniforms[16] = animationTime
+		return uniforms
 	}
 
 	constructor(resources) {
 		this.destroyed = false
 	}
 
-	updateCamera(camera, aspect) {
-		const cameraUniforms = WebGpuScene.cameraUniforms(camera, aspect)
+	updateCamera(camera, aspect, animationTime) {
+		const cameraUniforms = WebGpuScene.cameraUniforms(camera, aspect, animationTime)
 		WebGpuAdapter.device.queue.writeBuffer(this.resources.cameraBuffer, 0, cameraUniforms)
 	}
 
@@ -267,6 +343,9 @@ export class WebGpuScene extends SuperClass {
 		renderPass.setVertexBuffer(0, this.resources.carBuffer)
 		renderPass.setIndexBuffer(this.resources.indexBuffer, "uint32")
 		renderPass.drawIndexed(this.resources.carIndexCount)
+		renderPass.setVertexBuffer(0, this.resources.waterBuffer)
+		renderPass.setIndexBuffer(this.resources.waterIndexBuffer, "uint32")
+		renderPass.drawIndexed(this.resources.waterIndexCount)
 		renderPass.end()
 	}
 
@@ -279,6 +358,8 @@ export class WebGpuScene extends SuperClass {
 		this.resources.groundTexture.texture.destroy()
 		this.resources.cameraBuffer.destroy()
 		this.resources.groundBuffer.destroy()
+		this.resources.waterBuffer.destroy()
+		this.resources.waterIndexBuffer.destroy()
 		this.resources.carBuffer.destroy()
 		this.resources.indexBuffer.destroy()
 	}

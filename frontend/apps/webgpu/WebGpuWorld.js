@@ -48,6 +48,7 @@ export class WebGpuWorld {
 		this.running = false
 		this.animationFrame = null
 		this.lastFrameTime = null
+		this.animationTime = 0
 		this.destroyed = false
 		this.handleResize = () => this.renderer.resize()
 		this.handleFrame = frameTime => this.drawFrame(frameTime)
@@ -71,7 +72,8 @@ export class WebGpuWorld {
 		const deltaMs = this.lastFrameTime == null ? 0 : Math.max(0, Math.min(frameTime - this.lastFrameTime, 50))
 		this.lastFrameTime = frameTime
 		this.camera.update(deltaMs)
-		this.renderer.render(this.camera)
+		this.animationTime += deltaMs / 1000
+		this.renderer.render(this.camera, this.animationTime)
 		this.animationFrame = requestAnimationFrame(this.handleFrame)
 	}
 

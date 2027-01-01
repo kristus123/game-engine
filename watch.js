@@ -149,7 +149,7 @@ async function processRebuilds() {
 	}
 }
 
-stopFileWatcher = FileWatcher([Paths.sharedFolder, Paths.frontendFolder, Paths.backendFolder, Paths.abletonFolder], [".js", ".mjs", ".aseprite", ".html", ".css", ".md", ".als", ".mp3", ".wav"], {
+stopFileWatcher = FileWatcher([Paths.sharedFolder, Paths.frontendFolder, Paths.backendFolder, Paths.abletonFolder], [".js", ".mjs", ".wgsl", ".aseprite", ".html", ".css", ".md", ".als", ".mp3", ".wav"], {
 	onAdd: (path) => {
 		scheduleRebuild(path, "add")
 	},

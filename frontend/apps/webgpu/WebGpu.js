@@ -34,9 +34,9 @@ export class WebGpu {
 		}
 	}
 
-	render(camera) {
+	render(camera, animationTime) {
 		const aspect = this.canvas.width / this.canvas.height
-		this.scene.updateCamera(camera, aspect)
+		this.scene.updateCamera(camera, aspect, animationTime)
 
 		const encoder = WebGpuAdapter.device.createCommandEncoder()
 		const sceneView = this.sceneTexture.createView()

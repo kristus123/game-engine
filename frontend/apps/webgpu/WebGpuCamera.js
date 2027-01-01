@@ -2,7 +2,7 @@ const movementSpeed = 5
 const mouseSensitivity = 0.002
 const minimumPitch = -1.45
 const maximumPitch = 1.45
-const maximumIslandRadius = 11.5
+const maximumWalkRadius = 220
 
 export class WebGpuCamera extends SuperClass {
 	constructor(canvas, lookButton, statusElement) {
@@ -142,8 +142,8 @@ export class WebGpuCamera extends SuperClass {
 		const nextX = this.position[0] + (forward * sine + sideways * cosine) * distance
 		const nextZ = this.position[2] + (-forward * cosine + sideways * sine) * distance
 		const nextRadius = Math.hypot(nextX, nextZ)
-		if nextRadius > maximumIslandRadius {
-			const scale = maximumIslandRadius / nextRadius
+		if nextRadius > maximumWalkRadius {
+			const scale = maximumWalkRadius / nextRadius
 			this.position[0] = nextX * scale
 			this.position[2] = nextZ * scale
 		}
