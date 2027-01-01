@@ -1,6 +1,0 @@
-Texture: Leafy Grass, 2K diffuse color map
-Author: Charlotte Baglioni
-Source: https://polyhaven.com/a/leafy_grass
-Download: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg
-License: CC0 1.0 Universal
-License details: https://polyhaven.com/license

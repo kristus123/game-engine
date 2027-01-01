@@ -1,4 +1,4 @@
-const skyboxImageUrl = "/apps/webgpu/skybox/qwantani_night_puresky_8k.jpg"
+const skyboxImageUrl = "/apps/webgpu/skybox/qwantani_night_puresky_2k.jpg"
 const vertexShaderUrl = "/apps/webgpu/shaders/skybox-vertex.wgsl"
 const fragmentShaderUrl = "/apps/webgpu/shaders/skybox-fragment.wgsl"
 
@@ -11,49 +11,50 @@ async function fetchImage(url) {
 }
 
 export class WebGpuSkyBox extends SuperClass {
-	static async create(device, format, canvas) {
+	static async create(format, canvas) {
 		const [vertexModule, fragmentModule, imageBlob] = await Promise.all([
-			WebGpuShader(device, vertexShaderUrl),
-			WebGpuShader(device, fragmentShaderUrl),
+			WebGpuShader(vertexShaderUrl),
+			WebGpuShader(fragmentShaderUrl),
 			fetchImage(skyboxImageUrl),
 		])
 		const imageBitmap = await createImageBitmap(imageBlob)
 		let texture = null
+		let cameraBuffer = null
 		try {
-			texture = device.createTexture({
+			texture = WebGpuAdapter.device.createTexture({
 				size: { width: imageBitmap.width, height: imageBitmap.height, depthOrArrayLayers: 1 },
 				format: "rgba8unorm-srgb",
 				usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT,
 			})
-			device.queue.copyExternalImageToTexture(
+			WebGpuAdapter.device.queue.copyExternalImageToTexture(
 				{ source: imageBitmap },
 				{ texture, colorSpace: "srgb", premultipliedAlpha: false },
 				{ width: imageBitmap.width, height: imageBitmap.height },
 			)
 
-			device.pushErrorScope("validation")
-			const pipeline = device.createRenderPipeline({
+			WebGpuAdapter.device.pushErrorScope("validation")
+			const pipeline = WebGpuAdapter.device.createRenderPipeline({
 				layout: "auto",
 				vertex: { module: vertexModule, entryPoint: "vertexMain" },
 				fragment: { module: fragmentModule, entryPoint: "fragmentMain", targets: [{ format }] },
 				primitive: { topology: "triangle-list", cullMode: "none" },
 			})
-			const pipelineError = await device.popErrorScope()
+			const pipelineError = await WebGpuAdapter.device.popErrorScope()
 			if pipelineError {
 				throw new Error(pipelineError.message)
 			}
 
-			const cameraBuffer = device.createBuffer({
+			cameraBuffer = WebGpuAdapter.device.createBuffer({
 				size: 16,
 				usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
 			})
-			const sampler = device.createSampler({
+			const sampler = WebGpuAdapter.device.createSampler({
 				addressModeU: "repeat",
 				addressModeV: "clamp-to-edge",
 				magFilter: "linear",
 				minFilter: "linear",
 			})
-			const bindGroup = device.createBindGroup({
+			const bindGroup = WebGpuAdapter.device.createBindGroup({
 				layout: pipeline.getBindGroupLayout(0),
 				entries: [
 					{ binding: 0, resource: texture.createView() },
@@ -62,10 +63,11 @@ export class WebGpuSkyBox extends SuperClass {
 				],
 			})
 
-			return new WebGpuSkyBox(canvas, device, pipeline, bindGroup, cameraBuffer, texture)
+			return new WebGpuSkyBox(canvas, pipeline, bindGroup, cameraBuffer, texture)
 		}
 		catch (error) {
 			texture?.destroy()
+			cameraBuffer?.destroy()
 			throw error
 		}
 		finally {
@@ -73,11 +75,11 @@ export class WebGpuSkyBox extends SuperClass {
 		}
 	}
 
-	constructor(canvas, device, pipeline, bindGroup, cameraBuffer, texture) {
+	constructor(canvas, pipeline, bindGroup, cameraBuffer, texture) {
 	}
 
 	draw(encoder, targetView, camera) {
-		this.device.queue.writeBuffer(this.cameraBuffer, 0, new Float32Array([
+		WebGpuAdapter.device.queue.writeBuffer(this.cameraBuffer, 0, new Float32Array([
 			this.canvas.width,
 			this.canvas.height,
 			camera.yaw,

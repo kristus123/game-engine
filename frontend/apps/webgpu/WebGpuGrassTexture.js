@@ -1,9 +1,9 @@
 const defaultGrassTextureUrl = "/apps/webgpu/ground/leafy_grass_2k.jpg"
 
-export async function WebGpuGrassTexture(device, url = defaultGrassTextureUrl) {
-	const response = await fetch(url)
+export async function WebGpuGrassTexture() {
+	const response = await fetch(defaultGrassTextureUrl)
 	if !response.ok {
-		throw new Error(`Could not fetch ${url}: ${response.status}`)
+		throw new Error(`Could not fetch ${defaultGrassTextureUrl}: ${response.status}`)
 	}
 
 	const imageBitmap = await createImageBitmap(await response.blob())
@@ -11,9 +11,9 @@ export async function WebGpuGrassTexture(device, url = defaultGrassTextureUrl) {
 	let texture = null
 	try {
 		let uploadError = null
-		device.pushErrorScope("validation")
+		WebGpuAdapter.device.pushErrorScope("validation")
 		try {
-			texture = device.createTexture({
+			texture = WebGpuAdapter.device.createTexture({
 				size: { width: imageBitmap.width, height: imageBitmap.height, depthOrArrayLayers: 1 },
 				mipLevelCount,
 				format: "rgba8unorm-srgb",
@@ -31,7 +31,7 @@ export async function WebGpuGrassTexture(device, url = defaultGrassTextureUrl) {
 						resizeQuality: "high",
 					})
 				try {
-					device.queue.copyExternalImageToTexture(
+					WebGpuAdapter.device.queue.copyExternalImageToTexture(
 						{ source: mipBitmap },
 						{ texture, mipLevel, colorSpace: "srgb", premultipliedAlpha: false },
 						{ width, height },
@@ -47,13 +47,13 @@ export async function WebGpuGrassTexture(device, url = defaultGrassTextureUrl) {
 			}
 		}
 		finally {
-			uploadError = await device.popErrorScope()
+			uploadError = await WebGpuAdapter.device.popErrorScope()
 		}
 		if uploadError {
 			throw new Error(`Could not upload grass texture: ${uploadError.message}`)
 		}
 
-		const sampler = device.createSampler({
+		const sampler = WebGpuAdapter.device.createSampler({
 			addressModeU: "repeat",
 			addressModeV: "repeat",
 			magFilter: "linear",

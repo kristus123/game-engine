@@ -1,6 +1,0 @@
-Skybox 131 by FreeStylized.
-
-Source: https://freestylized.com/skybox/sky_131/
-Download: https://pub-a67cbe8efa4c4ce3b56e525e91e4c311.r2.dev/Skybox/2k/sky_131_2k.zip
-
-FreeStylized describes this asset as royalty-free for commercial and non-commercial projects. Its site requests attribution as appreciated, and its disclaimer restricts standalone redistribution of the original asset. This copy is included as an integrated sky texture in the WebGPU experiment.

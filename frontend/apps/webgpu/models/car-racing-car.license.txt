@@ -1,5 +1,0 @@
-Racing Car by Kenney, released under CC0 1.0.
-
-Model information: https://www.getcarve.app/assets/car-racing-car
-Pinned source: https://github.com/shorepine/kenney/blob/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/race.glb
-Downloaded model SHA-256: af3e7e29eb995fb5f00fe900a18441f59f78772fec82690e4742a362b57b5e4e

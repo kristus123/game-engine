@@ -1,4 +1,4 @@
-const defaultCarUrl = "/apps/webgpu/models/car-racing-car.glb"
+const carUrl = "/apps/webgpu/models/car-racing-car.glb"
 
 function readCarGeometry(glb) {
 	const document = glb.document
@@ -48,8 +48,8 @@ function readCarGeometry(glb) {
 }
 
 export class CarModel extends SuperClass {
-	static async load(url = defaultCarUrl) {
-		const glb = await LoadGlb.fromUrl(url)
+	static async load() {
+		const glb = await LoadGlb.fromUrl(carUrl)
 		return readCarGeometry(glb)
 	}
 }

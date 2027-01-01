@@ -1,3 +1,6 @@
+const vertexShaderUrl = "/apps/webgpu/shaders/vertex.wgsl"
+const fragmentShaderUrl = "/apps/webgpu/shaders/fragment.wgsl"
+
 function appendVertex(vertices, position, color, material) {
 	vertices.push(
 		position[0], position[1], position[2],
@@ -115,12 +118,168 @@ function multiplyMatrices(a, b) {
 }
 
 export class WebGpuScene extends SuperClass {
-	static groundVertices() {
-		return groundVertices()
+	static async create(canvas, renderFormat) {
+		let groundTexture = null
+		let skybox = null
+		let scene = null
+		const buffers = []
+		const createBuffer = descriptor => {
+			const buffer = WebGpuAdapter.device.createBuffer(descriptor)
+			buffers.push(buffer)
+			return buffer
+		}
+
+		try {
+			const [car, vertexModule, fragmentModule] = await Promise.all([
+				CarModel.load(),
+				WebGpuShader(vertexShaderUrl),
+				WebGpuShader(fragmentShaderUrl),
+			])
+			groundTexture = await WebGpuGrassTexture()
+			skybox = await WebGpuSkyBox.create(renderFormat, canvas)
+
+			WebGpuAdapter.device.pushErrorScope("validation")
+			const pipeline = WebGpuAdapter.device.createRenderPipeline({
+				layout: "auto",
+				vertex: {
+					module: vertexModule,
+					entryPoint: "vertexMain",
+					buffers: [{
+						arrayStride: 32,
+						attributes: [
+							{ shaderLocation: 0, offset: 0, format: "float32x3" },
+							{ shaderLocation: 1, offset: 12, format: "float32x4" },
+							{ shaderLocation: 2, offset: 28, format: "float32" },
+						],
+					}],
+				},
+				fragment: {
+					module: fragmentModule,
+					entryPoint: "fragmentMain",
+					targets: [{ format: renderFormat }],
+				},
+				primitive: { topology: "triangle-list", cullMode: "none" },
+				depthStencil: {
+					format: "depth24plus",
+					depthWriteEnabled: true,
+					depthCompare: "less",
+				},
+			})
+			const pipelineError = await WebGpuAdapter.device.popErrorScope()
+			if pipelineError {
+				throw new Error(pipelineError.message)
+			}
+
+			const cameraBuffer = createBuffer({
+				size: 64,
+				usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+			})
+			const groundData = groundVertices()
+			const groundBuffer = createBuffer({
+				size: groundData.byteLength,
+				usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
+			})
+			const carBuffer = createBuffer({
+				size: car.vertices.byteLength,
+				usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
+			})
+			const indexBuffer = createBuffer({
+				size: car.indices.byteLength,
+				usage: GPUBufferUsage.INDEX | GPUBufferUsage.COPY_DST,
+			})
+			WebGpuAdapter.device.queue.writeBuffer(groundBuffer, 0, groundData)
+			WebGpuAdapter.device.queue.writeBuffer(carBuffer, 0, car.vertices)
+			WebGpuAdapter.device.queue.writeBuffer(indexBuffer, 0, car.indices)
+
+			const bindGroup = WebGpuAdapter.device.createBindGroup({
+				layout: pipeline.getBindGroupLayout(0),
+				entries: [
+					{ binding: 0, resource: { buffer: cameraBuffer } },
+					{ binding: 1, resource: groundTexture.texture.createView() },
+					{ binding: 2, resource: groundTexture.sampler },
+				],
+			})
+
+			scene = new WebGpuScene({
+				pipeline,
+				bindGroup,
+				cameraBuffer,
+				groundBuffer,
+				groundVertexCount: groundData.length / 8,
+				carBuffer,
+				indexBuffer,
+				carIndexCount: car.indexCount,
+				skybox,
+				groundTexture,
+			})
+			buffers.length = 0
+			return scene
+		}
+		catch (error) {
+			if scene {
+				scene.destroy()
+			}
+			else {
+				skybox?.destroy()
+				groundTexture?.texture.destroy()
+				for const buffer of buffers {
+					buffer.destroy()
+				}
+			}
+			throw error
+		}
 	}
 
 	static cameraUniforms(camera, aspect) {
 		const viewProjection = multiplyMatrices(perspectiveMatrix(aspect), viewMatrix(camera))
 		return viewProjection
+	}
+
+	constructor(resources) {
+		this.destroyed = false
+	}
+
+	updateCamera(camera, aspect) {
+		const cameraUniforms = WebGpuScene.cameraUniforms(camera, aspect)
+		WebGpuAdapter.device.queue.writeBuffer(this.resources.cameraBuffer, 0, cameraUniforms)
+	}
+
+	draw(encoder, targetView, depthView, camera) {
+		this.resources.skybox.draw(encoder, targetView, camera)
+		const renderPass = encoder.beginRenderPass({
+			colorAttachments: [{
+				view: targetView,
+				loadOp: "load",
+				storeOp: "store",
+			}],
+			depthStencilAttachment: {
+				view: depthView,
+				depthClearValue: 1,
+				depthLoadOp: "clear",
+				depthStoreOp: "discard",
+			},
+		})
+
+		renderPass.setPipeline(this.resources.pipeline)
+		renderPass.setBindGroup(0, this.resources.bindGroup)
+		renderPass.setVertexBuffer(0, this.resources.groundBuffer)
+		renderPass.draw(this.resources.groundVertexCount)
+		renderPass.setVertexBuffer(0, this.resources.carBuffer)
+		renderPass.setIndexBuffer(this.resources.indexBuffer, "uint32")
+		renderPass.drawIndexed(this.resources.carIndexCount)
+		renderPass.end()
+	}
+
+	destroy() {
+		if this.destroyed {
+			return
+		}
+		this.destroyed = true
+		this.resources.skybox.destroy()
+		this.resources.groundTexture.texture.destroy()
+		this.resources.cameraBuffer.destroy()
+		this.resources.groundBuffer.destroy()
+		this.resources.carBuffer.destroy()
+		this.resources.indexBuffer.destroy()
 	}
 }
