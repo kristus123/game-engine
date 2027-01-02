@@ -49,8 +49,10 @@ export class CanvasGame {
 					Math.floor((player.position.center.y - world.position.y) / Scale.value)
 				)
 
-				for const p of world.picturesInGroup("D3") {
-					p.setPixel(Random.direction(mousePixelPosition, 5), 171, 161, 92)
+				for const layer of world.spriteLayersInGroup("D3") {
+					if layer.visible && layer.picture {
+						layer.picture.setPixel(Random.direction(mousePixelPosition, 5), 171, 161, 92)
+					}
 				}
 
 			},

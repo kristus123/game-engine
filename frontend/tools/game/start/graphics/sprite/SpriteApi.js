@@ -40,6 +40,7 @@ export function SpriteApi(Base) {
 			this.source = source
 			const { layersJson, fullJson, groupsJson } = source
 			this.groupInfo = {}
+			this.spriteGroupNames = ["D1", "D2", "D3"]
 			this.spriteLayerNames = []
 			const groupNames = []
 			for const x of groupsJson.meta.layers {
@@ -50,12 +51,19 @@ export function SpriteApi(Base) {
 					}
 				}
 			}
+			for const groupName of groupNames {
+				if !this.spriteGroupNames.includes(groupName) {
+					this.spriteGroupNames.push(groupName)
+				}
+			}
 
 			for const x of groupsJson.meta.layers {
 				if !groupNames.includes(x.name) {
 					this.spriteLayerNames.push(x.name)
 				}
 			}
+			this.validateLayerGroupNames(groupsJson.meta.layers)
+			this.validateSpriteTagNames(fullJson.meta.frameTags)
 			this.spriteLayerNamesByLength = this.spriteLayerNames.slice().sort((a, b) => b.length - a.length)
 
 			this.layers = {}
@@ -125,6 +133,24 @@ export function SpriteApi(Base) {
 			this.activeTag = this.defaultTag
 			this.looping = true
 			this.stopWatch = StopWatch().start()
+		}
+
+		validateLayerGroupNames(layerMetadata) {
+			for const groupName of this.spriteGroupNames {
+				const layerName = this.spriteLayerNames.find(name => name.toLowerCase() == groupName.toLowerCase())
+				const sameNamedEntries = layerMetadata.filter(layer => layer.name.toLowerCase() == groupName.toLowerCase())
+				Assert.true(!layerName && sameNamedEntries.length <= 1, `Sprite layer and group cannot share the name: ${groupName}`)
+			}
+		}
+
+		validateSpriteTagNames(frameTags) {
+			Assert.true(Array.isArray(frameTags), `Aseprite frame tag metadata is missing for ${this.source.spriteName}`)
+			const tagNames = []
+			for const tag of frameTags {
+				Assert.true(typeof tag.name == "string" && tag.name.length > 0, `Aseprite frame tag is missing a name in ${this.source.spriteName}`)
+				Assert.true(!tagNames.includes(tag.name), `Duplicate Aseprite frame tag name in ${this.source.spriteName}: ${tag.name}`)
+				tagNames.push(tag.name)
+			}
 		}
 
 		parseSpriteFrameKey(key) {
@@ -317,7 +343,7 @@ export function SpriteApi(Base) {
 			for const drawLayer of ["D3", "D2", "D1"] {
 				for const [layer, frames] of Object.entries(this.layers) {
 					const frameInfo = frames[frame]
-					if frameInfo && frameInfo.picture && this.isLayerVisible(layer) && this.group(layer) == drawLayer {
+					if frameInfo && frameInfo.picture && this.isLayerVisible(layer) && this.drawGroup(layer) == drawLayer {
 						prerendered.picture.applyCanvas(frameInfo.picture.canvas)
 					}
 				}
@@ -376,21 +402,70 @@ export function SpriteApi(Base) {
 			}
 		}
 
-		group(layer) { // we use groups in aseprite
+		group(layer) {
 			return this.groupInfo[layer] ?? "D1"
+		}
+
+		drawGroup(layer) {
+			for (let parent = this.groupInfo[layer]; parent; parent = this.groupInfo[parent]) {
+				if ["D1", "D2", "D3"].includes(parent) {
+					return parent
+				}
+			}
+
+			return "D1"
+		}
+
+		isLayerInGroup(layer, group) {
+			for (let parent = this.groupInfo[layer]; parent; parent = this.groupInfo[parent]) {
+				if parent == group {
+					return true
+				}
+			}
+
+			return false
 		}
 
 		showLayer(name) {
 			return this.setLayerVisibility(name, true)
 		}
 
+		show(name) {
+			Assert.true(typeof name == "string", "Sprite layer or group name must be a string")
+			const layer = this.findLayerName(name)
+			if layer {
+				return this.setLayerVisibility(layer, true)
+			}
+
+			const group = this.findGroupName(name)
+			Assert.value(group, `Sprite layer or group not found: ${name}. Available layers: ${this.spriteLayerNames.join(", ")}. Available groups: ${this.spriteGroupNames.join(", ")}`)
+			return this.setGroupVisibility(group, true)
+		}
+
 		hideLayer(name) {
 			return this.setLayerVisibility(name, false)
 		}
 
-		setLayerVisibility(name, visible) {
+		hideLayersInGroup(group) {
+			const groupName = this.findGroupName(group)
+			if !groupName {
+				return this
+			}
+			return this.setGroupVisibility(groupName, false)
+		}
+
+		findLayerName(name) {
 			Assert.true(typeof name == "string", "Sprite layer name must be a string")
-			const layer = this.spriteLayerNames.find(layerName => layerName.toLowerCase() == name.toLowerCase())
+			return this.spriteLayerNames.find(layerName => layerName.toLowerCase() == name.toLowerCase())
+		}
+
+		findGroupName(name) {
+			Assert.true(typeof name == "string", "Sprite group name must be a string")
+			return this.spriteGroupNames.find(groupName => groupName.toLowerCase() == name.toLowerCase())
+		}
+
+		setLayerVisibility(name, visible) {
+			const layer = this.findLayerName(name)
 			Assert.value(layer, `Sprite layer not found: ${name}. Available layers: ${this.spriteLayerNames.join(", ")}`)
 			if this.layerVisibility[layer] == visible {
 				return this
@@ -400,14 +475,43 @@ export function SpriteApi(Base) {
 			return this.invalidatePrerenderFrames()
 		}
 
+		setGroupVisibility(group, visible) {
+			let changed = false
+			for const layer of this.spriteLayersInGroup(group) {
+				if this.layerVisibility[layer.name] != visible {
+					this.layerVisibility[layer.name] = visible
+					changed = true
+				}
+			}
+
+			if !changed {
+				return this
+			}
+			return this.invalidatePrerenderFrames()
+		}
+
 		isLayerVisible(layer) {
 			return this.layerVisibility[layer] != false
 		}
 
-		*picturesInGroup(group) {
-			for const { layer, picture } of this.getAllStuff(this.currentFrame) {
-				if this.group(layer) == group {
-					yield picture
+		*spriteLayersInGroup(group) {
+			const groupName = this.findGroupName(group)
+			if !groupName {
+				return
+			}
+
+			for const name of this.spriteLayerNames {
+				const isDrawGroup = ["D1", "D2", "D3"].includes(groupName) && this.drawGroup(name) == groupName
+				if !isDrawGroup && !this.isLayerInGroup(name, groupName) {
+					continue
+				}
+
+				const frameInfo = this.layers[name]?.[this.currentFrame]
+				yield {
+					name,
+					group: this.group(name),
+					visible: this.isLayerVisible(name),
+					picture: frameInfo?.picture ?? null,
 				}
 			}
 		}

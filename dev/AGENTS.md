@@ -4,6 +4,8 @@
 
 `npm run dev` and `npm start` run `watch.js`. The watcher generates `AllImports.js`, validates filenames, rebuilds `dist/`, exports Aseprite assets, prepares the external bundle, and generates/starts the backend. Source changes are polled and grouped before rebuilding; frontend `.wgsl` shader edits are watched too. It calls `Swoo.KillPorts()` first, which force-kills listeners on ports 3000 and 5050; account for that before starting it. Ctrl-C stops its children and servers.
 
+Aseprite full JSON exports include `meta.frameTags` for sprite initialization checks. `ExportAseprite` refreshes existing caches that lack this metadata.
+
 `node dev/GenerateFrontend.js PRODUCTION` generates production browser output. `node start.js PRODUCTION` generates and starts the backend; `start.js` does not serve the frontend. Inspect deployment scripts before running them. They may publish externally, contact a host, or change a production machine.
 
 Nested `AGENTS.md` files are source guidance, not app templates or runtime assets. Filename validation, frontend generation, and shared/backend generation must skip them; keep this exclusion when changing scanners or copy steps.

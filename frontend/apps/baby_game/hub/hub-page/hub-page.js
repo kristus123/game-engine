@@ -5,9 +5,7 @@ export default {
 			html.dragScroll.scroll = html.scrollPosition
 
 			const sprite = ImgSprite.testy()
-			for (const x of sprite.layersInGroup("faces") {
-				await sprite.hideLayer(x.name)
-			}
+			await sprite.hideLayersInGroup("faces")
 			Overlay.openBotLeft(H.div(sprite.img))
 		},
 		onClose: async ({ html }) => {

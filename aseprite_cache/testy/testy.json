@@ -16,6 +16,9 @@
   "format": "I8",
   "size": { "w": 362, "h": 551 },
   "scale": "1",
+  "frameTags": [
+   { "name": "idle", "from": 0, "to": 0, "direction": "forward", "color": "#000000ff" }
+  ],
   "slices": [
   ]
  }

@@ -39,7 +39,11 @@ export async function ExportAseprite(path = null) {
 		const outdatedFiles = cachedFiles.filter(cachedFile =>
 			fs.existsSync(cachedFile) && fs.statSync(cachedFile).mtimeMs < sourceModified
 		)
-		const cacheIsFresh = missingFiles.length == 0 && outdatedFiles.length == 0
+		const fullJsonCache = fs.existsSync(`${cacheBase}.json`)
+			? JSON.parse(fs.readFileSync(`${cacheBase}.json`, "utf8"))
+			: null
+		const frameTagMetadataMissing = fullJsonCache != null && !Array.isArray(fullJsonCache.meta?.frameTags)
+		const cacheIsFresh = missingFiles.length == 0 && outdatedFiles.length == 0 && !frameTagMetadataMissing
 
 		if (cacheIsFresh) {
 			console.log(`[Aseprite] cache hit: ${file}`)
@@ -51,6 +55,9 @@ export async function ExportAseprite(path = null) {
 			}
 			if (outdatedFiles.length > 0) {
 				reasons.push(`${outdatedFiles.length} output(s) older than source`)
+			}
+			if (frameTagMetadataMissing) {
+				reasons.push("frame tag metadata missing")
 			}
 			console.log(`[Aseprite] generating: ${file} (${reasons.join(", ")})`)
 			await exportAseprite(file, cacheBase)

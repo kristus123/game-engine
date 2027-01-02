@@ -155,11 +155,16 @@
  ],
  "meta": {
   "app": "http://www.aseprite.org/",
-  "version": "1.3.18.1-dev",
+  "version": "1.3.17-dev",
   "image": "grass.png",
   "format": "RGBA8888",
   "size": { "w": 128, "h": 48 },
   "scale": "1",
+  "frameTags": [
+   { "name": "idle", "from": 0, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "trimmed", "from": 8, "to": 12, "direction": "forward", "color": "#000000ff" },
+   { "name": "inventory", "from": 13, "to": 16, "direction": "forward", "color": "#000000ff" }
+  ],
   "slices": [
   ]
  }

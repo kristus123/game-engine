@@ -479,11 +479,24 @@
  ],
  "meta": {
   "app": "http://www.aseprite.org/",
-  "version": "1.3.18.1-dev",
+  "version": "1.3.17-dev",
   "image": "farmer.png",
   "format": "RGBA8888",
   "size": { "w": 208, "h": 176 },
   "scale": "1",
+  "frameTags": [
+   { "name": "idle", "from": 0, "to": 1, "direction": "forward", "color": "#000000ff" },
+   { "name": "up", "from": 2, "to": 3, "direction": "forward", "color": "#000000ff" },
+   { "name": "down", "from": 4, "to": 5, "direction": "forward", "color": "#000000ff" },
+   { "name": "right", "from": 6, "to": 7, "direction": "forward", "color": "#000000ff" },
+   { "name": "left", "from": 8, "to": 9, "direction": "forward", "color": "#000000ff" },
+   { "name": "happy", "from": 10, "to": 18, "direction": "forward", "color": "#000000ff" },
+   { "name": "prepareSleep", "from": 19, "to": 31, "direction": "forward", "color": "#000000ff" },
+   { "name": "sleep", "from": 32, "to": 38, "direction": "forward", "color": "#000000ff" },
+   { "name": "poop", "from": 39, "to": 46, "direction": "forward", "color": "#000000ff" },
+   { "name": "talk", "from": 47, "to": 51, "direction": "forward", "color": "#000000ff" },
+   { "name": "surprised", "from": 52, "to": 52, "direction": "forward", "color": "#000000ff" }
+  ],
   "slices": [
   ]
  }

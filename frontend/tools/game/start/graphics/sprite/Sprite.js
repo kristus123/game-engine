@@ -29,7 +29,7 @@ export class Sprite extends SpriteApiForEntity {
 		this.updateColliderPosition()
 
 		for const { layer, picture } of this.getAllStuff(this.currentFrame) {
-			switch this.group(layer) {
+			switch this.drawGroup(layer) {
 				case "D1" {
 					picture.update(this.position, D1)
 				}

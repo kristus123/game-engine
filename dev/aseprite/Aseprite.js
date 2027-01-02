@@ -17,6 +17,7 @@ export class Aseprite {
 			srcFile,
 			"--split-tags",
 			"--list-slices",
+			"--list-tags",
 			"--sheet",
 			destBase + ".png",
 			"--data",
