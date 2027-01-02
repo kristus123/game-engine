@@ -98,6 +98,12 @@ export class H {
 		return v
 	}
 
+	static div(...children) {
+		const div = _HtmlElement("div")
+		div.append(...children)
+		return div
+	}
+
 	static video(src) {
 		const v = this._video()
 

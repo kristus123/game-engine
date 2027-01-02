@@ -15,7 +15,9 @@ export class Overlay {
 
 			component.args = args
 			component.openArgs = args
-			component.style.display = "contents"
+			if component.localName.includes("-") {
+				component.style.display = "contents"
+			}
 			layer.append(component)
 
 			const overlay = { name, component, layer }

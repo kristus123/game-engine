@@ -7,7 +7,7 @@ export class Splash {
 		const size = Random.floatBetween(0.1, 10)
 
 		Iterate(20, () => {
-			const p = Entity(WorldPosition(object.x, object.y, size, size))
+			const p = Entity(Position(object.x, object.y, size, size))
 			p.pushTo(object, 15)
 
 			p.life = 200
@@ -21,7 +21,7 @@ export class Splash {
 		Iterate(10, () => {
 			const size = Random.floatBetween(0.1, 10)
 
-			const p = Entity(WorldPosition(object.x, object.y, size, size))
+			const p = Entity(Position(object.x, object.y, size, size))
 
 			p.pushTo(Random.direction(object), 200)
 

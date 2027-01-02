@@ -1,11 +1,11 @@
 { "frames": [
    {
     "filename": "testy.aseprite",
-    "frame": { "x": 0, "y": 0, "w": 1254, "h": 1254 },
+    "frame": { "x": 0, "y": 0, "w": 362, "h": 551 },
     "rotated": false,
     "trimmed": false,
-    "spriteSourceSize": { "x": 0, "y": 0, "w": 1254, "h": 1254 },
-    "sourceSize": { "w": 1254, "h": 1254 },
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 362, "h": 551 },
+    "sourceSize": { "w": 362, "h": 551 },
     "duration": 100
    }
  ],
@@ -13,10 +13,11 @@
   "app": "http://www.aseprite.org/",
   "version": "1.3.17-dev",
   "format": "I8",
-  "size": { "w": 1254, "h": 1254 },
+  "size": { "w": 362, "h": 551 },
   "scale": "1",
   "layers": [
-   { "name": "Layer 1", "opacity": 255, "blendMode": "normal" }
+   { "name": "avatar", "opacity": 255, "blendMode": "normal" },
+   { "name": "face", "opacity": 255, "blendMode": "normal" }
   ]
  }
 }

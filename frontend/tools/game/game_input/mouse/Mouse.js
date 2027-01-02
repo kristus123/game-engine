@@ -11,7 +11,7 @@ export class Mouse {
 
 	static onClick = p => { }
 
-	static position = WorldPosition(0, 0)
+	static position = Position(0, 0)
 
 	static toRenderCoordinates(clientX, clientY) {
 		const bounds = Palette.main.canvas.getBoundingClientRect()

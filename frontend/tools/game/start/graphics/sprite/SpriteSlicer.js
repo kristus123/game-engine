@@ -30,7 +30,7 @@ export class SpriteSlicer {
 					const spriteSliceWidth = picture.canvas.width * Scale.value
 					const spriteSliceHeight = picture.canvas.height * Scale.value
 
-					spriteSlice.position = WorldPosition(
+					spriteSlice.position = Position(
 						spriteSliceWidth * x,
 						spriteSliceHeight * y,
 						spriteSliceWidth,

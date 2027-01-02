@@ -1,7 +1,8 @@
-function startGame(html) {
+async function startGame(html) {
 	const words = SamiAnki.getWordsToPractice(5)
 	const asyncLock = AsyncLock()
 	let complete = false
+	const spriteReadiness = []
 
 	html.cards.removeChildren()
 
@@ -43,30 +44,38 @@ function startGame(html) {
 	}
 
 	for const word of words {
-		Iterate(2, () => html.cards.add(H.create("flip-card", {
-			slots: {
-				front: "?",
-				back: word.name,
-				src: word.src,
-			},
-			data: {
-				name: word.name,
-				clicked: "false",
-				found: "false",
-			},
-			onClick: openCard,
-		})))
+		Iterate(2, () => {
+			const sprite = ImgSprite.temporary()
+			sprite.img.setAttribute("slot", "image")
+			spriteReadiness.push(sprite.ready)
+
+			const card = H.create("flip-card", {
+				slots: {
+					front: "?",
+					back: word.name,
+				},
+				data: {
+					name: word.name,
+					clicked: "false",
+					found: "false",
+				},
+				onClick: openCard,
+			})
+			card.append(sprite.img)
+			html.cards.add(card)
+		})
 	}
 
 	html.cards.randomizeOrder()
+	await Promise.all(spriteReadiness)
 }
 
 export default {
 	page: {
 		persistOnClose: false,
 		layout: "mini-game-layout",
-		onOpen: ({ html }) => {
-			startGame(html)
+		onOpen: async ({ html }) => {
+			await startGame(html)
 		},
 		onClose: () => {
 			Mix.fx.forceStop()

@@ -9,16 +9,15 @@ export async function LoadAsepriteAssets(path) {
 
 
 	const spriteName = path.split("/").pop()
+	const source = { layersImage, layersJson, fullJson, groupsJson, spriteName }
 
 	Assert.notPresent(Sprite[spriteName])
 
 	Sprite[spriteName] = (position) => {
-		const sprite = new Sprite(
-			position, layersImage, layersJson, fullJson, groupsJson, spriteName)
-
-		sprite.prerenderSrc()
-
-		return sprite
+		return Sprite(position, source)
+	}
+	ImgSprite[spriteName] = () => {
+		return ImgSprite(source)
 	}
 
 	const tilemapsJson = await LoadJsonIfPresent(`${path}Tilemaps.json`)

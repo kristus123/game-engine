@@ -3,6 +3,12 @@ export default {
 		persistOnClose: true,
 		onOpen: async ({ html }) => {
 			html.dragScroll.scroll = html.scrollPosition
+
+			const sprite = ImgSprite.testy()
+			for (const x of sprite.layersInGroup("faces") {
+				await sprite.hideLayer(x.name)
+			}
+			Overlay.openBotLeft(H.div(sprite.img))
 		},
 		onClose: async ({ html }) => {
 			html.dragScroll.stop()
@@ -27,6 +33,8 @@ export default {
 		}
 	},
 	methods: {
+		testImgSprite: html => {
+		},
 		openTextPage: async () => {
 			const result = await Page.openAndAwaitClose("text-page", "Velkommen til spillet!")
 			console.log(result)

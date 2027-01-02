@@ -30,7 +30,7 @@ export class Random {
 		const x = Random.integerBetween(currentPosition.x - amount, currentPosition.x + amount)
 		const y = Random.integerBetween(currentPosition.y - amount, currentPosition.y + amount)
 
-		return WorldPosition(x, y)
+		return Position(x, y)
 	}
 
 	static positionWithin(p) {
@@ -41,7 +41,7 @@ export class Random {
 		const randomX = Random.integerBetween(minX, maxX)
 		const randomY = Random.integerBetween(minY, maxY)
 
-		return WorldPosition(randomX, randomY, 1, 1)
+		return Position(randomX, randomY, 1, 1)
 	}
 
 	static positions(p, amount) {

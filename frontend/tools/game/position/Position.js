@@ -1,4 +1,4 @@
-export class WorldPosition {
+export class Position {
 	constructor(_x, _y, _width = 1, _height = 1) {
 		this._width = _width
 		this._height = _height
@@ -20,7 +20,7 @@ export class WorldPosition {
 	randomPoint() {
 		const x = Random.integerBetween(this.x, this.x + this.width)
 		const y = Random.integerBetween(this.y, this.y + this.height)
-		return WorldPosition(x, y)
+		return Position(x, y)
 	}
 
 	randomPoints(amount=1, width=this.width, height=this.height) {
@@ -82,7 +82,7 @@ export class WorldPosition {
 	}
 
 	copy(offset_x = 0, offset_y = 0) {
-		return WorldPosition(this.x + offset_x, this.y + offset_y, this.width, this.height)
+		return Position(this.x + offset_x, this.y + offset_y, this.width, this.height)
 	}
 
 	offset(offset_x = 0, offset_y = 0, width = this.width, height = this.height) {

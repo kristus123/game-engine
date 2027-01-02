@@ -64,7 +64,7 @@ export class Grid {
 	}
 
 	scaled(gridPosition) {
-		return WorldPosition(
+		return Position(
 			gridPosition.x * this.cellWidth,
 			gridPosition.y * this.cellHeight,
 			this.cellWidth,

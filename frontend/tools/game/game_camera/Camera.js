@@ -3,9 +3,9 @@ export class Camera {
 	static rotationDegrees = 0
 
 	static initialize() { // initialize() Mouse first
-		this.position ??= WorldPosition(0, 0)
+		this.position ??= Position(0, 0)
 		this.zoom ??= 1
-		this.visiblePosition = WorldPosition(0, 0)
+		this.visiblePosition = Position(0, 0)
 	}
 
 	static get offset() {
@@ -18,7 +18,7 @@ export class Camera {
 	static top(percent = 1) {
 		const h = this.visiblePosition.height * Math.abs(percent)
 		const y = percent >= 0 ? this.visiblePosition.y : this.visiblePosition.y - h
-		return WorldPosition(
+		return Position(
 			this.visiblePosition.x,
 			y,
 			this.visiblePosition.width,
@@ -29,7 +29,7 @@ export class Camera {
 	static bottom(percent = 1) {
 		const h = this.visiblePosition.height * Math.abs(percent)
 		const y = percent >= 0 ? this.visiblePosition.y + this.visiblePosition.height - h : this.visiblePosition.y + this.visiblePosition.height
-		return WorldPosition(
+		return Position(
 			this.visiblePosition.x,
 			y,
 			this.visiblePosition.width,
@@ -40,7 +40,7 @@ export class Camera {
 	static left(percent = 1) {
 		const w = this.visiblePosition.width * Math.abs(percent)
 		const x = percent >= 0 ? this.visiblePosition.x : this.visiblePosition.x - w
-		return WorldPosition(
+		return Position(
 			x,
 			this.visiblePosition.y,
 			w,
@@ -51,7 +51,7 @@ export class Camera {
 	static right(percent = 1) {
 		const w = this.visiblePosition.width * Math.abs(percent)
 		const x = percent >= 0 ? this.visiblePosition.x + this.visiblePosition.width - w : this.visiblePosition.x + this.visiblePosition.width
-		return WorldPosition(
+		return Position(
 			x,
 			this.visiblePosition.y,
 			w,
@@ -90,7 +90,7 @@ export class Camera {
 		const dx = p.x - position.x
 		const dy = p.y - position.y
 
-		return new WorldPosition(
+		return new Position(
 			(zoom * (cosine * dx - sine * dy)) + x,
 			(zoom * (sine * dx + cosine * dy)) + y)
 	}

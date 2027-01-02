@@ -1,6 +1,6 @@
 export class DomMouse { // Maybe rename to UI Mouse? not sure
 
-	static position = WorldPosition(0, 0)
+	static position = Position(0, 0)
 
 	static onDrag = () => {}
 	static onDrop = () => {}

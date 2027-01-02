@@ -13,7 +13,7 @@ export class TileInfoController {
 
 				this.tiles[x.layer][frame].push({
 					index: t.i,
-					position: WorldPosition(
+					position: Position(
 						t.x * x.tileWidth * Scale.value,
 						t.y * x.tileHeight * Scale.value,
 						x.tileWidth * Scale.value,

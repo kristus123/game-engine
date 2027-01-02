@@ -1,16 +1,16 @@
 export class CanvasGame {
 
 	constructor(options = {}) {
-		const player = Player(WorldPosition(0, 0))
+		const player = Player(Position(0, 0))
 
 		Controller.control(player)
 		Camera.follow(player.position)
 
 		Mix.fx.play(Mp3.sami_chill)
 
-		const world = Sprite.world(WorldPosition(0, 0)).changeColors({
+		const world = Sprite.world(Position(0, 0)).changeColors({
 			"171,161,92,255": "255,255,255,255",
-		}).setPixel(WorldPosition(2, 0, 1, 1))
+		}).setPixel(Position(2, 0, 1, 1))
 
 
 		const h1 = `
@@ -36,7 +36,7 @@ export class CanvasGame {
 
 		let x = 0
 		let y = 0
-		world.setPixel(WorldPosition(x++, y++))
+		world.setPixel(Position(x++, y++))
 
 		MainCanvas.init({
 			update: () => {
@@ -44,7 +44,7 @@ export class CanvasGame {
 				// Camera.rotationDegrees = this.rotationSine.value
 
 				objects.update()
-				const mousePixelPosition = WorldPosition(
+				const mousePixelPosition = Position(
 					Math.floor((player.position.center.x - world.position.x) / Scale.value),
 					Math.floor((player.position.center.y - world.position.y) / Scale.value)
 				)

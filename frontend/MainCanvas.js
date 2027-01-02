@@ -13,7 +13,7 @@ export class MainCanvas {
 		Camera.initialize()
 		Mouse.postCameraInitalize()
 
-		return GameLoop.start(() => {
+		return MainLoop.start(() => {
 			Controller.update()
 			GamepadController.update()
 			Physics.update()

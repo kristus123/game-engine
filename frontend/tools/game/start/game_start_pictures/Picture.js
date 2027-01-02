@@ -1,11 +1,22 @@
 export class Picture {
-	constructor(image) {
-		const { canvas, ctx } = H.Canvas(image.naturalWidth ?? image.width, image.naturalHeight ?? image.height)
+	constructor(image, crop = null) { // allow-null
+		const width = crop?.width ?? image?.naturalWidth ?? image?.width
+		const height = crop?.height ?? image?.naturalHeight ?? image?.height
+		const { canvas, ctx } = H.Canvas(width, height)
 		this.canvas = canvas
 		this.ctx = ctx
-		this.originalImage = image
+		this.originalImage = crop && image ? canvas : image ?? canvas
 
-		this.ctx.drawImage(image, 0, 0)
+		if crop && image {
+			this.ctx.drawImage(
+				image,
+				crop.x, crop.y, crop.width, crop.height,
+				0, 0, crop.width, crop.height
+			)
+		}
+		else if image {
+			this.ctx.drawImage(image, 0, 0)
+		}
 
 		this.offset = { x: 0, y: 0 }
 		this.shakeOffset = { x: 0, y: 0 }
@@ -13,6 +24,14 @@ export class Picture {
 		this.shadowSprite = null
 		this.shadowScale = { width: 0, height: 0 }
 		this.shadowAngle = 0.0
+	}
+
+	static fromCrop(image, x, y, width, height) {
+		return new Picture(image, { x, y, width, height })
+	}
+
+	static blank(width, height) {
+		return new Picture(null, { width, height })
 	}
 
 	shadow(r = 0, g = 0, b = 0, a = 1.0) {

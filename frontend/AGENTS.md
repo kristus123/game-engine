@@ -32,7 +32,9 @@ Pages may name a shared `layout`. `Layout.init(name)` reuses one viewport-sized 
 
 ## Canvas and layout
 
-`frontend/MainCanvas.js` owns the main canvas and render loop. `MainCanvas.init()` initializes input/camera/rendering; `MainCanvas.add()` inserts the canvas. `Palette` owns drawing layers, and `Camera` controls world transforms. Canvas and mouse coordinates use CSS pixels; backing-store scaling is applied by `Palette.resize()`.
+`frontend/MainCanvas.js` owns the main canvas and render loop. `MainCanvas.init()` initializes input/camera/rendering; `MainCanvas.add()` inserts the canvas. `MainLoop` in `frontend/tools/important_stuff/MainLoop.js` schedules frame callbacks through one shared animation-frame loop; use `MainLoop.start()` for the delta-time game callback and `MainLoop.add()` for other frame callbacks. Handles support pause, resume, and stop. `Palette` owns drawing layers, and `Camera` controls world transforms. Canvas and mouse coordinates use CSS pixels; backing-store scaling is applied by `Palette.resize()`.
+
+Canvas `Sprite`s and DOM `ImgSprite`s share `SpriteApi`: `play(tag)` plays one tag before returning to the default tag, and `loop(tag)` repeats a tag. Layer names are resolved from the Aseprite export, preserving underscores; `hideLayer()` and `showLayer()` throw for unknown names. `ImgSprite` builds its cropped frames and prerenders them across animation frames, then resolves `ready` after its first image is loaded. Await `hideLayer()` or `showLayer()` when the DOM image must be updated before continuing. Frame updates use asynchronous `toBlob()` encoding. `ImgSprite` runs `update()` through `MainLoop.add()` and stops its callback when its image is disconnected.
 
 Use `H.Canvas()` or `H.CanvasWithStream()` for DOM canvases. Offscreen drawing layers are separate. For flex columns, `flex-v` defaults to `space-evenly`; use `[close]` to start children at the top. `[place-top]` aligns children to the cross-axis start.
 

@@ -996,7 +996,7 @@ export class Enhance_html extends NativeEnhancer {
 			return this._position
 		}
 		else {
-			this._position = WorldPosition(this.x, this.y)
+			this._position = Position(this.x, this.y)
 		}
 	}
 

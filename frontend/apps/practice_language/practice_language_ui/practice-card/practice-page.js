@@ -39,7 +39,7 @@ const component = {
 			GamepadController.cross = () => {
 				component.methods.playBack(html)
 			}
-			html.gamepadLoop = FrameLoop(() => {
+			html.gamepadLoop = MainLoop.add(() => {
 				GamepadController.update()
 			})
 		},
