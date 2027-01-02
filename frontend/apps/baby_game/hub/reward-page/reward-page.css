@@ -1,10 +1,10 @@
-mini-game-reward-page div {
+reward-page div {
 	background-color: blue;
 	min-width: 200px;
 	min-height: 400px;
 	margin: 20px;
 }
 
-mini-game-reward-page button {
+reward-page button {
 	font-size: 20px;
 }
