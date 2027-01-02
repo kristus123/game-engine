@@ -34,25 +34,9 @@ InjectGlobalAttributeLogicToHtml()
 
 await Promise.all([
 	(async () => {
-		const components = await Promise.all(AssetPaths.htmlComponent
-			.map(async c => ({
-				name: c.name,
-				component: await RegisterCustomWebComponent(c.name, c.content, c.js),
-			}))
-		)
-
-		for const { name, component } of components {
-			if name.endsWith("-page") {
-				Assert.value(component.page, "you need to include page: {} in the default export of " + name)
-				Page.init(name, component.page)
-			}
-			else if name.endsWith("-overlay") {
-				Overlay.init(name)
-			}
-			else if name.endsWith("-modal") {
-				Modal.init(name)
-			}
-		}
+		await Promise.all(AssetPaths.htmlComponent.map(async c => {
+			await RegisterCustomWebComponent(c.name, c.content, c.js)
+		}))
 	})(),
 	Font.load("VT323", "https://fonts.gstatic.com/s/vt323/v17/pxiKyp0ihIEF2isQFJXUdVNF.woff2"),
 	Css.use("/swag.css"),
@@ -81,7 +65,7 @@ SamiDictionary._init() // ok solution for now - these are coupled
 document.getElementById("initialSpin").remove()
 Font.use("VT323")
 
-for const id of ["pages", "overlays", "modals"] {
+for const id of ["pages", "overlays"] {
 	const layerContainer = document.createElement("div-fixed")
 	layerContainer.id = id
 	layerContainer.classList.add("layer-container")
@@ -91,9 +75,9 @@ for const id of ["pages", "overlays", "modals"] {
 // CanvasGame()
 
 if Url.pageTag != "" {
-	await Page.go(Url.pageTag)
+	await Page.open(Url.pageTag)
 }
 else {
-	// BabyGame()
-	await Page.open("viewer-page")
+	BabyGame()
+	// await Page.open("viewer-page")
 }

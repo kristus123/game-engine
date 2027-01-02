@@ -10,6 +10,8 @@ export async function RegisterCustomWebComponent(name, html, js = null) { // all
 		definition = module.default
 	}
 
-	customElements.define(name, CustomElementClass(name, template, definition))
+	const customElementClass = CustomElementClass(name, template, definition)
+	customElementClass.page = definition?.page ?? null
+	customElements.define(name, customElementClass)
 	return definition ?? {}
 }

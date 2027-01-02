@@ -15,6 +15,18 @@ for (const environment of ["dev", "prod"]) {
 			let pageOpened = false
 			let defaultOpened = false
 			const noop = () => {}
+			const openPage = async tag => {
+				assert.equal(initialized, true)
+				assert.equal(connected, true)
+				if (pageTag == "") {
+					assert.equal(tag, "hub-page")
+					defaultOpened = true
+				}
+				else {
+					assert.equal(tag, pageTag)
+					pageOpened = true
+				}
+			}
 			const dependencies = {
 				Env: { dev: environment == "dev", prod: environment == "prod" },
 				Log: { sendConsoleToServer: noop },
@@ -45,15 +57,8 @@ for (const environment of ["dev", "prod"]) {
 				InjectGlobalAttributeLogicToHtml: noop,
 				AssetPaths: { htmlComponent: [], aseprite: [], audio: [], image: [] },
 				RegisterCustomWebComponent: noop,
-				Page: {
-					go: async tag => {
-						assert.notEqual(pageTag, "", "empty route must use the default app")
-						assert.equal(tag, pageTag)
-						assert.equal(initialized, true)
-						assert.equal(connected, true)
-						pageOpened = true
-					},
-				},
+				Page: { open: openPage },
+				BabyGame: () => openPage("hub-page"),
 				Font: { load: noop, use: noop },
 				Css: { use: noop },
 				Retry: async (attempts, callback) => callback(0),
@@ -68,12 +73,6 @@ for (const environment of ["dev", "prod"]) {
 				LoadAllAudio: noop,
 				LoadAllImages: noop,
 				Url: { pageTag },
-				BabyGame: () => {
-					assert.equal(pageTag, "")
-					assert.equal(initialized, true)
-					assert.equal(connected, true)
-					defaultOpened = true
-				},
 				location: { search: "" },
 				URLSearchParams,
 				IfCondition: { validate: Boolean },

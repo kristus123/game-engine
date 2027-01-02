@@ -6,5 +6,5 @@ export async function BabyGame() {
 		}, 100)
 	}, { once: true })
 
-	await Page.go("hub-page")
+	await Page.open("hub-page")
 }

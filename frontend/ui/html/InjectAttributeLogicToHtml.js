@@ -25,9 +25,6 @@ export function InjectAttributeLogicToHtml(child, methods={}, setState) {
 			case "on-click-close-overlay" {
 				injectActionOnce(child, "close-overlay", () => Overlay.close(child))
 			}
-			case "on-click-close-modal" {
-				injectActionOnce(child, "close-modal", () => Modal.close())
-			}
 			case "on-click" {
 				Assert.true(child.tag == "button", "on-click can only be used on button elements")
 				child.listen("click", () => {

@@ -12,11 +12,28 @@ export class PageTransition {
 		}
 	}
 
-	static async open(oldHtml, newHtml, oldLayout, newLayout) { // allow-null
-		await this._transition(oldHtml, newHtml, oldLayout, newLayout, "Left", "Right")
+	static async open(newHtml, oldLayout, newLayout) { // allow-null
+		if (newHtml.querySelector("modal-fixed")) {
+			this.cancel(newHtml)
+			if (oldLayout != newLayout) {
+				this.cancel(newLayout)
+			}
+			return
+		}
+
+		await this._transition(null, newHtml, oldLayout, newLayout, "Left", "Right")
 	}
 
 	static async close(oldHtml, newHtml, oldLayout, newLayout) { // allow-null
+		const modal = oldHtml.querySelector("modal-fixed")
+		if (modal) {
+			await Promise.all([
+				this._play(modal.querySelector(".backdrop"), "modal-fixed-backdrop-exit", { persist: true }),
+				this._play(modal.querySelector(".panel"), "modal-fixed-exit", { persist: true }),
+			])
+			return
+		}
+
 		await this._transition(oldHtml, newHtml, oldLayout, newLayout, "Right", "Left", true)
 	}
 

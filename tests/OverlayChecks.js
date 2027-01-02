@@ -118,7 +118,6 @@ test("H.create accepts bare attributes and attributes with values", () => {
 
 test("overlays can be stacked, and a close control removes its own overlay", async () => {
 	const { Overlay, body, components } = fixture()
-	Overlay.init("hello-overlay")
 
 	const first = await Overlay.openMid("hello-overlay", "First")
 	const second = await Overlay.openMid("hello-overlay", "Second")
@@ -146,14 +145,30 @@ test("overlays can be stacked, and a close control removes its own overlay", asy
 	assert.equal(Overlay.openOverlays.length, 0)
 })
 
-test("only registered overlay components can be opened", async () => {
-	const { Overlay } = fixture()
-	await assert.rejects(Overlay.openMid("missing-overlay"), /Unknown overlay/)
+test("overlay open accepts any tag or an existing HTML element without registration", async () => {
+	const { Overlay, body } = fixture()
+	const args = { value: 7 }
+	const created = await Overlay.open("any-component", args)
+	assert.equal(created.tag, "any-component")
+	assert.equal(created.args, args)
+	assert.equal(created.openArgs, args)
+	assert.deepEqual([...body.children[0].attributes], ["overlay-mid", "allow-click-through"])
+	await Overlay.close(created)
+
+	const supplied = createNode("supplied-component")
+	delete supplied.whenReady
+	delete supplied.whenLifecycleReady
+	const opened = await Overlay.open(supplied, args, "overlay-top")
+	assert.equal(opened, supplied)
+	assert.equal(supplied.args, args)
+	assert.equal(supplied.openArgs, args)
+	assert.deepEqual([...body.children[0].attributes], ["overlay-top", "allow-click-through"])
+	await Overlay.close(supplied)
+	assert.equal(body.children.length, 0)
 })
 
 test("position helpers place overlays at each screen edge and corner", async () => {
 	const { Overlay, body } = fixture()
-	Overlay.init("hello-overlay")
 	const positions = {
 		openTopLeft: "overlay-top-left",
 		openTop: "overlay-top",
@@ -166,7 +181,7 @@ test("position helpers place overlays at each screen edge and corner", async () 
 		openBotRight: "overlay-bot-right",
 	}
 
-	assert.equal(Overlay.open, undefined)
+	assert.equal(typeof Overlay.open, "function")
 	for (const [method, position] of Object.entries(positions)) {
 		const component = await Overlay[method]("hello-overlay", method)
 		const layer = body.children.at(-1)

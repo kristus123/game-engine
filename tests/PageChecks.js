@@ -16,6 +16,7 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 	const events = []
 	const created = []
 	const connections = []
+	const components = new Map()
 	const runtimeAssert = {
 		notNull: value => assert.notEqual(value, null),
 		string: value => assert.equal(typeof value, "string"),
@@ -24,8 +25,8 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 		method: value => assert.equal(typeof value, "function"),
 		true: (value, message) => assert.ok(value, message),
 		false: (value, message) => assert.ok(!value, message),
-		value: value => {
-			assert.ok(value)
+		value: (value, message) => {
+			assert.ok(value, message)
 			return value
 		},
 	}
@@ -75,6 +76,12 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 				child.parentNode = node
 				setConnected(child, node.isConnected)
 			},
+			moveBefore: (child, reference) => {
+				assert.equal(child.parentNode, node)
+				node.childNodes.splice(node.childNodes.indexOf(child), 1)
+				const index = reference == null ? node.childNodes.length : node.childNodes.indexOf(reference)
+				node.childNodes.splice(index, 0, child)
+			},
 			before: child => {
 				const parent = node.parentNode
 				assert.ok(parent, "the page slot must have a parent")
@@ -120,7 +127,7 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 			assert.notEqual(typeof value, "function", "control flow must not receive callbacks")
 			return Boolean(value)
 		} },
-		customElements: { get: () => class {} },
+		customElements: { get: tag => components.get(tag) ?? (tag.endsWith("-layout") ? class {} : undefined) },
 		PageTransition: {
 			prepare() {},
 			cancel() {},
@@ -148,10 +155,15 @@ function fixture(options = {}, initialUrl = "http://localhost:5050/") {
 			} }
 		},
 	})
-	for (const tag of ["hub-page", "game-page"]) {
-		Page.init(tag, { persistOnClose: tag == "hub-page", assertKeyPresent() {} })
+	const registerPage = (tag, component) => {
+		const customElementClass = class {}
+		customElementClass.page = component.page ?? null
+		components.set(tag, customElementClass)
 	}
-	return { Page, Layout, Url, events, created, connections, createNode, browser }
+	for (const tag of ["hub-page", "game-page"]) {
+		registerPage(tag, { page: { persistOnClose: tag == "hub-page", assertKeyPresent() {} } })
+	}
+	return { Page, Layout, Url, events, created, connections, createNode, pageLayerContainer, registerPage, components, browser }
 }
 
 test("page opens add layers and closing the top reveals the connected page below", async () => {
@@ -166,7 +178,8 @@ test("page opens add layers and closing the top reveals the connected page below
 	assert.equal(hub.isConnected, true)
 	assert.equal(game.isConnected, true)
 	assert.equal(Page.visiblePages[0].layer, hubLayer)
-	assert.ok(Number(Page.visiblePages[1].layer.style.zIndex) > Number(hubLayer.style.zIndex))
+	assert.equal(hubLayer.style.zIndex, undefined)
+	assert.equal(Page.visiblePages[1].layer.style.zIndex, undefined)
 
 	await Page.close("done")
 	assert.equal(Page.activeTag, "hub-page")
@@ -184,18 +197,18 @@ test("page opens add layers and closing the top reveals the connected page below
 })
 
 test("outgoing and incoming animation hooks run concurrently in each direction", async () => {
-	const { Page } = fixture()
+	const { Page, components } = fixture()
 	const events = []
 	let finishClose
 	let finishOpen
+	components.get("game-page").page.onOpen = async () => {
+		events.push("game-open")
+		await new Promise(resolve => finishOpen = resolve)
+	}
 	await Page.open("hub-page")
 	Page.pages["hub-page"].onClose = async () => {
 		events.push("hub-close")
 		await new Promise(resolve => finishClose = resolve)
-	}
-	Page.pages["game-page"].onOpen = async () => {
-		events.push("game-open")
-		await new Promise(resolve => finishOpen = resolve)
 	}
 
 	const opening = Page.open("game-page")
@@ -240,14 +253,16 @@ test("closed nonpersistent pages release their elements and can be opened again"
 })
 
 test("page hooks receive adjacent elements and args are assigned to the page", async () => {
-	const { Page } = fixture()
+	const { Page, registerPage } = fixture()
 	let opened
 	let closed
-	Page.init("hook-page", {
-		persistOnClose: false,
-		onOpen: ({ html, oldHtml }) => opened = { html, oldHtml },
-		onClose: ({ html, newHtml }) => closed = { html, newHtml },
-		assertKeyPresent() {},
+	registerPage("hook-page", {
+		page: {
+			persistOnClose: false,
+			onOpen: ({ html, oldHtml }) => opened = { html, oldHtml },
+			onClose: ({ html, newHtml }) => closed = { html, newHtml },
+			assertKeyPresent() {},
+		},
 	})
 
 	await Page.open("hub-page")
@@ -265,21 +280,25 @@ test("page hooks receive adjacent elements and args are assigned to the page", a
 })
 
 test("registration validates page metadata and navigation tags", async () => {
-	const { Page } = fixture()
-	assert.throws(() => Page.init("missing-page", { assertKeyPresent(key) {
+	const { Page, registerPage } = fixture()
+	assert.equal(Page.init, undefined)
+	assert.deepEqual(Object.keys(Page.pages), [])
+	registerPage("missing-page", { assertKeyPresent(key) {
 		assert.ok(Object.hasOwn(this, key))
-	} }))
-	assert.throws(() => Page.init("invalid-page", { persistOnClose: "yes", assertKeyPresent() {} }))
-	assert.throws(() => Page.init("hub-page", { persistOnClose: true, assertKeyPresent() {} }))
+	} })
+	registerPage("invalid-page", { page: { persistOnClose: "yes", assertKeyPresent() {} } })
+	await assert.rejects(Page.open("missing-page"), /include page/)
+	await assert.rejects(Page.open("invalid-page"))
 	await assert.rejects(Page.open("unknown-page"), /Unknown page/)
 	await assert.rejects(Page.open("hub-card"))
 })
 
 test("pages sharing a layout remain stacked until the last layer closes", async () => {
-	const { Page, Layout } = fixture()
-	Page.init("map-page", { persistOnClose: true, layout: "pretty-layout", assertKeyPresent() {} })
-	Page.init("story-page", { persistOnClose: true, layout: "pretty-layout", assertKeyPresent() {} })
-	Page.init("other-page", { persistOnClose: true, layout: "other-layout", assertKeyPresent() {} })
+	const { Page, Layout, pageLayerContainer, registerPage } = fixture()
+	registerPage("map-page", { page: { persistOnClose: true, layout: "pretty-layout", assertKeyPresent() {} } })
+	registerPage("story-page", { page: { persistOnClose: true, layout: "pretty-layout", assertKeyPresent() {} } })
+	registerPage("other-page", { page: { persistOnClose: true, layout: "other-layout", assertKeyPresent() {} } })
+	registerPage("map-again-page", { page: { persistOnClose: true, layout: "pretty-layout", assertKeyPresent() {} } })
 	await Page.open("map-page")
 	const layout = Layout.pretty
 	const map = Page.active.page
@@ -296,7 +315,17 @@ test("pages sharing a layout remain stacked until the last layer closes", async 
 	assert.equal(layout.isConnected, true)
 	await Page.open("other-page")
 	const otherLayout = Layout.other
-	assert.ok(Number(otherLayout.style.zIndex) > Number(layout.style.zIndex))
+	assert.deepEqual(Array.from(pageLayerContainer.children), [layout, otherLayout])
+	await Page.open("map-again-page")
+	assert.equal(Page.active.page.isConnected, true)
+	assert.equal(map.isConnected, true)
+	assert.deepEqual(Array.from(pageLayerContainer.children), [otherLayout, layout])
+	assert.equal(layout.style.zIndex, undefined)
+	assert.equal(otherLayout.style.zIndex, undefined)
+	await Page.close()
+	assert.equal(Page.activeTag, "other-page")
+	assert.equal(map.isConnected, true)
+	assert.deepEqual(Array.from(pageLayerContainer.children), [layout, otherLayout])
 	await Page.close()
 	assert.equal(layout.isConnected, true)
 	assert.equal(otherLayout.isConnected, false)
